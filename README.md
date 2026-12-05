@@ -16,7 +16,7 @@ docs              architecture, API, encryption, SMTP, tariffs, build, limitatio
 npm install
 cp server/.env.example server/.env        # then fill in keys: npm run keys:generate -w @nextwatt/server
 npm run dev:mail -w @nextwatt/server      # local SMTP sink (prints OTP codes)
-npm run dev:server                        # http://localhost:8080
+npm run dev:server                        # http://localhost:4415
 npm run dev:app                           # http://localhost:5173
 npm test                                  # 137 tests, no network, no real SMTP
 ```

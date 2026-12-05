@@ -12,7 +12,7 @@ Three processes (or use `.claude/launch.json`):
 
 ```bash
 npm run dev:mail -w @nextwatt/server     # SMTP sink on :2525, prints emails/OTP codes
-npm run dev:server                        # API on :8080 (auto-reload), PGlite in server/data/
+npm run dev:server                        # API on :4415 (auto-reload), PGlite in server/data/
 npm run dev:app                           # app in the browser on :5173
 ```
 
@@ -22,8 +22,8 @@ npm run dev:app                           # app in the browser on :5173
 ```
 NODE_ENV=development
 HOST=127.0.0.1
-PORT=8080
-PUBLIC_BASE_URL=http://localhost:8080
+PORT=4415
+PUBLIC_BASE_URL=http://localhost:4415
 DATABASE_URL=pglite:./data/dev-db
 DATA_KEYS=…            DATA_ACTIVE_KEY_ID=…            BLIND_INDEX_KEY=…
 SMTP_HOST=127.0.0.1
@@ -36,7 +36,7 @@ RATE_LIMIT_ENABLED=false
 ```
 
 The app reads the API origin from `VITE_API_URL` (`app/.env`, default
-`http://localhost:8080`). The database schema is created/migrated
+`http://localhost:4415`). The database schema is created/migrated
 automatically at start (`server/migrations/*.sql`) and seeded with the
 tariff bundle.
 
@@ -62,7 +62,7 @@ with a local SMTP server (see SMTP.md).
 Example Caddyfile:
 ```
 api.example.com {
-  reverse_proxy 127.0.0.1:8080
+  reverse_proxy 127.0.0.1:4415
 }
 ```
 

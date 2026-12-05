@@ -11,7 +11,7 @@ const bool = z
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   HOST: z.string().default('0.0.0.0'),
-  PORT: z.coerce.number().int().min(1).max(65535).default(8080),
+  PORT: z.coerce.number().int().min(1).max(65535).default(4415),
   /** Public HTTPS origin of this API, used in email links. */
   PUBLIC_BASE_URL: z.url(),
   /** postgres://user:pass@host/db, or pglite:<dir> / pglite:memory for embedded Postgres. */
