@@ -3,6 +3,7 @@ import { Capacitor } from '@capacitor/core';
 import { Browser } from '@capacitor/browser';
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
+import { assertImageFits, readImageSize } from './image-size.ts';
 
 declare const __APP_VERSION__: string;
 /** From app/package.json, injected at build time by Vite. */
@@ -15,6 +16,9 @@ export function platformName(): string {
 /** Resize an image file to a square JPEG data URL (≤ 256 px, for avatars). */
 export async function resizeImage(file: File, size = 256, quality = 0.82): Promise<string> {
   if (!/^image\/(jpeg|png|webp|heic|heif)$/.test(file.type) && !file.type.startsWith('image/')) throw new Error('ไฟล์ต้องเป็นรูปภาพ');
+  // Refuse oversized images from their header, before the browser decodes them
+  // (decoding allocates width × height × 4 bytes and can get the web view killed).
+  assertImageFits(file.size, await readImageSize(file));
   const url = URL.createObjectURL(file);
   try {
     const img = await new Promise<HTMLImageElement>((resolve, reject) => {
@@ -23,6 +27,8 @@ export async function resizeImage(file: File, size = 256, quality = 0.82): Promi
       i.onerror = () => reject(new Error('เปิดรูปนี้ไม่ได้ ลองรูปอื่น'));
       i.src = url;
     });
+    // Formats the header reader does not know are checked once decoded.
+    assertImageFits(0, { width: img.naturalWidth, height: img.naturalHeight });
     const s = Math.min(img.naturalWidth, img.naturalHeight);
     const canvas = document.createElement('canvas');
     canvas.width = size;
