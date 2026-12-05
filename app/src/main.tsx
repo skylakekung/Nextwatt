@@ -12,11 +12,14 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
 import { AppModel } from './data/app-model.ts';
+import { installKeyboardInsets } from './lib/keyboard.ts';
 import { preferencesKV } from './lib/kv.ts';
 import { secureStore } from './lib/secure.ts';
 
 const baseUrl = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') ?? 'http://localhost:4415';
 const model = new AppModel({ kv: preferencesKV, secrets: secureStore, baseUrl });
+
+installKeyboardInsets();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -49,9 +49,9 @@ export function Profile() {
       </header>
       <section aria-label="ข้อมูลผู้ใช้" className="row" style={{ gap: 16 }}>
         <Avatar src={u.avatar} />
-        <div className="grow stack tight" style={{ gap: 2 }}>
-          <span style={{ fontSize: 20, fontWeight: 600 }}>{u.name}</span>
-          <span className="small muted" style={{ overflowWrap: 'anywhere' }}>{u.email}</span>
+        <div className="grow stack tight" style={{ gap: 2, minWidth: 0 }}>
+          <span className="truncate" style={{ fontSize: 20, fontWeight: 600 }}>{u.name}</span>
+          <span className="truncate tiny muted" title={u.email}>{u.email}</span>
         </div>
         <Link to="/profile/edit" className="icon-btn round plain" aria-label="แก้ไขโปรไฟล์"><Icon name="edit" size={20} /></Link>
       </section>

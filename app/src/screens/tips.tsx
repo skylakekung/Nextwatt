@@ -42,21 +42,21 @@ export function Tips() {
             <article key={t.id} className="card" style={{ gap: 8 }}>
               <span className="small muted">{t.reasonTh}</span>
               <h2 style={{ fontSize: 16, fontWeight: 600, lineHeight: 1.4 }}>{t.titleTh}</h2>
-              <div className="between">
-                <span className="small gold">
-                  {t.gapKwh !== null ? `ส่วนต่าง ~ ${kwh(t.gapKwh)} kWh /เดือน` : t.savingBaht !== null ? `ประหยัด ~ ${baht(t.savingBaht)} /เดือน` : 'ประหยัดได้'}
-                </span>
-                <div className="row" style={{ gap: 4 }}>
-                  {hv.canEdit && t.action === 'whatif' && t.applianceId && <Link to={`/whatif/${t.applianceId}${t.suggestedHours !== null ? `?h=${t.suggestedHours}` : ''}`} className="btn outline small">ลองปรับดู</Link>}
-                  {hv.canEdit && t.action === 'add-appliance' && <Link to="/appliances/add" className="btn outline small">เพิ่มเครื่อง</Link>}
-                  {hv.canEdit && t.action === 'mark-done' && <Button kind="outline" small onClick={() => void setState(t.id, 'done')}>ทำแล้ว</Button>}
-                  {hv.canEdit && (
-                    <button type="button" className="icon-btn" aria-label={`ซ่อนคำแนะนำ ${t.titleTh}`} onClick={() => void setState(t.id, 'dismissed')}>
-                      <Icon name="close" size={18} color="#C4D6D2" />
-                    </button>
-                  )}
+              <span className="small gold">
+                {t.gapKwh !== null ? `ส่วนต่าง ~ ${kwh(t.gapKwh)} kWh /เดือน` : t.savingBaht !== null ? `ประหยัด ~ ${baht(t.savingBaht)} /เดือน` : 'ประหยัดได้'}
+              </span>
+              {hv.canEdit && (
+                <div className="between">
+                  <div className="row" style={{ gap: 8 }}>
+                    {t.action === 'whatif' && t.applianceId && <Link to={`/whatif/${t.applianceId}${t.suggestedHours !== null ? `?h=${t.suggestedHours}` : ''}`} className="btn outline small">ลองปรับดู</Link>}
+                    {t.action === 'add-appliance' && <Link to="/appliances/add" className="btn outline small">เพิ่มเครื่อง</Link>}
+                    {t.action === 'mark-done' && <Button kind="outline" small onClick={() => void setState(t.id, 'done')}>ทำแล้ว</Button>}
+                  </div>
+                  <button type="button" className="icon-btn" aria-label={`ซ่อนคำแนะนำ ${t.titleTh}`} onClick={() => void setState(t.id, 'dismissed')} style={{ marginRight: -10 }}>
+                    <Icon name="close" size={18} color="#C4D6D2" />
+                  </button>
                 </div>
-              </div>
+              )}
             </article>
           ))}
           {done.map((t) => (

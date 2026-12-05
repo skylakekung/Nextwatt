@@ -216,7 +216,7 @@ export function BillEntry() {
           <fieldset className="card" style={{ margin: 0 }}>
             <legend className="sr-only">รอบบิล</legend>
             <span className="section-title">รอบบิล</span>
-            <div className="row" style={{ alignItems: 'flex-start' }}>
+            <div className="date-range">
               <div className="grow"><TextInput label="ตั้งแต่" type="date" value={f.start} onChange={set('start')} error={errs.start} /></div>
               <div className="grow"><TextInput label="ถึง" type="date" value={f.end} onChange={set('end')} error={errs.end} /></div>
             </div>

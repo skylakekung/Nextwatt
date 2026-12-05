@@ -1,4 +1,5 @@
 import type { CapacitorConfig } from '@capacitor/cli';
+import { KeyboardResize } from '@capacitor/keyboard';
 
 /**
  * The web assets are served from https://localhost (Android) and
@@ -13,7 +14,7 @@ const config: CapacitorConfig = {
   android: { allowMixedContent: false },
   server: { androidScheme: 'https' },
   plugins: {
-    Keyboard: { resize: 'native', resizeOnFullScreen: true },
+    Keyboard: { resize: KeyboardResize.Native, resizeOnFullScreen: true },
     SplashScreen: { launchShowDuration: 0, backgroundColor: '#07322E' },
     LocalNotifications: { iconColor: '#F3CD7A' },
   },
