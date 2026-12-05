@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.log
+.env
+.env.*
+!.env.example
+server/data/
+app/android/app/build/
+app/android/.gradle/
+app/android/build/
+app/ios/App/Pods/
+app/ios/App/build/
+app/ios/DerivedData/
+coverage/
+.DS_Store

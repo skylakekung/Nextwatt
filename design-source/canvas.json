@@ -1,0 +1,607 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Home (tap the home name to switch)",
+      "is_interactive": true
+    },
+    {
+      "file": "Calculator.dc.html",
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Calculator (switch: appliance / from units)",
+      "is_interactive": true
+    },
+    {
+      "file": "Appliances.dc.html",
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Appliances"
+    },
+    {
+      "file": "Insights.dc.html",
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 1420,
+      "title": "Insights (full page)"
+    },
+    {
+      "file": "Profile.dc.html",
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Profile"
+    },
+    {
+      "file": "Tips.dc.html",
+      "x": 0,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "Smart tips"
+    },
+    {
+      "file": "Alerts.dc.html",
+      "x": 470,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "Alerts"
+    },
+    {
+      "file": "Settings.dc.html",
+      "x": 940,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "Settings"
+    },
+    {
+      "file": "HomeEmpty.dc.html",
+      "x": 0,
+      "y": 2528,
+      "w": 390,
+      "h": 844,
+      "title": "Home: empty"
+    },
+    {
+      "file": "HomeLoading.dc.html",
+      "x": 470,
+      "y": 2528,
+      "w": 390,
+      "h": 844,
+      "title": "Home: loading"
+    },
+    {
+      "file": "HomeError.dc.html",
+      "x": 940,
+      "y": 2528,
+      "w": 390,
+      "h": 844,
+      "title": "Home: error"
+    },
+    {
+      "file": "HomeGuest.dc.html",
+      "x": 1410,
+      "y": 2528,
+      "w": 390,
+      "h": 920,
+      "title": "Home: guest (banner, home switcher)",
+      "is_interactive": true
+    },
+    {
+      "file": "ProfileGuest.dc.html",
+      "x": 2350,
+      "y": 2528,
+      "w": 390,
+      "h": 844,
+      "title": "Profile: guest"
+    },
+    {
+      "file": "Welcome.dc.html",
+      "x": -470,
+      "y": 3792,
+      "w": 390,
+      "h": 844,
+      "title": "Welcome (tap guest mode for the pop-up)",
+      "is_interactive": true
+    },
+    {
+      "file": "LoginEmail.dc.html",
+      "x": 0,
+      "y": 3792,
+      "w": 390,
+      "h": 844,
+      "title": "Login: email"
+    },
+    {
+      "file": "LoginPhone.dc.html",
+      "x": 470,
+      "y": 3792,
+      "w": 390,
+      "h": 844,
+      "title": "Login: phone number"
+    },
+    {
+      "file": "Otp.dc.html",
+      "x": 940,
+      "y": 3792,
+      "w": 390,
+      "h": 844,
+      "title": "OTP: verify email"
+    },
+    {
+      "file": "SignUp.dc.html",
+      "x": 1410,
+      "y": 3792,
+      "w": 390,
+      "h": 844,
+      "title": "Sign up"
+    },
+    {
+      "file": "ForgotPassword.dc.html",
+      "x": 1880,
+      "y": 3792,
+      "w": 390,
+      "h": 844,
+      "title": "Forgot password"
+    },
+    {
+      "file": "ResetSent.dc.html",
+      "x": 2350,
+      "y": 3792,
+      "w": 390,
+      "h": 844,
+      "title": "Reset link sent"
+    },
+    {
+      "file": "Terms.dc.html",
+      "x": 0,
+      "y": 5056,
+      "w": 390,
+      "h": 1360,
+      "title": "Terms of use (full page)"
+    },
+    {
+      "file": "Privacy.dc.html",
+      "x": 470,
+      "y": 5056,
+      "w": 390,
+      "h": 1640,
+      "title": "Privacy policy (full page)"
+    },
+    {
+      "file": "DeleteAccount.dc.html",
+      "x": 940,
+      "y": 5056,
+      "w": 390,
+      "h": 844,
+      "title": "Delete account"
+    },
+    {
+      "file": "AccountDeleted.dc.html",
+      "x": 1410,
+      "y": 5056,
+      "w": 390,
+      "h": 844,
+      "title": "Account deleted"
+    },
+    {
+      "file": "TariffSetup.dc.html",
+      "x": 0,
+      "y": 7116,
+      "w": 390,
+      "h": 844,
+      "title": "Tariff setup"
+    },
+    {
+      "file": "BillBreakdown.dc.html",
+      "x": 470,
+      "y": 7116,
+      "w": 390,
+      "h": 1100,
+      "title": "Bill breakdown (full page)"
+    },
+    {
+      "file": "BillEntry.dc.html",
+      "x": 1050,
+      "y": 7169,
+      "w": 390,
+      "h": 844,
+      "title": "Enter actual bill"
+    },
+    {
+      "file": "TouDetails.dc.html",
+      "x": 1880,
+      "y": 7116,
+      "w": 390,
+      "h": 1008,
+      "title": "TOU tariff details"
+    },
+    {
+      "file": "AddAppliance.dc.html",
+      "x": 0,
+      "y": 8636,
+      "w": 390,
+      "h": 844,
+      "title": "Add appliance: pick type"
+    },
+    {
+      "file": "ApplianceForm.dc.html",
+      "x": 470,
+      "y": 8636,
+      "w": 390,
+      "h": 1160,
+      "title": "Add appliance: AC preset (tap Room for the picker)",
+      "is_interactive": true
+    },
+    {
+      "file": "ApplianceCustom.dc.html",
+      "x": 940,
+      "y": 8636,
+      "w": 390,
+      "h": 844,
+      "title": "Add appliance: custom"
+    },
+    {
+      "file": "Rooms.dc.html",
+      "x": 1880,
+      "y": 8636,
+      "w": 390,
+      "h": 844,
+      "title": "Rooms (tap + / edit / delete)",
+      "is_interactive": true
+    },
+    {
+      "file": "MeterReading.dc.html",
+      "x": 0,
+      "y": 10216,
+      "w": 390,
+      "h": 844,
+      "title": "Meter reading"
+    },
+    {
+      "file": "MeterHistory.dc.html",
+      "x": 470,
+      "y": 10216,
+      "w": 390,
+      "h": 844,
+      "title": "Meter history"
+    },
+    {
+      "file": "WhatIf.dc.html",
+      "x": 1880,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "What-if savings"
+    },
+    {
+      "file": "Goal.dc.html",
+      "x": 2350,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "Bill target"
+    },
+    {
+      "file": "PrivacySettings.dc.html",
+      "x": 2820,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "Privacy settings"
+    },
+    {
+      "file": "Help.dc.html",
+      "x": 3290,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "Help (tap Contact / Report for the form)",
+      "is_interactive": true
+    },
+    {
+      "file": "EditProfile.dc.html",
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Edit profile (tap Change password / back)",
+      "is_interactive": true
+    },
+    {
+      "file": "Homes.dc.html",
+      "x": 470,
+      "y": 11480,
+      "w": 390,
+      "h": 844,
+      "title": "My homes"
+    },
+    {
+      "file": "AddHome.dc.html",
+      "x": 940,
+      "y": 11480,
+      "w": 390,
+      "h": 1120,
+      "title": "Edit home (tap Delete for the pop-up)",
+      "is_interactive": true
+    },
+    {
+      "file": "Members.dc.html",
+      "x": 1880,
+      "y": 11480,
+      "w": 390,
+      "h": 844,
+      "title": "Members (tap invite / a member)",
+      "is_interactive": true
+    },
+    {
+      "file": "JoinHome.dc.html",
+      "x": 2350,
+      "y": 11480,
+      "w": 390,
+      "h": 844,
+      "title": "Join a home (invite link)"
+    },
+    {
+      "file": "Setup1.dc.html",
+      "x": 470,
+      "y": 12860,
+      "w": 390,
+      "h": 844,
+      "title": "Setup 1: your home"
+    },
+    {
+      "file": "Setup2.dc.html",
+      "x": 940,
+      "y": 12860,
+      "w": 390,
+      "h": 844,
+      "title": "Setup 2: billing cycle"
+    },
+    {
+      "file": "Setup3.dc.html",
+      "x": 1410,
+      "y": 12860,
+      "w": 390,
+      "h": 940,
+      "title": "Setup 3: appliances (full page)"
+    },
+    {
+      "file": "DevNotes.dc.html",
+      "x": 0,
+      "y": 14220,
+      "w": 1280,
+      "h": 2980,
+      "title": "Dev notes",
+      "expand": "fill"
+    },
+    {
+      "file": "AppliancesStates.dc.html",
+      "x": -80,
+      "y": 18000,
+      "w": 1250,
+      "h": 900,
+      "title": "Appliances: empty, loading, error"
+    },
+    {
+      "file": "InsightsStates.dc.html",
+      "x": 1250,
+      "y": 18000,
+      "w": 1250,
+      "h": 900,
+      "title": "Insights: not enough data, loading, error"
+    },
+    {
+      "file": "AlertsStates.dc.html",
+      "x": 2580,
+      "y": 18000,
+      "w": 1250,
+      "h": 900,
+      "title": "Alerts: empty, loading, error"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "tabs",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 2270,
+      "text": "Tab screens",
+      "kind": "title1"
+    },
+    {
+      "id": "secondary",
+      "x": 0,
+      "y": 964,
+      "w": 240,
+      "maxW": 1330,
+      "text": "Secondary screens",
+      "kind": "title1"
+    },
+    {
+      "id": "states",
+      "x": 0,
+      "y": 2228,
+      "w": 240,
+      "maxW": 1330,
+      "text": "Home states",
+      "kind": "title1"
+    },
+    {
+      "id": "placeholders",
+      "x": 2820,
+      "y": 0,
+      "w": 360,
+      "text": "Placeholders: every [bracket] is a slot for real data. On Insights, bar heights and appliance bar lengths only show the chart style. Billing-cycle bars come from bills, the dashed bar from the prediction, daily bars from meter readings (same height across one reading interval).",
+      "fill": "orange"
+    },
+    {
+      "id": "auth",
+      "x": 0,
+      "y": 3492,
+      "w": 240,
+      "maxW": 2740,
+      "text": "Sign in & account",
+      "kind": "title1"
+    },
+    {
+      "id": "legal",
+      "x": 0,
+      "y": 4756,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Legal & account deletion",
+      "kind": "title1"
+    },
+    {
+      "id": "lawyer",
+      "x": 1880,
+      "y": 5056,
+      "w": 360,
+      "text": "Terms and Privacy are page structure, not final wording. Bracketed parts need your real providers, retention periods and contacts, and a Thai lawyer should review the final text. Host both on your website and open them in an in-app browser.",
+      "fill": "orange"
+    },
+    {
+      "id": "tariff",
+      "x": 0,
+      "y": 6816,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Tariff & bills",
+      "kind": "title1"
+    },
+    {
+      "id": "tariffNote",
+      "x": 1410,
+      "y": 7116,
+      "w": 360,
+      "text": "Tariff data: tier limits (150 / 400 units) follow the residential normal-rate structure; all rates, service charge, Ft and VAT are [placeholders]. Load them as dated tables from the official MEA/PEA tariffs so Ft updates need no app release. The tier bar fill is illustrative.",
+      "fill": "orange"
+    },
+    {
+      "id": "appliances",
+      "x": 0,
+      "y": 8336,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Add & edit appliances",
+      "kind": "title1"
+    },
+    {
+      "id": "presetNote",
+      "x": 1410,
+      "y": 8636,
+      "w": 360,
+      "text": "Preset wattages and standby values are [placeholders]. Fill them from a reviewed table per size (BTU, fridge cubic feet, screen size) and always let the user overwrite them. BTU is cooling capacity, not electrical input: never convert it with a fixed formula.",
+      "fill": "orange"
+    },
+    {
+      "id": "meter",
+      "x": 0,
+      "y": 9916,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Meter readings & bill prediction",
+      "kind": "title1"
+    },
+    {
+      "id": "predictNote",
+      "x": 940,
+      "y": 10216,
+      "w": 360,
+      "text": "Prediction on Home: average kWh per day from meter readings × days left in the billing cycle, then priced with the progressive tariff, Ft and VAT. With no readings yet, fall back to the appliance estimate and change the source line on Home to say so. The billing cycle ends on the utility's meter-reading date, not the calendar month.",
+      "fill": "orange"
+    },
+    {
+      "id": "homes",
+      "x": 0,
+      "y": 11180,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Multiple homes",
+      "kind": "title1"
+    },
+    {
+      "id": "homesNote",
+      "x": 1410,
+      "y": 11480,
+      "w": 360,
+      "text": "Data model: every appliance, meter reading, bill, tariff choice, billing cycle and target belongs to one home (home_id). The app remembers the last home viewed. Block deleting the last remaining home. Household sharing can later attach members to a home.",
+      "fill": "orange"
+    },
+    {
+      "id": "note-qgqmu3",
+      "x": 1415,
+      "y": 12359,
+      "w": 240,
+      "text": "When deleting homes, there should be a confirmation pop up."
+    },
+    {
+      "id": "setup",
+      "x": 0,
+      "y": 12560,
+      "w": 240,
+      "maxW": 1800,
+      "text": "First-run setup",
+      "kind": "title1"
+    },
+    {
+      "id": "offlineNote",
+      "x": 1880,
+      "y": 12860,
+      "w": 360,
+      "text": "Guest mode (โหมดผู้เยี่ยมชม): using the app without an account. Welcome › 'ใช้งานแบบผู้เยี่ยมชม' opens a confirm pop-up over Welcome before setup. Guest data lives only on this device: no backup or sync, lost if the app is deleted, its data cleared or the phone changes. The app still goes online to download tariff and Ft updates. Signing up later moves the local data into the account and starts sync.",
+      "fill": "orange"
+    },
+    {
+      "id": "flowNote",
+      "x": 1880,
+      "y": 13380,
+      "w": 360,
+      "text": "Flow: Sign up › OTP › Setup 1 › 2 › 3 › Home. Guest: Welcome › guest pop-up (on Welcome) › Setup 1 › 2 › 3 › Home (guest). Only the province is required; skipping step 3 lands on the empty Home.",
+      "fill": "teal"
+    },
+    {
+      "id": "guestBanner",
+      "x": 1880,
+      "y": 2528,
+      "w": 360,
+      "text": "Guest banner: shown at the top of Home only while there is no account; never rendered for signed-in users. The X hides it for 7 days, then it comes back, so the risk is not forgotten. 'สมัครสมาชิก' opens Sign up, which keeps the local data.",
+      "fill": "orange"
+    },
+    {
+      "id": "devnotes",
+      "x": 0,
+      "y": 13920,
+      "w": 240,
+      "maxW": 1280,
+      "text": "Dev notes (exports with the HTML)",
+      "kind": "title1"
+    },
+    {
+      "id": "statesRow",
+      "x": -80,
+      "y": 17700,
+      "w": 240,
+      "maxW": 3910,
+      "text": "Empty, loading & error states",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

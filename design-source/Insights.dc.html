@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>วิเคราะห์การใช้ไฟ</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&amp;family=Prompt:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#03292A}
+a{color:#F3CD7A}a:hover{color:#FFE2A3}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #F3CD7A;outline-offset:3px}
+</style>
+</helmet>
+<div style="width: 390px; height: 1420px; position: relative; overflow: hidden; box-sizing: border-box; font-family: 'Poppins', 'Prompt', sans-serif; color: #FFFFFF; background: radial-gradient(130% 35% at 95% 0%, rgba(104,156,144,0.55) 0%, rgba(104,156,144,0) 65%), linear-gradient(178deg, #2A615B 0%, #164540 25%, #07322E 55%, #032A27 100%)">
+<main style="padding: 52px 24px 110px; display: flex; flex-direction: column; gap: 16px">
+
+<header style="display: flex; flex-direction: column; gap: 2px">
+<div style="height: 44px; display: flex; align-items: center">
+<h1 style="margin: 0; font-size: 26px; font-weight: 600">วิเคราะห์การใช้ไฟ</h1>
+</div>
+<span style="font-size: 13px; color: #C4D6D2">[ชื่อบ้าน 1] · จากเลขมิเตอร์และบิลที่บันทึก</span>
+</header>
+
+<div role="group" aria-label="ช่วงเวลา" style="display: flex; padding: 4px; border-radius: 26px; background: rgba(0,22,20,0.45); border: 1px solid rgba(255,255,255,0.08)">
+<button type="button" aria-pressed="false" style="flex: 1; height: 44px; border: 0; border-radius: 22px; background: transparent; color: #D6E4E1; font-size: 14px">รายวัน</button>
+<button type="button" aria-pressed="true" style="flex: 1; height: 44px; border: 0; border-radius: 22px; background: #FFFFFF; color: #0B3A35; font-size: 14px; font-weight: 500">รอบบิล</button>
+<button type="button" aria-pressed="false" style="flex: 1; height: 44px; border: 0; border-radius: 22px; background: transparent; color: #D6E4E1; font-size: 14px">รายปี</button>
+</div>
+
+<section aria-labelledby="cycles" style="border-radius: 20px; border: 1px solid rgba(255,255,255,0.08); background: rgba(0,22,20,0.42); padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h2 id="cycles" style="margin: 0; font-size: 16px; font-weight: 500">ค่าไฟ 6 รอบบิลล่าสุด</h2>
+<span style="font-size: 12px; color: #C4D6D2">แท่งคือหน่วยที่ใช้ ตัวเลขคือยอดบิล</span>
+</div>
+<a href="BillEntry.dc.html" style="flex: 0 0 auto; padding: 6px 0; font-size: 13px">บันทึกบิล</a>
+</div>
+<div role="img" aria-label="กราฟค่าไฟ 6 รอบบิล รอบปัจจุบันคาดว่า [kWh] kWh ฿[ยอดเงิน]" style="display: flex; flex-direction: column; gap: 6px">
+<div style="height: 168px; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 2px; border-bottom: 1px solid rgba(201,180,110,0.45)">
+<div style="width: 40px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px"><span style="font-size: 10px; color: #C4D6D2">฿[..]</span><div style="width: 30px; height: 58%; border-radius: 8px 8px 0 0; background: rgba(255,255,255,0.26)"></div></div>
+<div style="width: 40px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px"><span style="font-size: 10px; color: #C4D6D2">฿[..]</span><div style="width: 30px; height: 66%; border-radius: 8px 8px 0 0; background: rgba(255,255,255,0.26)"></div></div>
+<div style="width: 40px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px"><span style="font-size: 10px; color: #C4D6D2">฿[..]</span><div style="width: 30px; height: 72%; border-radius: 8px 8px 0 0; background: rgba(255,255,255,0.26)"></div></div>
+<div style="width: 40px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px"><span style="font-size: 10px; color: #C4D6D2">฿[..]</span><div style="width: 30px; height: 61%; border-radius: 8px 8px 0 0; background: rgba(255,255,255,0.26)"></div></div>
+<div style="width: 40px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px"><span style="font-size: 10px; color: #C4D6D2">฿[..]</span><div style="width: 30px; height: 64%; border-radius: 8px 8px 0 0; background: rgba(255,255,255,0.26)"></div></div>
+<div style="width: 40px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px"><span style="font-size: 10px; font-weight: 600; color: #F3CD7A">฿[..]</span><div style="width: 30px; height: 78%; box-sizing: border-box; border-radius: 8px 8px 0 0; border: 1.5px dashed #F3CD7A; border-bottom: 0; display: flex; align-items: flex-end"><div style="width: 100%; height: 55%; background: #F3CD7A"></div></div></div>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 0 2px; font-size: 11px; color: #C4D6D2">
+<span style="width: 40px; text-align: center">ก.ค.</span><span style="width: 40px; text-align: center">ส.ค.</span><span style="width: 40px; text-align: center">ก.ย.</span><span style="width: 40px; text-align: center">ต.ค.</span><span style="width: 40px; text-align: center">พ.ย.</span><span style="width: 40px; text-align: center; color: #F3CD7A; font-weight: 500">ธ.ค.</span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: #D6E4E1">
+<span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 3px; background: rgba(255,255,255,0.4)"></span>บิลจริง</span>
+<span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 3px; background: #F3CD7A"></span>รอบนี้ถึงวันนี้</span>
+<span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; box-sizing: border-box; border-radius: 3px; border: 1.5px dashed #F3CD7A"></span>คาดการณ์ถึงสิ้นรอบ</span>
+</div>
+</section>
+
+<section aria-labelledby="yoy" style="border-radius: 20px; border: 1px solid rgba(255,255,255,0.08); background: rgba(0,22,20,0.42); padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 id="yoy" style="margin: 0; font-size: 16px; font-weight: 500">เทียบกับรอบเดียวกันปีที่แล้ว</h2>
+<div style="display: flex; align-items: stretch">
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #C4D6D2">ธ.ค. ปีนี้ (คาดการณ์)</span><span style="font-size: 18px; font-weight: 600">[kWh] <span style="font-size: 12px; font-weight: 400; color: #C4D6D2">kWh</span></span></div>
+<div aria-hidden="true" style="width: 1px; background: rgba(201,180,110,0.55); margin: 0 14px"></div>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #C4D6D2">ธ.ค. ปีที่แล้ว</span><span style="font-size: 18px; font-weight: 600">[kWh] <span style="font-size: 12px; font-weight: 400; color: #C4D6D2">kWh</span></span></div>
+</div>
+<span style="font-size: 14px">ใช้ไฟ <span style="font-weight: 600; color: #F3CD7A">[±%]</span> จากปีที่แล้ว</span>
+</section>
+
+<section aria-labelledby="daily" style="border-radius: 20px; border: 1px solid rgba(255,255,255,0.08); background: rgba(0,22,20,0.42); padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h2 id="daily" style="margin: 0; font-size: 16px; font-weight: 500">การใช้ไฟรายวัน 14 วันล่าสุด</h2>
+<span style="font-size: 12px; line-height: 1.5; color: #C4D6D2">เฉลี่ยระหว่างการจดมิเตอร์แต่ละครั้ง ยิ่งจดบ่อย กราฟยิ่งละเอียด</span>
+</div>
+<div role="img" aria-label="การใช้ไฟรายวัน ช่วงที่ใช้มากที่สุด [วันที่] ถึง [วันที่] เฉลี่ย [kWh] kWh ต่อวัน" style="display: flex; flex-direction: column; gap: 6px">
+<div style="height: 96px; display: flex; align-items: flex-end; gap: 10px; border-bottom: 1px solid rgba(201,180,110,0.45)">
+<div style="flex: 5; height: 100%; display: flex; align-items: flex-end; gap: 3px"><div style="flex: 1; height: 52%; border-radius: 4px 4px 0 0; background: rgba(255,255,255,0.26)"></div><div style="flex: 1; height: 52%; border-radius: 4px 4px 0 0; background: rgba(255,255,255,0.26)"></div><div style="flex: 1; height: 52%; border-radius: 4px 4px 0 0; background: rgba(255,255,255,0.26)"></div><div style="flex: 1; height: 52%; border-radius: 4px 4px 0 0; background: rgba(255,255,255,0.26)"></div><div style="flex: 1; height: 52%; border-radius: 4px 4px 0 0; background: rgba(255,255,255,0.26)"></div></div>
+<div style="flex: 4; height: 100%; display: flex; align-items: flex-end; gap: 3px"><div style="flex: 1; height: 84%; border-radius: 4px 4px 0 0; background: #F3CD7A"></div><div style="flex: 1; height: 84%; border-radius: 4px 4px 0 0; background: #F3CD7A"></div><div style="flex: 1; height: 84%; border-radius: 4px 4px 0 0; background: #F3CD7A"></div><div style="flex: 1; height: 84%; border-radius: 4px 4px 0 0; background: #F3CD7A"></div></div>
+<div style="flex: 5; height: 100%; display: flex; align-items: flex-end; gap: 3px"><div style="flex: 1; height: 60%; border-radius: 4px 4px 0 0; background: rgba(255,255,255,0.26)"></div><div style="flex: 1; height: 60%; border-radius: 4px 4px 0 0; background: rgba(255,255,255,0.26)"></div><div style="flex: 1; height: 60%; border-radius: 4px 4px 0 0; background: rgba(255,255,255,0.26)"></div><div style="flex: 1; height: 60%; border-radius: 4px 4px 0 0; background: rgba(255,255,255,0.26)"></div><div style="flex: 1; height: 60%; border-radius: 4px 4px 0 0; background: rgba(255,255,255,0.26)"></div></div>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 11px; color: #C4D6D2"><span>[วันที่]</span><span>วันนี้</span></div>
+</div>
+<div style="display: flex; align-items: stretch; padding-top: 2px">
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #C4D6D2">เฉลี่ยต่อวัน</span><span style="font-size: 17px; font-weight: 600">[kWh] <span style="font-size: 12px; font-weight: 400; color: #C4D6D2">kWh</span></span></div>
+<div aria-hidden="true" style="width: 1px; background: rgba(201,180,110,0.55); margin: 0 14px"></div>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #C4D6D2">ช่วงที่ใช้มากที่สุด</span><span style="font-size: 14px; font-weight: 600">[วันที่]–[วันที่]</span></div>
+</div>
+</section>
+
+<section aria-labelledby="by-app" style="border-radius: 20px; border: 1px solid rgba(255,255,255,0.08); background: rgba(0,22,20,0.42); padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 id="by-app" style="margin: 0; font-size: 16px; font-weight: 500">แยกตามเครื่องใช้ไฟฟ้า</h2>
+<span style="font-size: 12px; color: #C4D6D2">เทียบรอบก่อน</span>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 14px">
+<li style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; gap: 8px"><span>แอร์ห้องนอน</span><span><span style="font-weight: 500">[kWh] kWh</span> <span style="color: #C4D6D2">[±%]</span></span></div><div aria-hidden="true" style="height: 6px; border-radius: 3px; background: rgba(255,255,255,0.1)"><div style="width: 78%; height: 6px; border-radius: 3px; background: #F3CD7A"></div></div></li>
+<li style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; gap: 8px"><span>ตู้เย็น</span><span><span style="font-weight: 500">[kWh] kWh</span> <span style="color: #C4D6D2">[±%]</span></span></div><div aria-hidden="true" style="height: 6px; border-radius: 3px; background: rgba(255,255,255,0.1)"><div style="width: 42%; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.55)"></div></div></li>
+<li style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; gap: 8px"><span>เครื่องทำน้ำอุ่น</span><span><span style="font-weight: 500">[kWh] kWh</span> <span style="color: #C4D6D2">[±%]</span></span></div><div aria-hidden="true" style="height: 6px; border-radius: 3px; background: rgba(255,255,255,0.1)"><div style="width: 30%; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.55)"></div></div></li>
+<li style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; gap: 8px"><span>อื่น ๆ</span><span><span style="font-weight: 500">[kWh] kWh</span> <span style="color: #C4D6D2">[±%]</span></span></div><div aria-hidden="true" style="height: 6px; border-radius: 3px; background: rgba(255,255,255,0.1)"><div style="width: 24%; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.55)"></div></div></li>
+</ul>
+<a href="Appliances.dc.html" style="align-self: flex-start; padding: 6px 0; font-size: 14px; font-weight: 500">ดูเครื่องใช้ไฟฟ้าทั้งหมด</a>
+</section>
+
+</main>
+
+<nav aria-label="เมนูหลัก" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; box-sizing: border-box; padding: 6px 8px 20px; display: flex; background: rgba(2,30,27,0.95); border-top: 1px solid rgba(201,180,110,0.4)">
+<a href="Main.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #B8CCC8; font-size: 11px">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path></svg><span>หน้าหลัก</span></a>
+<a href="Calculator.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #B8CCC8; font-size: 11px">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5.97 4.06L14.09 6l1.41 1.41L16.91 6l1.06 1.06-1.41 1.41 1.41 1.41-1.06 1.06-1.41-1.4-1.41 1.41-1.06-1.06 1.41-1.41-1.41-1.42zm-6.78.66h5v1.5h-5v-1.5zM11.5 16h-2v2H8v-2H6v-1.5h2v-2h1.5v2h2V16zm6.5 1.25h-5v-1.5h5v1.5zm0-2.5h-5v-1.5h5v1.5z"></path></svg><span>คำนวณ</span></a>
+<a href="Appliances.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #B8CCC8; font-size: 11px">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M16.01 7L16 3h-2v4h-4V3H8v4h-.01C7 6.99 6 7.99 6 8.99v5.49L9.5 18v3h5v-3l3.5-3.51v-5.5c0-1-1-2-1.99-1.99z"></path></svg><span>เครื่องใช้</span></a>
+<a href="Insights.dc.html" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #F3CD7A; font-size: 11px; font-weight: 500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"></path></svg><span>วิเคราะห์</span></a>
+<a href="Profile.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #B8CCC8; font-size: 11px">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg><span>โปรไฟล์</span></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1420}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

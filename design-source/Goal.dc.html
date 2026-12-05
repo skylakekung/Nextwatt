@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>เป้าหมายค่าไฟ</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&amp;family=Prompt:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#03292A}
+a{color:#F3CD7A}a:hover{color:#FFE2A3}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #F3CD7A;outline-offset:3px}
+input::placeholder{color:rgba(196,214,210,0.6)}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; font-family: 'Poppins', 'Prompt', sans-serif; color: #FFFFFF; background: radial-gradient(130% 55% at 95% 0%, rgba(104,156,144,0.55) 0%, rgba(104,156,144,0) 65%), linear-gradient(172deg, #2A615B 0%, #164540 42%, #07322E 78%, #032A27 100%)">
+<main style="padding: 52px 24px 0; display: flex; flex-direction: column; gap: 16px">
+
+<header style="display: flex; flex-direction: column; gap: 2px">
+<div style="height: 44px; display: flex; align-items: center; gap: 8px; margin-left: -10px">
+<a href="Profile.dc.html" aria-label="กลับ" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"></path></svg></a>
+<h1 style="margin: 0; font-size: 20px; font-weight: 600">เป้าหมายค่าไฟ</h1>
+</div>
+<p style="margin: 0; font-size: 14px; color: #D6E4E1">[ชื่อบ้าน 1] · ต่อรอบบิล</p>
+</header>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="goal" style="font-size: 15px">ไม่อยากให้ค่าไฟเกิน</label>
+<div style="display: flex; align-items: center; height: 72px; border-radius: 18px; border: 2px solid #F3CD7A; background: rgba(0,0,0,0.25); overflow: hidden">
+<span style="padding: 0 4px 0 20px; font-size: 26px; font-weight: 600; color: #C4D6D2">฿</span>
+<input id="goal" type="text" inputmode="decimal" placeholder="[เป้าหมาย]" aria-describedby="goal-eq" style="flex: 1; min-width: 0; height: 68px; box-sizing: border-box; padding: 0 16px 0 6px; border: 0; background: transparent; color: #FFFFFF; font-size: 30px; font-weight: 600">
+</div>
+<span id="goal-eq" style="font-size: 13px; color: #C4D6D2">ประมาณ [kWh] kWh ต่อรอบ หรือ [kWh] kWh ต่อวัน</span>
+</div>
+
+<section aria-labelledby="goal-suggest" style="padding: 16px; border-radius: 18px; background: rgba(0,22,20,0.42); border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h2 id="goal-suggest" style="margin: 0; font-size: 15px; font-weight: 500">ตั้งจากบิลที่ผ่านมา</h2>
+<span style="font-size: 13px; color: #C4D6D2">เฉลี่ย 3 รอบล่าสุด ฿[ยอดเงิน]</span>
+</div>
+<div style="display: flex; gap: 8px">
+<button type="button" style="flex: 1 1 0; min-width: 0; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.22); background: transparent; color: #FFFFFF; font-size: 14px">ลด 5%</button>
+<button type="button" style="flex: 1 1 0; min-width: 0; height: 44px; border-radius: 22px; border: 1px solid #FFFFFF; background: #FFFFFF; color: #0B3A35; font-size: 14px; font-weight: 500">ลด 10%</button>
+<button type="button" style="flex: 1 1 0; min-width: 0; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.22); background: transparent; color: #FFFFFF; font-size: 14px">ลด 15%</button>
+</div>
+</section>
+
+<section aria-label="การเตือน" style="border-radius: 18px; background: rgba(0,22,20,0.42); border: 1px solid rgba(255,255,255,0.08); padding: 0 16px">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 64px; border-bottom: 1px solid rgba(255,255,255,0.08)">
+<span id="g1" style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px">เตือนเมื่อใช้ถึง [%] ของเป้า</span><span style="font-size: 12px; color: #C4D6D2">ระหว่างรอบบิล</span></span>
+<button type="button" role="switch" aria-checked="true" aria-labelledby="g1" style="width: 56px; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: flex-end"><span style="width: 52px; height: 32px; border-radius: 16px; background: #F3CD7A; display: flex; align-items: center; justify-content: flex-end; padding: 3px; box-sizing: border-box"><span style="width: 26px; height: 26px; border-radius: 13px; background: #1F1B10"></span></span></button>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 64px">
+<span id="g2" style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px">เตือนเมื่อคาดว่าจะเกินเป้า</span><span style="font-size: 12px; color: #C4D6D2">จากการคาดการณ์ถึงสิ้นรอบ</span></span>
+<button type="button" role="switch" aria-checked="true" aria-labelledby="g2" style="width: 56px; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: flex-end"><span style="width: 52px; height: 32px; border-radius: 16px; background: #F3CD7A; display: flex; align-items: center; justify-content: flex-end; padding: 3px; box-sizing: border-box"><span style="width: 26px; height: 26px; border-radius: 13px; background: #1F1B10"></span></span></button>
+</div>
+</section>
+
+<a href="Profile.dc.html" style="height: 52px; border-radius: 26px; background: #F3CD7A; color: #1F1B10; font-size: 16px; font-weight: 500; text-decoration: none; display: flex; align-items: center; justify-content: center">บันทึกเป้าหมาย</a>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

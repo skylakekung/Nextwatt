@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ยืนยันอีเมลด้วยรหัส OTP</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&amp;family=Prompt:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#022824}
+a{color:#F3CD7A}a:hover{color:#FFE2A3}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #F3CD7A;outline-offset:3px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; font-family: 'Poppins', 'Prompt', sans-serif; color: #FFFFFF; background: radial-gradient(90% 45% at 72% 18%, rgba(110,160,148,0.5) 0%, rgba(110,160,148,0) 70%), linear-gradient(175deg, #2C655F 0%, #1B4C47 40%, #07322E 75%, #022824 100%)">
+<main style="padding: 52px 24px 0; display: flex; flex-direction: column">
+
+<a href="SignUp.dc.html" aria-label="กลับ" style="width: 44px; height: 44px; margin-left: -10px; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"></path></svg></a>
+
+<div style="margin-top: 20px; font-weight: 800; font-size: 22px; letter-spacing: 0.14em; line-height: 1">NE<span style="color: #F3CD7A">XT</span>WATT</div>
+<h1 style="margin: 28px 0 6px; font-size: 26px; font-weight: 600">ยืนยันอีเมล</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #D6E4E1">ใส่รหัส 6 หลักที่เราส่งไปที่ <span style="color: #FFFFFF; font-weight: 500">[อีเมล]</span></p>
+<a href="SignUp.dc.html" style="align-self: flex-start; font-size: 14px; font-weight: 500; padding: 8px 0">แก้ไขอีเมล</a>
+
+<form style="margin-top: 20px; display: flex; flex-direction: column; gap: 24px">
+<fieldset style="margin: 0; padding: 0; border: 0">
+<legend style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">รหัส OTP 6 หลัก</legend>
+<div style="display: flex; justify-content: space-between">
+<input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="หลักที่ 1" style="width: 48px; height: 58px; box-sizing: border-box; border-radius: 14px; border: 2px solid #F3CD7A; background: rgba(0,0,0,0.25); color: #FFFFFF; font-size: 24px; font-weight: 600; text-align: center">
+<input type="text" inputmode="numeric" maxlength="1" aria-label="หลักที่ 2" style="width: 48px; height: 58px; box-sizing: border-box; border-radius: 14px; border: 1px solid rgba(255,255,255,0.24); background: rgba(0,0,0,0.2); color: #FFFFFF; font-size: 24px; font-weight: 600; text-align: center">
+<input type="text" inputmode="numeric" maxlength="1" aria-label="หลักที่ 3" style="width: 48px; height: 58px; box-sizing: border-box; border-radius: 14px; border: 1px solid rgba(255,255,255,0.24); background: rgba(0,0,0,0.2); color: #FFFFFF; font-size: 24px; font-weight: 600; text-align: center">
+<input type="text" inputmode="numeric" maxlength="1" aria-label="หลักที่ 4" style="width: 48px; height: 58px; box-sizing: border-box; border-radius: 14px; border: 1px solid rgba(255,255,255,0.24); background: rgba(0,0,0,0.2); color: #FFFFFF; font-size: 24px; font-weight: 600; text-align: center">
+<input type="text" inputmode="numeric" maxlength="1" aria-label="หลักที่ 5" style="width: 48px; height: 58px; box-sizing: border-box; border-radius: 14px; border: 1px solid rgba(255,255,255,0.24); background: rgba(0,0,0,0.2); color: #FFFFFF; font-size: 24px; font-weight: 600; text-align: center">
+<input type="text" inputmode="numeric" maxlength="1" aria-label="หลักที่ 6" style="width: 48px; height: 58px; box-sizing: border-box; border-radius: 14px; border: 1px solid rgba(255,255,255,0.24); background: rgba(0,0,0,0.2); color: #FFFFFF; font-size: 24px; font-weight: 600; text-align: center">
+</div>
+</fieldset>
+<a href="Setup1.dc.html" style="height: 52px; border-radius: 26px; background: #F3CD7A; color: #1F1B10; font-size: 16px; font-weight: 500; text-decoration: none; display: flex; align-items: center; justify-content: center">ยืนยันและเริ่มใช้งาน</a>
+</form>
+
+<div style="margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center">
+<span style="font-size: 14px; color: #D6E4E1">ไม่ได้รับรหัส?</span>
+<button type="button" aria-disabled="true" style="height: 44px; padding: 0 12px; border: 0; background: transparent; color: #C4D6D2; font-size: 14px; cursor: default">ขอรหัสใหม่ได้ใน [วินาที] วินาที</button>
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

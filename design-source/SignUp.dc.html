@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>สมัครสมาชิก</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&amp;family=Prompt:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#022824}
+a{color:#F3CD7A}a:hover{color:#FFE2A3}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #F3CD7A;outline-offset:3px}
+input::placeholder{color:#B8CCC8}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; font-family: 'Poppins', 'Prompt', sans-serif; color: #FFFFFF; background: radial-gradient(90% 45% at 72% 18%, rgba(110,160,148,0.5) 0%, rgba(110,160,148,0) 70%), linear-gradient(175deg, #2C655F 0%, #1B4C47 40%, #07322E 75%, #022824 100%)">
+<main style="padding: 52px 24px 0; display: flex; flex-direction: column">
+
+<header style="height: 44px; display: flex; align-items: center; justify-content: space-between">
+<a href="LoginEmail.dc.html" aria-label="กลับ" style="width: 44px; height: 44px; margin-left: -10px; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"></path></svg></a>
+<div style="font-weight: 800; font-size: 18px; letter-spacing: 0.14em; line-height: 1">NE<span style="color: #F3CD7A">XT</span>WATT</div>
+<span aria-hidden="true" style="width: 34px"></span>
+</header>
+
+<h1 style="margin: 20px 0 4px; font-size: 26px; font-weight: 600">สร้างบัญชี</h1>
+<p style="margin: 0; font-size: 15px; color: #D6E4E1">บันทึกข้อมูลค่าไฟและเข้าใช้ได้ทุกเครื่อง</p>
+
+<form style="margin-top: 22px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="su-name" style="font-size: 14px; color: #D6E4E1">ชื่อ</label>
+<input id="su-name" type="text" autocomplete="name" placeholder="ชื่อที่ใช้แสดงในแอป" style="height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.24); background: rgba(0,0,0,0.2); color: #FFFFFF; font-size: 16px">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="su-email" style="font-size: 14px; color: #D6E4E1">อีเมล</label>
+<input id="su-email" type="email" autocomplete="email" placeholder="name@example.com" style="height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.24); background: rgba(0,0,0,0.2); color: #FFFFFF; font-size: 16px">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="su-phone" style="font-size: 14px; color: #D6E4E1">เบอร์โทรศัพท์ <span style="color: #C4D6D2">(ไม่บังคับ)</span></label>
+<div style="display: flex; height: 52px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.24); background: rgba(0,0,0,0.2); overflow: hidden">
+<span style="display: flex; align-items: center; padding: 0 14px; font-size: 16px; color: #D6E4E1; border-right: 1px solid rgba(255,255,255,0.18)">+66</span>
+<input id="su-phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="08X XXX XXXX" style="flex: 1; min-width: 0; height: 50px; box-sizing: border-box; padding: 0 14px; border: 0; background: transparent; color: #FFFFFF; font-size: 16px">
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="su-pw" style="font-size: 14px; color: #D6E4E1">รหัสผ่าน</label>
+<div style="position: relative">
+<input id="su-pw" type="password" autocomplete="new-password" aria-describedby="su-pw-hint" placeholder="ตั้งรหัสผ่าน" style="width: 100%; height: 52px; box-sizing: border-box; padding: 0 52px 0 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.24); background: rgba(0,0,0,0.2); color: #FFFFFF; font-size: 16px">
+<button type="button" aria-label="แสดงรหัสผ่าน" aria-pressed="false" style="position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: transparent; color: #C4D6D2; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"></path></svg></button>
+</div>
+<span id="su-pw-hint" style="font-size: 12px; color: #C4D6D2">อย่างน้อย [จำนวน] ตัวอักษร</span>
+</div>
+
+<label style="display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding-top: 4px; font-size: 13px; line-height: 1.55; color: #D6E4E1">
+<input type="checkbox" style="flex: 0 0 22px; width: 22px; height: 22px; margin: 0; accent-color: #F3CD7A">
+<span>ฉันยอมรับ <a href="Terms.dc.html">ข้อกำหนดการใช้งาน</a></span>
+</label>
+<p style="margin: -6px 0 0 34px; font-size: 13px; line-height: 1.55; color: #C4D6D2">ดูว่าเราใช้ข้อมูลของคุณอย่างไรใน <a href="Privacy.dc.html">นโยบายความเป็นส่วนตัว</a></p>
+
+<a href="Otp.dc.html" style="height: 52px; border-radius: 26px; background: #F3CD7A; color: #1F1B10; font-size: 16px; font-weight: 500; text-decoration: none; display: flex; align-items: center; justify-content: center">สร้างบัญชี</a>
+</form>
+
+</main>
+
+<footer style="position: absolute; left: 24px; right: 24px; bottom: 24px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<div aria-hidden="true" style="width: 100%; height: 1px; background: rgba(201,180,110,0.55)"></div>
+<p style="margin: 0; font-size: 14px; color: #D6E4E1">มีบัญชีอยู่แล้ว? <a href="LoginEmail.dc.html" style="display: inline-block; padding: 10px 0; font-weight: 500">เข้าสู่ระบบ</a></p>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

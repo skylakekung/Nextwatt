@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>คำนวณค่าไฟ</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&amp;family=Prompt:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#03292A}
+a{color:#F3CD7A}a:hover{color:#FFE2A3}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #F3CD7A;outline-offset:3px}
+input::placeholder{color:#B8CCC8}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; font-family: 'Poppins', 'Prompt', sans-serif; color: #FFFFFF; background: radial-gradient(130% 55% at 95% 0%, rgba(104,156,144,0.55) 0%, rgba(104,156,144,0) 65%), linear-gradient(172deg, #2A615B 0%, #164540 42%, #07322E 78%, #032A27 100%)">
+<main style="padding: 52px 24px 0; display: flex; flex-direction: column; gap: 16px">
+
+<header style="height: 44px; display: flex; align-items: center">
+<h1 style="margin: 0; font-size: 26px; font-weight: 600">คำนวณค่าไฟ</h1>
+</header>
+
+<div role="group" aria-label="รูปแบบการคำนวณ" style="display: flex; padding: 4px; border-radius: 26px; background: rgba(0,22,20,0.45); border: 1px solid rgba(255,255,255,0.08)">
+<sc-if value="{{ isAppliance }}" hint-placeholder-val="{{ true }}">
+<button type="button" aria-pressed="true" onClick="{{ toAppliance }}" style="flex: 1; height: 44px; border: 0; border-radius: 22px; background: #F3CD7A; color: #1F1B10; font-size: 15px; font-weight: 500">รายเครื่อง</button>
+<button type="button" aria-pressed="false" onClick="{{ toUnits }}" style="flex: 1; height: 44px; border: 0; border-radius: 22px; background: transparent; color: #D6E4E1; font-size: 15px">จากหน่วยไฟ</button>
+</sc-if>
+<sc-if value="{{ isUnits }}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-pressed="false" onClick="{{ toAppliance }}" style="flex: 1; height: 44px; border: 0; border-radius: 22px; background: transparent; color: #D6E4E1; font-size: 15px">รายเครื่อง</button>
+<button type="button" aria-pressed="true" onClick="{{ toUnits }}" style="flex: 1; height: 44px; border: 0; border-radius: 22px; background: #F3CD7A; color: #1F1B10; font-size: 15px; font-weight: 500">จากหน่วยไฟ</button>
+</sc-if>
+</div>
+
+<sc-if value="{{ isAppliance }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+
+<button type="button" aria-label="เลือกเครื่องใช้ไฟฟ้า: เครื่องปรับอากาศ" style="display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.08); background: rgba(0,22,20,0.42); color: #FFFFFF; text-align: left">
+<span style="flex: 0 0 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M22 11h-4.17l3.24-3.24-1.41-1.42L15 11h-2V9l4.66-4.66-1.42-1.41L13 6.17V2h-2v4.17L7.76 2.93 6.34 4.34 11 9v2H9L4.34 6.34 2.93 7.76 6.17 11H2v2h4.17l-3.24 3.24 1.41 1.42L9 13h2v2l-4.66 4.66 1.42 1.41L11 17.83V22h2v-4.17l3.24 3.24 1.42-1.41L13 15v-2h2l4.66 4.66 1.41-1.42L17.83 13H22z"></path></svg>
+</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 16px; font-weight: 500">เครื่องปรับอากาศ</span>
+<span style="font-size: 13px; color: #C4D6D2">กำลังไฟ [W] วัตต์</span>
+</span>
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#C4D6D2"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></svg>
+</button>
+
+<section aria-label="ปริมาณการใช้งาน" style="border-radius: 20px; border: 1px solid rgba(255,255,255,0.08); background: rgba(0,22,20,0.42); padding: 4px 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 64px; border-bottom: 1px solid rgba(255,255,255,0.08)">
+<span style="font-size: 15px">ชั่วโมงที่ใช้ต่อวัน</span>
+<div style="display: flex; align-items: center; gap: 4px">
+<button type="button" aria-label="ลดชั่วโมง" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.18); background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H5v-2h14v2z"></path></svg></button>
+<span style="min-width: 64px; text-align: center; font-size: 16px; font-weight: 500">[ชม.]</span>
+<button type="button" aria-label="เพิ่มชั่วโมง" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.18); background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path></svg></button>
+</div>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; height: 64px; border-bottom: 1px solid rgba(255,255,255,0.08)">
+<span style="font-size: 15px">จำนวนวันที่ใช้</span>
+<div style="display: flex; align-items: center; gap: 4px">
+<button type="button" aria-label="ลดจำนวนวัน" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.18); background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H5v-2h14v2z"></path></svg></button>
+<span style="min-width: 64px; text-align: center; font-size: 16px; font-weight: 500">[วัน]</span>
+<button type="button" aria-label="เพิ่มจำนวนวัน" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.18); background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path></svg></button>
+</div>
+</div>
+<a href="TariffSetup.dc.html" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 64px; color: #FFFFFF; text-decoration: none">
+<span style="font-size: 15px">อัตราค่าไฟ</span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: #C4D6D2">กฟน. · อัตราปกติ<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#C4D6D2"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></svg></span>
+</a>
+</section>
+
+<section aria-label="ผลการคำนวณ" style="border-radius: 20px; padding: 18px 20px; background: rgba(0,22,20,0.55); border: 1px solid rgba(201,180,110,0.45); display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; color: #C4D6D2">ทำให้ค่าไฟเพิ่มขึ้นประมาณ</span>
+<span style="font-size: 38px; font-weight: 600; line-height: 1.2; color: #F3CD7A">฿[ผลลัพธ์] <span style="font-size: 15px; font-weight: 400; color: #D6E4E1">ต่อเดือน</span></span>
+<span style="font-size: 14px">ใช้พลังงาน [kWh] kWh ต่อเดือน</span>
+<span style="margin-top: 8px; font-size: 12px; line-height: 1.55; color: #C4D6D2">คิดตามอัตราก้าวหน้า รวม Ft และภาษี เทียบกับการใช้ไฟทั้งบ้านของคุณ</span>
+</section>
+
+<button type="button" style="height: 52px; border: 0; border-radius: 26px; background: #F3CD7A; color: #1F1B10; font-size: 16px; font-weight: 500">บันทึกผลการคำนวณ</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isUnits }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="units" style="font-size: 15px">หน่วยไฟที่ใช้ในรอบบิล</label>
+<div style="display: flex; align-items: center; height: 68px; border-radius: 18px; border: 2px solid #F3CD7A; background: rgba(0,0,0,0.25); overflow: hidden">
+<input id="units" type="text" inputmode="numeric" placeholder="[kWh]" aria-describedby="units-hint" style="flex: 1; min-width: 0; height: 64px; box-sizing: border-box; padding: 0 18px; border: 0; background: transparent; color: #FFFFFF; font-size: 28px; font-weight: 600">
+<span style="padding: 0 18px; font-size: 15px; color: #C4D6D2">kWh</span>
+</div>
+<span id="units-hint" style="font-size: 12px; line-height: 1.55; color: #C4D6D2">ดูจากช่อง จำนวนหน่วย บนบิล หรือใส่ตัวเลขที่อยากลองคิด</span>
+</div>
+<a href="TariffSetup.dc.html" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px; padding: 0 16px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.08); background: rgba(0,22,20,0.42); color: #FFFFFF; text-decoration: none"><span style="font-size: 15px">อัตราค่าไฟ</span><span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: #C4D6D2">กฟน. · อัตราปกติ<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#C4D6D2"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></svg></span></a>
+<section aria-label="ค่าไฟจากหน่วยไฟ" style="border-radius: 20px; padding: 18px 20px; background: rgba(0,22,20,0.55); border: 1px solid rgba(201,180,110,0.45); display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; color: #C4D6D2">ค่าไฟโดยประมาณ</span>
+<span style="font-size: 38px; font-weight: 600; line-height: 1.15; color: #F3CD7A">฿[ยอดเงิน]</span>
+<div style="display: flex; flex-direction: column; gap: 6px; padding-top: 6px; font-size: 13px">
+<div style="display: flex; justify-content: space-between"><span style="color: #D6E4E1">ค่าพลังงานไฟฟ้า (ตามขั้นอัตรา)</span><span>฿[ยอดเงิน]</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #D6E4E1">ค่าบริการรายเดือน</span><span>฿[ยอดเงิน]</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #D6E4E1">ค่า Ft</span><span>฿[ยอดเงิน]</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #D6E4E1">ภาษีมูลค่าเพิ่ม [%]</span><span>฿[ยอดเงิน]</span></div>
+</div>
+<span style="margin-top: 6px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 13px; line-height: 1.55">ใช้เพิ่มอีก 10 หน่วย ค่าไฟเพิ่มประมาณ <span style="font-weight: 600">฿[ยอดเงิน]</span></span>
+</section>
+</div>
+</sc-if>
+
+</main>
+
+<nav aria-label="เมนูหลัก" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; box-sizing: border-box; padding: 6px 8px 20px; display: flex; background: rgba(2,30,27,0.95); border-top: 1px solid rgba(201,180,110,0.4)">
+<a href="Main.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #B8CCC8; font-size: 11px">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path></svg><span>หน้าหลัก</span></a>
+<a href="Calculator.dc.html" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #F3CD7A; font-size: 11px; font-weight: 500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5.970 4.06L14.09 6l1.41 1.41L16.91 6l1.06 1.06-1.41 1.41 1.41 1.41-1.06 1.06-1.41-1.4-1.41 1.41-1.06-1.06 1.41-1.41-1.41-1.42zm-6.78.66h5v1.5h-5v-1.5zM11.5 16h-2v2H8v-2H6v-1.5h2v-2h1.5v2h2V16zm6.5 1.25h-5v-1.5h5v1.5zm0-2.5h-5v-1.5h5v1.5z"></path></svg><span>คำนวณ</span></a>
+<a href="Appliances.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #B8CCC8; font-size: 11px">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M16.01 7L16 3h-2v4h-4V3H8v4h-.01C7 6.99 6 7.990 6 8.99v5.49L9.5 18v3h5v-3l3.5-3.51v-5.5c0-1-1-2-1.99-1.99z"></path></svg><span>เครื่องใช้</span></a>
+<a href="Insights.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #B8CCC8; font-size: 11px">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"></path></svg><span>วิเคราะห์</span></a>
+<a href="Profile.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #B8CCC8; font-size: 11px">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg><span>โปรไฟล์</span></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["appliance","units"],"default":"appliance","section":"สถานะ"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const mode = s.mode !== undefined ? s.mode : (this.props.mode ?? 'appliance');
+return {
+isAppliance: mode === 'appliance',
+isUnits: mode === 'units',
+toAppliance: () => this.setState({ mode: 'appliance' }),
+toUnits: () => this.setState({ mode: 'units' })
+};
+}
+}
+</script>
+</body>
+</html>

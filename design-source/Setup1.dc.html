@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ตั้งค่าบ้าน ขั้นที่ 1 จาก 3</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&amp;family=Prompt:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#022824}
+a{color:#F3CD7A}a:hover{color:#FFE2A3}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #F3CD7A;outline-offset:3px}
+input::placeholder{color:#B8CCC8}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; font-family: 'Poppins', 'Prompt', sans-serif; color: #FFFFFF; background: radial-gradient(90% 45% at 72% 18%, rgba(110,160,148,0.5) 0%, rgba(110,160,148,0) 70%), linear-gradient(175deg, #2C655F 0%, #1B4C47 40%, #07322E 75%, #022824 100%)">
+<main style="padding: 52px 24px 0; display: flex; flex-direction: column; gap: 18px">
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="height: 44px; display: flex; align-items: center; justify-content: space-between">
+<div style="font-weight: 800; font-size: 18px; letter-spacing: 0.14em; line-height: 1">NE<span style="color: #F3CD7A">XT</span>WATT</div>
+<span style="font-size: 13px; color: #C4D6D2">ขั้นที่ 1 จาก 3</span>
+</div>
+<div aria-hidden="true" style="display: flex; gap: 6px"><span style="flex: 1; height: 4px; border-radius: 2px; background: #F3CD7A"></span><span style="flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.18)"></span><span style="flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.18)"></span></div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 26px; font-weight: 600">บ้านของคุณ</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #D6E4E1">ใช้เลือกอัตราค่าไฟให้ตรงกับการไฟฟ้าในพื้นที่</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="s-prov" style="font-size: 14px; color: #D6E4E1">จังหวัด</label>
+<button id="s-prov" type="button" style="display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 16px; border-radius: 14px; border: 2px solid #F3CD7A; background: rgba(0,0,0,0.2); color: #B8CCC8; font-size: 16px; text-align: left"><span style="flex: 1">เลือกจังหวัด</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#C4D6D2"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"></path></svg></button>
+<span style="font-size: 12px; line-height: 1.55; color: #C4D6D2">เราจะเลือก กฟน. หรือ กฟภ. ให้อัตโนมัติ</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="s-name" style="font-size: 14px; color: #D6E4E1">ชื่อบ้าน</label>
+<input id="s-name" type="text" defaultValue="บ้านของฉัน" style="width: 100%; height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.24); background: rgba(0,0,0,0.2); color: #FFFFFF; font-size: 16px">
+</div>
+
+<div role="group" aria-labelledby="s-type" style="display: flex; flex-direction: column; gap: 8px">
+<span id="s-type" style="font-size: 14px; color: #D6E4E1">ประเภท</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" aria-pressed="true" style="height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid #FFFFFF; background: #FFFFFF; color: #0B3A35; font-size: 14px; font-weight: 500">บ้านเดี่ยว</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.22); background: transparent; color: #FFFFFF; font-size: 14px">ทาวน์โฮม</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.22); background: transparent; color: #FFFFFF; font-size: 14px">คอนโด</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.22); background: transparent; color: #FFFFFF; font-size: 14px">อื่น ๆ</button>
+</div>
+</div>
+
+</main>
+
+<footer style="position: absolute; left: 24px; right: 24px; bottom: 32px">
+<a href="Setup2.dc.html" style="height: 52px; border-radius: 26px; background: #F3CD7A; color: #1F1B10; font-size: 16px; font-weight: 500; text-decoration: none; display: flex; align-items: center; justify-content: center">ถัดไป</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

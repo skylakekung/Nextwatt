@@ -1,0 +1,25 @@
+/** Entry point: fonts, styles, the app model and the React root. */
+import '@fontsource/prompt/400.css';
+import '@fontsource/prompt/500.css';
+import '@fontsource/prompt/600.css';
+import '@fontsource/prompt/800.css';
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/500.css';
+import '@fontsource/poppins/600.css';
+import '@fontsource/poppins/800.css';
+import './styles.css';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { App } from './App.tsx';
+import { AppModel } from './data/app-model.ts';
+import { preferencesKV } from './lib/kv.ts';
+import { secureStore } from './lib/secure.ts';
+
+const baseUrl = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') ?? 'http://localhost:8080';
+const model = new AppModel({ kv: preferencesKV, secrets: secureStore, baseUrl });
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App model={model} />
+  </StrictMode>,
+);

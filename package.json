@@ -1,0 +1,14 @@
+{
+  "name": "nextwatt",
+  "private": true,
+  "version": "0.1.0",
+  "description": "NEXTWATT — household electricity estimator (Capacitor app + Node.js API)",
+  "workspaces": ["packages/shared", "server", "app"],
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "npm run test -w @nextwatt/shared && npm run test -w @nextwatt/server && npm run test -w @nextwatt/app",
+    "typecheck": "npm run typecheck -w @nextwatt/shared && npm run typecheck -w @nextwatt/server && npm run typecheck -w @nextwatt/app",
+    "dev:server": "npm run dev -w @nextwatt/server",
+    "dev:app": "npm run dev -w @nextwatt/app"
+  }
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>เครื่องใช้ไฟฟ้า: ว่าง กำลังโหลด และโหลดไม่สำเร็จ</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&amp;family=Prompt:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:transparent}
+a{color:#F3CD7A}a:hover{color:#FFE2A3}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #F3CD7A;outline-offset:3px}
+</style>
+</helmet>
+<div style="width: 1250px; height: 900px; display: flex; gap: 40px; font-family: 'Poppins', 'Prompt', sans-serif; color: #FFFFFF">
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 14px; color: #3F5E59">ว่าง: ยังไม่มีเครื่องใช้ไฟฟ้า</span>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; border-radius: 4px; background: radial-gradient(130% 55% at 95% 0%, rgba(104,156,144,0.55) 0%, rgba(104,156,144,0) 65%), linear-gradient(172deg, #2A615B 0%, #164540 42%, #07322E 78%, #032A27 100%)">
+<main style="height: 760px; box-sizing: border-box; padding: 52px 24px 0; display: flex; flex-direction: column">
+<div style="height: 44px; display: flex; align-items: center"><h1 style="margin: 0; font-size: 26px; font-weight: 600">เครื่องใช้ไฟฟ้า</h1></div>
+<section style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; padding: 0 8px 40px">
+<div aria-hidden="true" style="width: 72px; height: 72px; border-radius: 22px; background: rgba(243,205,122,0.14); color: #F3CD7A; display: flex; align-items: center; justify-content: center"><svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M16.01 7L16 3h-2v4h-4V3H8v4h-.01C7 6.99 6 7.99 6 8.99v5.49L9.5 18v3h5v-3l3.5-3.51v-5.5c0-1-1-2-1.99-1.99z"></path></svg></div>
+<h2 style="margin: 6px 0 0; font-size: 21px; font-weight: 600">ยังไม่มีเครื่องใช้ไฟฟ้าในบ้านนี้</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #D6E4E1">เริ่มจากเครื่องที่ใช้ไฟมาก เช่น แอร์ ตู้เย็น เครื่องทำน้ำอุ่น ค่าไฟที่คาดการณ์จะแม่นขึ้นทันที</p>
+<a href="AddAppliance.dc.html" style="margin-top: 12px; width: 100%; height: 52px; border-radius: 26px; background: #F3CD7A; color: #1F1B10; font-size: 16px; font-weight: 500; text-decoration: none; display: flex; align-items: center; justify-content: center">เพิ่มเครื่องใช้ไฟฟ้า</a>
+</section>
+</main>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: rgba(2,30,27,0.95); border-top: 1px solid rgba(201,180,110,0.4)"></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 14px; color: #3F5E59">กำลังโหลด</span>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; border-radius: 4px; background: radial-gradient(130% 55% at 95% 0%, rgba(104,156,144,0.55) 0%, rgba(104,156,144,0) 65%), linear-gradient(172deg, #2A615B 0%, #164540 42%, #07322E 78%, #032A27 100%)">
+<main aria-busy="true" style="padding: 52px 24px 0; display: flex; flex-direction: column; gap: 16px">
+<div style="height: 44px; display: flex; align-items: center"><h1 style="margin: 0; font-size: 26px; font-weight: 600">เครื่องใช้ไฟฟ้า</h1></div>
+<p role="status" style="margin: 0; font-size: 14px; color: #D6E4E1">กำลังโหลดรายการ…</p>
+<div aria-hidden="true" style="display: flex; gap: 8px"><div style="width: 80px; height: 44px; border-radius: 22px; background: rgba(255,255,255,0.12)"></div><div style="width: 96px; height: 44px; border-radius: 22px; background: rgba(255,255,255,0.08)"></div><div style="width: 110px; height: 44px; border-radius: 22px; background: rgba(255,255,255,0.08)"></div></div>
+<div aria-hidden="true" style="padding: 4px 16px; border-radius: 20px; background: rgba(0,22,20,0.42); border: 1px solid rgba(255,255,255,0.08)">
+<div style="display: flex; align-items: center; gap: 12px; height: 64px; border-bottom: 1px solid rgba(255,255,255,0.06)"><div style="width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,0.1)"></div><div style="flex: 1; display: flex; flex-direction: column; gap: 8px"><div style="width: 60%; height: 12px; border-radius: 6px; background: rgba(255,255,255,0.12)"></div><div style="width: 40%; height: 10px; border-radius: 5px; background: rgba(255,255,255,0.08)"></div></div><div style="width: 52px; height: 14px; border-radius: 7px; background: rgba(255,255,255,0.1)"></div></div>
+<div style="display: flex; align-items: center; gap: 12px; height: 64px; border-bottom: 1px solid rgba(255,255,255,0.06)"><div style="width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,0.1)"></div><div style="flex: 1; display: flex; flex-direction: column; gap: 8px"><div style="width: 45%; height: 12px; border-radius: 6px; background: rgba(255,255,255,0.12)"></div><div style="width: 40%; height: 10px; border-radius: 5px; background: rgba(255,255,255,0.08)"></div></div><div style="width: 52px; height: 14px; border-radius: 7px; background: rgba(255,255,255,0.1)"></div></div>
+<div style="display: flex; align-items: center; gap: 12px; height: 64px; border-bottom: 1px solid rgba(255,255,255,0.06)"><div style="width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,0.1)"></div><div style="flex: 1; display: flex; flex-direction: column; gap: 8px"><div style="width: 55%; height: 12px; border-radius: 6px; background: rgba(255,255,255,0.12)"></div><div style="width: 40%; height: 10px; border-radius: 5px; background: rgba(255,255,255,0.08)"></div></div><div style="width: 52px; height: 14px; border-radius: 7px; background: rgba(255,255,255,0.1)"></div></div>
+<div style="display: flex; align-items: center; gap: 12px; height: 64px"><div style="width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,0.1)"></div><div style="flex: 1; display: flex; flex-direction: column; gap: 8px"><div style="width: 38%; height: 12px; border-radius: 6px; background: rgba(255,255,255,0.12)"></div><div style="width: 40%; height: 10px; border-radius: 5px; background: rgba(255,255,255,0.08)"></div></div><div style="width: 52px; height: 14px; border-radius: 7px; background: rgba(255,255,255,0.1)"></div></div>
+</div>
+</main>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: rgba(2,30,27,0.95); border-top: 1px solid rgba(201,180,110,0.4)"></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 14px; color: #3F5E59">โหลดไม่สำเร็จ: แสดงข้อมูลล่าสุดในเครื่อง</span>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; border-radius: 4px; background: radial-gradient(130% 55% at 95% 0%, rgba(104,156,144,0.55) 0%, rgba(104,156,144,0) 65%), linear-gradient(172deg, #2A615B 0%, #164540 42%, #07322E 78%, #032A27 100%)">
+<main style="padding: 52px 24px 0; display: flex; flex-direction: column; gap: 16px">
+<div style="height: 44px; display: flex; align-items: center"><h1 style="margin: 0; font-size: 26px; font-weight: 600">เครื่องใช้ไฟฟ้า</h1></div>
+<div role="alert" style="display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 14px; border-radius: 14px; background: rgba(244,168,148,0.12); border: 1px solid rgba(244,168,148,0.5)">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#F4A894" style="flex: 0 0 18px"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"></path></svg>
+<p style="margin: 0; flex: 1; min-width: 0; font-size: 13px; line-height: 1.5">อัปเดตไม่สำเร็จ แสดงข้อมูลเมื่อ [เวลา]</p>
+<button type="button" style="flex: 0 0 auto; height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.35); background: transparent; color: #FFFFFF; font-size: 13px">ลองอีกครั้ง</button>
+</div>
+<div style="padding: 4px 16px; border-radius: 20px; background: rgba(0,22,20,0.42); border: 1px solid rgba(255,255,255,0.08)">
+<div style="display: flex; align-items: center; gap: 12px; height: 64px; border-bottom: 1px solid rgba(255,255,255,0.08)"><span aria-hidden="true" style="flex: 0 0 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,0.08)"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px">เครื่องปรับอากาศ</span><span style="font-size: 12px; color: #C4D6D2">12,000 BTU · [ชม.] ชม./วัน</span></span><span style="font-size: 15px; font-weight: 500">฿[ค่าไฟ]</span></div>
+<div style="display: flex; align-items: center; gap: 12px; height: 64px"><span aria-hidden="true" style="flex: 0 0 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,0.08)"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px">ตู้เย็น</span><span style="font-size: 12px; color: #C4D6D2">[W] วัตต์ · [ชม.] ชม./วัน</span></span><span style="font-size: 15px; font-weight: 500">฿[ค่าไฟ]</span></div>
+</div>
+<p style="margin: 0; font-size: 12px; line-height: 1.6; color: #C4D6D2">ยังเพิ่มหรือแก้ไขเครื่องได้ จะซิงก์ให้เมื่อเชื่อมต่อได้</p>
+</main>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: rgba(2,30,27,0.95); border-top: 1px solid rgba(201,180,110,0.4)"></div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1250,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

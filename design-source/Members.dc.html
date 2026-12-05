@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>สมาชิกในบ้าน</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&amp;family=Prompt:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#03292A}
+a{color:#F3CD7A}a:hover{color:#FFE2A3}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #F3CD7A;outline-offset:3px}
+input::placeholder{color:#B8CCC8}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; font-family: 'Poppins', 'Prompt', sans-serif; color: #FFFFFF; background: radial-gradient(130% 55% at 95% 0%, rgba(104,156,144,0.55) 0%, rgba(104,156,144,0) 65%), linear-gradient(172deg, #2A615B 0%, #164540 42%, #07322E 78%, #032A27 100%)">
+<main style="padding: 52px 24px 0; display: flex; flex-direction: column; gap: 16px">
+
+<header style="display: flex; flex-direction: column; gap: 2px">
+<div style="height: 44px; display: flex; align-items: center; gap: 8px; margin-left: -10px">
+<a href="AddHome.dc.html" aria-label="กลับ" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"></path></svg></a>
+<h1 style="margin: 0; font-size: 20px; font-weight: 600">สมาชิกในบ้าน</h1>
+</div>
+<p style="margin: 0; font-size: 14px; color: #D6E4E1">[ชื่อบ้าน 1] · ทุกคนเห็นค่าไฟและข้อมูลชุดเดียวกัน</p>
+</header>
+
+<ul style="list-style: none; margin: 0; padding: 0 16px; border-radius: 18px; background: rgba(0,22,20,0.42); border: 1px solid rgba(255,255,255,0.08)">
+<li style="display: flex; align-items: center; gap: 12px; min-height: 66px; border-bottom: 1px solid rgba(255,255,255,0.08)">
+<span aria-hidden="true" style="flex: 0 0 40px; height: 40px; border-radius: 20px; border: 2px solid #F3CD7A; box-sizing: border-box; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: #D6E4E1"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px">[ชื่อผู้ใช้] (คุณ)</span><span style="font-size: 12px; color: #C4D6D2">เจ้าของบ้าน</span></span>
+</li>
+<li style="border-bottom: 1px solid rgba(255,255,255,0.08)"><button type="button" aria-haspopup="dialog" onClick="{{ openRole }}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 66px; padding: 0; border: 0; background: transparent; color: #FFFFFF; text-align: left">
+<span aria-hidden="true" style="flex: 0 0 40px; height: 40px; border-radius: 20px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: #D6E4E1"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px">[ชื่อสมาชิก 1]</span><span style="font-size: 12px; color: #C4D6D2">แก้ไขได้</span></span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#C4D6D2"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></svg>
+</button></li>
+<li style="border-bottom: 1px solid rgba(255,255,255,0.08)"><button type="button" aria-haspopup="dialog" onClick="{{ openRole }}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 66px; padding: 0; border: 0; background: transparent; color: #FFFFFF; text-align: left">
+<span aria-hidden="true" style="flex: 0 0 40px; height: 40px; border-radius: 20px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: #D6E4E1"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px">[ชื่อสมาชิก 2]</span><span style="font-size: 12px; color: #C4D6D2">ดูอย่างเดียว</span></span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#C4D6D2"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></svg>
+</button></li>
+<li style="display: flex; align-items: center; gap: 12px; min-height: 66px">
+<span aria-hidden="true" style="flex: 0 0 40px; height: 40px; border-radius: 20px; border: 1px dashed rgba(255,255,255,0.4); box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #C4D6D2"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; color: #D6E4E1">[อีเมล]</span><span style="font-size: 12px; color: #C4D6D2">รอตอบรับ · หมดอายุใน [วัน] วัน</span></span>
+<button type="button" style="height: 44px; padding: 0 4px; border: 0; background: transparent; color: #F4A894; font-size: 13px">ยกเลิกคำเชิญ</button>
+</li>
+</ul>
+
+<section aria-label="สิทธิ์ของแต่ละบทบาท" style="display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(201,180,110,0.45); font-size: 13px; line-height: 1.55">
+<div><strong style="font-weight: 600; color: #FFFFFF">แก้ไขได้</strong> <span style="color: #D6E4E1">เพิ่มเครื่องใช้ไฟฟ้า จดมิเตอร์ บันทึกบิล</span></div>
+<div><strong style="font-weight: 600; color: #FFFFFF">ดูอย่างเดียว</strong> <span style="color: #D6E4E1">ดูค่าไฟและการวิเคราะห์</span></div>
+<div><strong style="font-weight: 600; color: #FFFFFF">เจ้าของบ้าน</strong> <span style="color: #D6E4E1">ทำได้ทุกอย่าง รวมถึงจัดการสมาชิกและลบบ้าน</span></div>
+</section>
+
+<button type="button" aria-haspopup="dialog" onClick="{{ openInvite }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 52px; border: 0; border-radius: 26px; background: #F3CD7A; color: #1F1B10; font-size: 16px; font-weight: 500"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>เชิญสมาชิก</button>
+
+</main>
+
+<sc-if value="{{ isInvite }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 10">
+<button type="button" tabIndex="-1" aria-label="ปิด" onClick="{{ close }}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: rgba(1,18,16,0.66); cursor: default"></button>
+<section role="dialog" aria-modal="true" aria-labelledby="inv-title" onKeyDown="{{ onKey }}" style="position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 24px 34px; border-radius: 28px 28px 0 0; background: #0B3A35; border-top: 1px solid rgba(201,180,110,0.55); display: flex; flex-direction: column; gap: 14px">
+<div aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.3)"></div>
+<h2 id="inv-title" style="margin: 0; font-size: 20px; font-weight: 600">เชิญสมาชิก</h2>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="inv-to" style="font-size: 14px; color: #D6E4E1">อีเมลหรือเบอร์โทรศัพท์</label>
+<input id="inv-to" type="text" autoFocus="{{ true }}" aria-describedby="inv-hint" placeholder="name@example.com หรือ 08X XXX XXXX" style="width: 100%; height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.24); background: rgba(0,0,0,0.2); color: #FFFFFF; font-size: 16px">
+<span id="inv-hint" style="font-size: 12px; line-height: 1.55; color: #C4D6D2">เชิญด้วยเบอร์โทรได้เฉพาะคนที่มีบัญชีและผูกเบอร์นี้ไว้แล้ว คำเชิญจะไปที่แอปของเขา</span>
+</div>
+<div role="radiogroup" aria-label="สิทธิ์" style="display: flex; padding: 4px; border-radius: 26px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.08)">
+<button type="button" role="radio" aria-checked="true" style="flex: 1; height: 44px; border: 0; border-radius: 22px; background: #FFFFFF; color: #0B3A35; font-size: 14px; font-weight: 500">แก้ไขได้</button>
+<button type="button" role="radio" aria-checked="false" style="flex: 1; height: 44px; border: 0; border-radius: 22px; background: transparent; color: #D6E4E1; font-size: 14px">ดูอย่างเดียว</button>
+</div>
+<button type="button" onClick="{{ close }}" style="height: 52px; border: 0; border-radius: 26px; background: #F3CD7A; color: #1F1B10; font-size: 16px; font-weight: 500">ส่งคำเชิญ</button>
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 12px; font-size: 13px; color: #C4D6D2"><span style="flex: 1; height: 1px; background: rgba(255,255,255,0.14)"></span>หรือ<span style="flex: 1; height: 1px; background: rgba(255,255,255,0.14)"></span></div>
+<button type="button" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 52px; border-radius: 26px; border: 1px solid rgba(243,205,122,0.7); background: transparent; color: #F3CD7A; font-size: 15px; font-weight: 500"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"></path></svg>คัดลอกลิงก์เชิญ</button>
+<span style="font-size: 12px; line-height: 1.55; color: #C4D6D2">ลิงก์ใช้ได้ [วัน] วัน ใครที่มีลิงก์เข้าร่วมได้ด้วยสิทธิ์ที่เลือกไว้</span>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isRole }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 10">
+<button type="button" tabIndex="-1" aria-label="ปิด" onClick="{{ close }}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: rgba(1,18,16,0.66); cursor: default"></button>
+<section role="dialog" aria-modal="true" aria-labelledby="role-title" onKeyDown="{{ onKey }}" style="position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 24px 34px; border-radius: 28px 28px 0 0; background: #0B3A35; border-top: 1px solid rgba(201,180,110,0.55); display: flex; flex-direction: column; gap: 12px">
+<div aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.3)"></div>
+<h2 id="role-title" style="margin: 0; font-size: 20px; font-weight: 600">[ชื่อสมาชิก 1]</h2>
+<div role="radiogroup" aria-labelledby="role-title" style="display: flex; flex-direction: column">
+<button type="button" role="radio" aria-checked="true" onClick="{{ close }}" style="display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 0; border: 0; border-bottom: 1px solid rgba(255,255,255,0.08); background: transparent; color: #FFFFFF; text-align: left"><span style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px">แก้ไขได้</span><span style="font-size: 12px; color: #C4D6D2">เพิ่มเครื่องใช้ไฟฟ้า จดมิเตอร์ บันทึกบิล</span></span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#F3CD7A"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"></path></svg></button>
+<button type="button" role="radio" aria-checked="false" onClick="{{ close }}" style="display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 0; border: 0; background: transparent; color: #FFFFFF; text-align: left"><span style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px">ดูอย่างเดียว</span><span style="font-size: 12px; color: #C4D6D2">ดูค่าไฟและการวิเคราะห์</span></span></button>
+</div>
+<button type="button" onClick="{{ openRemove }}" style="height: 52px; border-radius: 26px; border: 1px solid rgba(244,168,148,0.6); background: transparent; color: #F4A894; font-size: 15px">นำออกจากบ้าน</button>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isRemove }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 10">
+<button type="button" tabIndex="-1" aria-label="ยกเลิก" onClick="{{ close }}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: rgba(1,18,16,0.66); cursor: default"></button>
+<section role="alertdialog" aria-modal="true" aria-labelledby="rm-title" aria-describedby="rm-desc" onKeyDown="{{ onKey }}" style="position: absolute; left: 20px; right: 20px; top: 220px; padding: 24px 22px 18px; border-radius: 24px; background: #0B3A35; border: 1px solid rgba(244,168,148,0.55); display: flex; flex-direction: column; gap: 14px">
+<h2 id="rm-title" style="margin: 0; font-size: 20px; font-weight: 600">นำ [ชื่อสมาชิก 1] ออก?</h2>
+<p id="rm-desc" style="margin: 0; font-size: 14px; line-height: 1.6; color: #E3ECEA">เขาจะดูหรือแก้ข้อมูลบ้านนี้ไม่ได้อีก ข้อมูลที่เขาบันทึกไว้แล้วยังอยู่ในบ้านนี้</p>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 4px">
+<button type="button" onClick="{{ close }}" style="height: 52px; border: 0; border-radius: 26px; background: #F4A894; color: #2A100A; font-size: 16px; font-weight: 500">นำออก</button>
+<button type="button" autoFocus="{{ true }}" onClick="{{ close }}" style="height: 52px; border-radius: 26px; border: 1px solid rgba(255,255,255,0.35); background: transparent; color: #FFFFFF; font-size: 15px">ยกเลิก</button>
+</div>
+</section>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"preview":{"editor":"enum","options":["none","invite","role","remove"],"default":"none","section":"สถานะ"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const modal = s.modal !== undefined ? s.modal : (this.props.preview ?? 'none');
+const close = () => this.setState({ modal: 'none' });
+return {
+isInvite: modal === 'invite',
+isRole: modal === 'role',
+isRemove: modal === 'remove',
+openInvite: () => this.setState({ modal: 'invite' }),
+openRole: () => this.setState({ modal: 'role' }),
+openRemove: () => this.setState({ modal: 'remove' }),
+close: close,
+onKey: (e) => { if (e.key === 'Escape') { close(); } }
+};
+}
+}
+</script>
+</body>
+</html>

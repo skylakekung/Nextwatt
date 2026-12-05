@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>การแจ้งเตือน: ว่าง กำลังโหลด และโหลดไม่สำเร็จ</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&amp;family=Prompt:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:transparent}
+a{color:#F3CD7A}a:hover{color:#FFE2A3}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #F3CD7A;outline-offset:3px}
+</style>
+</helmet>
+<div style="width: 1250px; height: 900px; display: flex; gap: 40px; font-family: 'Poppins', 'Prompt', sans-serif; color: #FFFFFF">
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 14px; color: #3F5E59">ว่าง: ยังไม่มีการแจ้งเตือน</span>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; border-radius: 4px; background: radial-gradient(130% 55% at 95% 0%, rgba(104,156,144,0.55) 0%, rgba(104,156,144,0) 65%), linear-gradient(172deg, #2A615B 0%, #164540 42%, #07322E 78%, #032A27 100%)">
+<main style="height: 844px; box-sizing: border-box; padding: 52px 24px 0; display: flex; flex-direction: column">
+<div style="height: 44px; display: flex; align-items: center; gap: 8px; margin-left: -10px"><a href="Main.dc.html" aria-label="กลับ" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"></path></svg></a><h1 style="margin: 0; font-size: 20px; font-weight: 600">การแจ้งเตือน</h1></div>
+<section style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; padding: 0 8px 120px">
+<div aria-hidden="true" style="width: 72px; height: 72px; border-radius: 22px; background: rgba(255,255,255,0.08); color: #D6E4E1; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"></path></svg></div>
+<h2 style="margin: 6px 0 0; font-size: 21px; font-weight: 600">ยังไม่มีการแจ้งเตือน</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #D6E4E1">เราจะแจ้งเมื่อค่าไฟใกล้เกินเป้า ถึงเวลาจดมิเตอร์ หรือมีคำแนะนำใหม่</p>
+<a href="Settings.dc.html" style="padding: 10px 0; font-size: 15px; font-weight: 500">ตั้งค่าการแจ้งเตือน</a>
+</section>
+</main>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 14px; color: #3F5E59">กำลังโหลด</span>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; border-radius: 4px; background: radial-gradient(130% 55% at 95% 0%, rgba(104,156,144,0.55) 0%, rgba(104,156,144,0) 65%), linear-gradient(172deg, #2A615B 0%, #164540 42%, #07322E 78%, #032A27 100%)">
+<main aria-busy="true" style="padding: 52px 24px 0; display: flex; flex-direction: column; gap: 16px">
+<div style="height: 44px; display: flex; align-items: center; gap: 8px; margin-left: -10px"><a href="Main.dc.html" aria-label="กลับ" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"></path></svg></a><h1 style="margin: 0; font-size: 20px; font-weight: 600">การแจ้งเตือน</h1></div>
+<p role="status" style="margin: 0; font-size: 14px; color: #D6E4E1">กำลังโหลดการแจ้งเตือน…</p>
+<div aria-hidden="true" style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 14px; padding: 16px; border-radius: 18px; background: rgba(0,22,20,0.42); border: 1px solid rgba(255,255,255,0.08)"><div style="flex: 0 0 40px; height: 40px; border-radius: 20px; background: rgba(255,255,255,0.1)"></div><div style="flex: 1; display: flex; flex-direction: column; gap: 10px; padding-top: 4px"><div style="width: 62%; height: 12px; border-radius: 6px; background: rgba(255,255,255,0.12)"></div><div style="width: 90%; height: 10px; border-radius: 5px; background: rgba(255,255,255,0.08)"></div><div style="width: 30%; height: 10px; border-radius: 5px; background: rgba(255,255,255,0.08)"></div></div></div>
+<div style="display: flex; gap: 14px; padding: 16px; border-radius: 18px; background: rgba(0,22,20,0.42); border: 1px solid rgba(255,255,255,0.08)"><div style="flex: 0 0 40px; height: 40px; border-radius: 20px; background: rgba(255,255,255,0.1)"></div><div style="flex: 1; display: flex; flex-direction: column; gap: 10px; padding-top: 4px"><div style="width: 50%; height: 12px; border-radius: 6px; background: rgba(255,255,255,0.12)"></div><div style="width: 85%; height: 10px; border-radius: 5px; background: rgba(255,255,255,0.08)"></div><div style="width: 30%; height: 10px; border-radius: 5px; background: rgba(255,255,255,0.08)"></div></div></div>
+<div style="display: flex; gap: 14px; padding: 16px; border-radius: 18px; background: rgba(0,22,20,0.42); border: 1px solid rgba(255,255,255,0.08)"><div style="flex: 0 0 40px; height: 40px; border-radius: 20px; background: rgba(255,255,255,0.1)"></div><div style="flex: 1; display: flex; flex-direction: column; gap: 10px; padding-top: 4px"><div style="width: 58%; height: 12px; border-radius: 6px; background: rgba(255,255,255,0.12)"></div><div style="width: 80%; height: 10px; border-radius: 5px; background: rgba(255,255,255,0.08)"></div><div style="width: 30%; height: 10px; border-radius: 5px; background: rgba(255,255,255,0.08)"></div></div></div>
+</div>
+</main>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 14px; color: #3F5E59">โหลดไม่สำเร็จ</span>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; border-radius: 4px; background: radial-gradient(130% 55% at 95% 0%, rgba(104,156,144,0.55) 0%, rgba(104,156,144,0) 65%), linear-gradient(172deg, #2A615B 0%, #164540 42%, #07322E 78%, #032A27 100%)">
+<main style="height: 844px; box-sizing: border-box; padding: 52px 24px 0; display: flex; flex-direction: column">
+<div style="height: 44px; display: flex; align-items: center; gap: 8px; margin-left: -10px"><a href="Main.dc.html" aria-label="กลับ" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"></path></svg></a><h1 style="margin: 0; font-size: 20px; font-weight: 600">การแจ้งเตือน</h1></div>
+<section role="alert" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; padding: 0 8px 120px">
+<div aria-hidden="true" style="width: 72px; height: 72px; border-radius: 22px; background: rgba(244,168,148,0.14); color: #F4A894; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4c-1.48 0-2.85.43-4.01 1.17l1.46 1.46C10.21 6.23 11.08 6 12 6c3.04 0 5.5 2.46 5.5 5.5v.5H19c1.66 0 3 1.34 3 3 0 1.13-.64 2.11-1.56 2.62l1.45 1.45C23.16 18.16 24 16.68 24 15c0-2.64-2.05-4.78-4.65-4.96zM3 5.27l2.75 2.74C2.56 8.15 0 10.77 0 14c0 3.31 2.69 6 6 6h11.73l2 2L21 20.73 4.27 4 3 5.27zM7.73 10l8 8H6c-2.21 0-4-1.79-4-4s1.79-4 4-4h1.73z"></path></svg></div>
+<h2 style="margin: 6px 0 0; font-size: 21px; font-weight: 600">โหลดการแจ้งเตือนไม่สำเร็จ</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #D6E4E1">ตรวจสอบการเชื่อมต่อ แล้วลองอีกครั้ง</p>
+<button type="button" style="margin-top: 12px; width: 100%; height: 52px; border: 0; border-radius: 26px; background: #F3CD7A; color: #1F1B10; font-size: 16px; font-weight: 500">ลองอีกครั้ง</button>
+</section>
+</main>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1250,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>การแจ้งเตือน</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&amp;family=Prompt:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#03292A}
+a{color:#F3CD7A}a:hover{color:#FFE2A3}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #F3CD7A;outline-offset:3px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; font-family: 'Poppins', 'Prompt', sans-serif; color: #FFFFFF; background: radial-gradient(130% 55% at 95% 0%, rgba(104,156,144,0.55) 0%, rgba(104,156,144,0) 65%), linear-gradient(172deg, #2A615B 0%, #164540 42%, #07322E 78%, #032A27 100%)">
+<main style="padding: 52px 24px 0; display: flex; flex-direction: column; gap: 16px">
+
+<header style="height: 44px; display: flex; align-items: center; gap: 8px; margin-left: -10px">
+<a href="Main.dc.html" aria-label="กลับ" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"></path></svg></a>
+<h1 style="margin: 0; flex: 1; font-size: 20px; font-weight: 600">การแจ้งเตือน</h1>
+<button type="button" style="height: 44px; padding: 0 4px; border: 0; background: transparent; color: #F3CD7A; font-size: 14px">อ่านทั้งหมดแล้ว</button>
+</header>
+
+<div role="group" aria-label="ประเภทการแจ้งเตือน" style="display: flex; gap: 8px">
+<button type="button" aria-pressed="true" style="height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid #FFFFFF; background: #FFFFFF; color: #0B3A35; font-size: 14px; font-weight: 500">ทั้งหมด</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.22); background: transparent; color: #FFFFFF; font-size: 14px">ค่าไฟ</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.22); background: transparent; color: #FFFFFF; font-size: 14px">คำแนะนำ</button>
+</div>
+
+<section aria-labelledby="today" style="display: flex; flex-direction: column; gap: 8px">
+<h2 id="today" style="margin: 8px 0 0; font-size: 13px; font-weight: 500; color: #C4D6D2">วันนี้</h2>
+<article style="display: flex; gap: 14px; padding: 16px; border-radius: 18px; background: rgba(0,22,20,0.55); border: 1px solid rgba(201,180,110,0.45)">
+<span style="flex: 0 0 40px; height: 40px; border-radius: 20px; background: rgba(243,205,122,0.16); color: #F3CD7A; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"></path></svg></span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; gap: 8px"><h3 style="margin: 0; font-size: 15px; font-weight: 500">ค่าไฟอาจเกินเป้าหมาย</h3><span style="flex: 0 0 8px; height: 8px; margin-top: 7px; border-radius: 4px; background: #F3CD7A; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">ยังไม่ได้อ่าน</span></span></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #D6E4E1">ยอดประมาณการเดือนนี้ ฿[ยอดเงิน] สูงกว่าเป้า ฿[เป้าหมาย]</p>
+<span style="font-size: 12px; color: #C4D6D2">[เวลา]</span>
+</div>
+</article>
+</section>
+
+<section aria-labelledby="yesterday" style="display: flex; flex-direction: column; gap: 8px">
+<h2 id="yesterday" style="margin: 8px 0 0; font-size: 13px; font-weight: 500; color: #C4D6D2">เมื่อวาน</h2>
+<article style="display: flex; gap: 14px; padding: 16px; border-radius: 18px; background: rgba(0,22,20,0.32); border: 1px solid rgba(255,255,255,0.08)">
+<span style="flex: 0 0 40px; height: 40px; border-radius: 20px; background: rgba(255,255,255,0.08); color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"></path></svg></span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 500">ลองปรับแอร์ช่วงกลางคืน</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #D6E4E1">แอร์ใช้ไฟมากที่สุดในบ้านคุณ ตั้งไว้ที่ 26°C ตอนนอนช่วยลดค่าไฟได้</p>
+<a href="Tips.dc.html" style="font-size: 14px; font-weight: 500; padding: 6px 0 0">ดูคำแนะนำ</a>
+</div>
+</article>
+</section>
+
+<section aria-labelledby="earlier" style="display: flex; flex-direction: column; gap: 8px">
+<h2 id="earlier" style="margin: 8px 0 0; font-size: 13px; font-weight: 500; color: #C4D6D2">ก่อนหน้านี้</h2>
+<article style="display: flex; gap: 14px; padding: 16px; border-radius: 18px; background: rgba(0,22,20,0.32); border: 1px solid rgba(255,255,255,0.08)">
+<span style="flex: 0 0 40px; height: 40px; border-radius: 20px; background: rgba(255,255,255,0.08); color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 17H6v-2h12v2zm0-4H6v-2h12v2zm0-4H6V7h12v2zM3 22l1.5-1.5L6 22l1.5-1.5L9 22l1.5-1.5L12 22l1.5-1.5L15 22l1.5-1.5L18 22l1.5-1.5L21 22V2l-1.5 1.5L18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2 4.5 3.5 3 2v20z"></path></svg></span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 500">สรุปค่าไฟเดือน[เดือน]</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #D6E4E1">ค่าไฟ ฿[ยอดเงิน] เทียบกับเดือนก่อน [±%]</p>
+<a href="Insights.dc.html" style="font-size: 14px; font-weight: 500; padding: 6px 0 0">ดูการวิเคราะห์</a>
+</div>
+</article>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

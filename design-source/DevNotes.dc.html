@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NEXTWATT dev notes</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&amp;family=Prompt:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#032A27}
+a{color:#F3CD7A}a:hover{color:#FFE2A3}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(255,255,255,0.08);padding:1px 6px;border-radius:6px}
+li{margin-bottom:6px}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; padding: 56px 24px 80px; font-family: 'Poppins', 'Prompt', sans-serif; color: #E3ECEA; background: linear-gradient(180deg, #1C4C47 0%, #0B3A35 18%, #04302C 100%)">
+<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+
+<header style="display: flex; flex-direction: column; gap: 10px; padding-bottom: 24px; border-bottom: 1px solid rgba(201,180,110,0.55)">
+<div style="font-weight: 800; font-size: 22px; letter-spacing: 0.14em; color: #FFFFFF">NE<span style="color: #F3CD7A">XT</span>WATT</div>
+<h1 style="margin: 0; font-size: 40px; font-weight: 600; line-height: 1.2; color: #FFFFFF">Dev notes</h1>
+<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.7">Rules behind the screens, collected from the canvas notes so they travel with an HTML export. Every <code>[bracket]</code> in the designs is a slot for real data, never a value to ship.</p>
+</header>
+
+<section aria-labelledby="tokens" style="display: flex; flex-direction: column; gap: 14px">
+<h2 id="tokens" style="margin: 0; font-size: 22px; font-weight: 600; color: #FFFFFF">Look and feel</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+<div style="padding: 16px; border-radius: 16px; background: rgba(0,22,20,0.45); border: 1px solid rgba(255,255,255,0.08); display: flex; gap: 12px; align-items: center"><span aria-hidden="true" style="flex: 0 0 40px; height: 40px; border-radius: 10px; background: #F3CD7A"></span><span style="font-size: 14px; line-height: 1.5"><strong style="color: #FFFFFF">#F3CD7A</strong> accent. One focal thing per screen, primary buttons, active tab.</span></div>
+<div style="padding: 16px; border-radius: 16px; background: rgba(0,22,20,0.45); border: 1px solid rgba(255,255,255,0.08); display: flex; gap: 12px; align-items: center"><span aria-hidden="true" style="flex: 0 0 40px; height: 40px; border-radius: 10px; background: #F4A894"></span><span style="font-size: 14px; line-height: 1.5"><strong style="color: #FFFFFF">#F4A894</strong> coral. Only for danger: delete, data-loss warnings.</span></div>
+<div style="padding: 16px; border-radius: 16px; background: rgba(0,22,20,0.45); border: 1px solid rgba(255,255,255,0.08); display: flex; gap: 12px; align-items: center"><span aria-hidden="true" style="flex: 0 0 40px; height: 40px; border-radius: 10px; background: rgba(201,180,110,0.8)"></span><span style="font-size: 14px; line-height: 1.5"><strong style="color: #FFFFFF">Gold hairline</strong> rgba(201,180,110,.4 to .55). Dividers, tab bar edge, highlighted cards.</span></div>
+<div style="padding: 16px; border-radius: 16px; background: rgba(0,22,20,0.45); border: 1px solid rgba(255,255,255,0.08); display: flex; gap: 12px; align-items: center"><span aria-hidden="true" style="flex: 0 0 40px; height: 40px; border-radius: 10px; background: linear-gradient(172deg, #2A615B, #07322E)"></span><span style="font-size: 14px; line-height: 1.5"><strong style="color: #FFFFFF">Teal gradient</strong> #2A615B to #032A27. Cards rgba(0,22,20,.42).</span></div>
+<div style="padding: 16px; border-radius: 16px; background: rgba(0,22,20,0.45); border: 1px solid rgba(255,255,255,0.08); font-size: 14px; line-height: 1.6">Text <strong style="color: #FFFFFF">#FFFFFF</strong>, secondary <strong style="color: #D6E4E1">#D6E4E1</strong>, muted <strong style="color: #C4D6D2">#C4D6D2</strong>. All pass 4.5:1 on the cards.</div>
+<div style="padding: 16px; border-radius: 16px; background: rgba(0,22,20,0.45); border: 1px solid rgba(255,255,255,0.08); font-size: 14px; line-height: 1.6"><strong style="color: #FFFFFF">Poppins</strong> for Latin and numbers, <strong style="color: #FFFFFF">Prompt</strong> for Thai (Poppins has no Thai). Stack: <code>'Poppins','Prompt'</code>.</div>
+</div>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7">
+<li>Touch targets 44px minimum. Visible focus ring: 2px #F3CD7A, 3px offset.</li>
+<li>Buttons are pills (from the login). Cards 16 to 20px radius, inputs 14px.</li>
+<li>Inputs inside flex rows and every <code>fieldset</code> need <code>min-width: 0</code>, or they overflow the screen.</li>
+<li>States: loading shows the page frame with grey placeholder blocks plus a spoken status line. If data is already on the phone, a failed refresh is a small coral strip with Retry above the saved data, not a full error page. Insights is empty until there are 2 meter readings or 1 bill.</li>
+<li>Pop-ups overlay the current screen and dim it. Escape and tapping the dim close them; focus starts on the safe choice.</li>
+</ul>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px">
+
+<section aria-labelledby="n-tariff" style="padding: 22px; border-radius: 20px; background: rgba(0,22,20,0.45); border: 1px solid rgba(201,180,110,0.45)">
+<h2 id="n-tariff" style="margin: 0 0 10px; font-size: 19px; font-weight: 600; color: #F3CD7A">Tariff engine</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7">
+<li>Provider (MEA/กฟน. or PEA/กฟภ.) comes from the province. Tariff type: residential normal rate or TOU.</li>
+<li>Tier limits 150 and 400 units follow the residential normal-rate structure. All rates, service charge, Ft and VAT are placeholders.</li>
+<li>Load tariffs as dated tables from the official MEA/PEA publications and download updates, so Ft changes need no app release. Guest mode downloads them too.</li>
+<li>TOU (residential): On-Peak Mon to Fri 09:00 to 22:00; Off-Peak the rest plus Sat, Sun and public holidays (check the utility's holiday list). With TOU the meter reading asks two registers, appliances get a day/night usage choice, and the bill splits On-Peak and Off-Peak instead of tiers.</li>
+<li>Always keep three numbers apart: estimated kWh, estimated bill, actual bill.</li>
+<li>Progressive rates mean an appliance has no cost of its own. Appliances show a share of the bill; the calculator shows how much one appliance adds to the bill.</li>
+</ul>
+</section>
+
+<section aria-labelledby="n-predict" style="padding: 22px; border-radius: 20px; background: rgba(0,22,20,0.45); border: 1px solid rgba(255,255,255,0.08)">
+<h2 id="n-predict" style="margin: 0 0 10px; font-size: 19px; font-weight: 600; color: #FFFFFF">Meter readings and prediction</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7">
+<li>Projected bill = average kWh per day from meter readings × days left in the billing cycle, priced with tiers, Ft and VAT.</li>
+<li>No readings yet: fall back to the appliance estimate and change the source line under the amount on Home.</li>
+<li>The billing cycle ends on the utility's meter-reading day for that home, not the calendar month. The meter number from a bill starts each cycle.</li>
+<li>Insights: cycle bars come from saved bills, the current cycle shows used-so-far plus a dashed projection. Daily bars are the average per day between two readings, so every day in one interval has the same height. Year-over-year needs 12 months of bills; until then, hide that card.</li>
+</ul>
+</section>
+
+<section aria-labelledby="n-app" style="padding: 22px; border-radius: 20px; background: rgba(0,22,20,0.45); border: 1px solid rgba(255,255,255,0.08)">
+<h2 id="n-app" style="margin: 0 0 10px; font-size: 19px; font-weight: 600; color: #FFFFFF">Appliances</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7">
+<li>Preset wattages and standby values come from a reviewed table per size (AC BTU, fridge cubic feet, TV inches). The user can always overwrite them.</li>
+<li>BTU is cooling capacity, not electrical input. Never convert it with a fixed formula.</li>
+<li>Each appliance: quantity, room, hours per day (optional weekend hours), standby on/off with its own watts.</li>
+<li>Rooms belong to a home. Deleting a room moves its appliances to ไม่ระบุห้อง (no room); that bucket can't be renamed or deleted. New homes can start with a few default rooms.</li>
+</ul>
+</section>
+
+<section aria-labelledby="n-tips" style="padding: 22px; border-radius: 20px; background: rgba(0,22,20,0.45); border: 1px solid rgba(255,255,255,0.08)">
+<h2 id="n-tips" style="margin: 0 0 10px; font-size: 19px; font-weight: 600; color: #FFFFFF">Smart tips</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7">
+<li>Long AC hours: flag above an hours-per-day threshold you set.</li>
+<li>Fridge uses too much: compare with the typical value for its size from the preset table.</li>
+<li>Unexplained use: meter kWh minus appliance estimate above a set gap.</li>
+<li>What-if changes hours only. Setpoint temperature savings need a model you can back with data.</li>
+</ul>
+</section>
+
+<section aria-labelledby="n-homes" style="padding: 22px; border-radius: 20px; background: rgba(0,22,20,0.45); border: 1px solid rgba(255,255,255,0.08)">
+<h2 id="n-homes" style="margin: 0 0 10px; font-size: 19px; font-weight: 600; color: #FFFFFF">Multiple homes</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7">
+<li>Every appliance, meter reading, bill, tariff choice, billing cycle and target belongs to one home (<code>home_id</code>).</li>
+<li>Open on the last home viewed. Deleting a home always asks first; block deleting the last one.</li>
+<li>Sharing: roles per home are owner, editor (appliances, meter readings, bills, rooms) and viewer (read only). Only the owner manages members and deletes the home; others can leave it.</li>
+<li>Invite by email, by phone number (only for people who already have an account with that number; the invite shows in their app), or a link that expires after [N] days and joins with the role picked. Joining needs an account, so guests are asked to sign up first. Removing a member keeps the data they entered.</li>
+</ul>
+</section>
+
+<section aria-labelledby="n-guest" style="padding: 22px; border-radius: 20px; background: rgba(0,22,20,0.45); border: 1px solid rgba(244,168,148,0.45)">
+<h2 id="n-guest" style="margin: 0 0 10px; font-size: 19px; font-weight: 600; color: #F4A894">Guest mode (โหมดผู้เยี่ยมชม)</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7">
+<li>No account. Data lives only on this device: no backup or sync, lost if the app is deleted, its data cleared or the phone changes.</li>
+<li>Welcome › guest confirm pop-up › setup steps 1 to 3 › Home with banner.</li>
+<li>Banner shows on Home only while signed out; never rendered for signed-in users. X hides it for 7 days, then it returns.</li>
+<li>Signing up later moves local data into the account and starts sync. Logging in to an existing account while holding guest data needs a choice: merge into that account or keep separate. Guest Profile shows the sign-up case and a 'delete all data on this phone' action instead of logout.</li>
+</ul>
+</section>
+
+<section aria-labelledby="n-flow" style="padding: 22px; border-radius: 20px; background: rgba(0,22,20,0.45); border: 1px solid rgba(255,255,255,0.08)">
+<h2 id="n-flow" style="margin: 0 0 10px; font-size: 19px; font-weight: 600; color: #FFFFFF">Sign in and setup</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7">
+<li>No SMS anywhere (cost). Login is email + password or phone number + password, same password for both. Every code and link (sign-up OTP, new-email OTP, password reset) is sent by email from your own server; a reset asked for by phone number goes to that account's email.</li>
+<li>Phone number is optional and never verified (no SMS), so: one account per number, reject a number already in use, store it normalized (+66, no leading 0), and require the current password to change it. A wrong number cannot log anyone in without the password, but it can block the real owner from adding it; support needs a way to release a number.</li>
+<li>Edit profile: name and photo save directly; a new email only takes effect after its OTP is confirmed; adding, changing or removing the phone number and changing the password need the current password.</li>
+<li>Sign up › OTP › setup 1 › 2 › 3 › Home. Only the province is required; skipping step 3 lands on the empty Home.</li>
+</ul>
+</section>
+
+<section aria-labelledby="n-legal" style="padding: 22px; border-radius: 20px; background: rgba(0,22,20,0.45); border: 1px solid rgba(255,255,255,0.08)">
+<h2 id="n-legal" style="margin: 0 0 10px; font-size: 19px; font-weight: 600; color: #FFFFFF">Legal and accounts</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7">
+<li>Terms and Privacy are structure, not final wording. Host on your site, open in an in-app browser, show version and effective date, store which version each user accepted.</li>
+<li>Sign up: one checkbox for Terms. The privacy policy is a link to read, not a consent box (PDPA). Marketing or analytics consent would be its own unticked box.</li>
+<li>In-app account deletion is required by Apple and Google; Google also wants a web link for deletion requests.</li>
+<li>Have a Thai lawyer review the final text.</li>
+</ul>
+</section>
+
+</div>
+
+<section aria-labelledby="open" style="padding: 22px; border-radius: 20px; border: 1px dashed rgba(201,180,110,0.6)">
+<h2 id="open" style="margin: 0 0 10px; font-size: 19px; font-weight: 600; color: #FFFFFF">Not designed yet</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7">
+<li>Bill scanning (OCR), CSV/PDF export.</li>
+<li>The guest route has no tap path to Home with the banner in the prototype, because the setup steps are shared with sign-up.</li>
+</ul>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2080}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

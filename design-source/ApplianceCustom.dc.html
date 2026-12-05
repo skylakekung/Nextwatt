@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>เพิ่มเครื่องใช้ไฟฟ้าแบบกำหนดเอง</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&amp;family=Prompt:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#03292A}
+a{color:#F3CD7A}a:hover{color:#FFE2A3}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #F3CD7A;outline-offset:3px}
+input::placeholder{color:#B8CCC8}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; font-family: 'Poppins', 'Prompt', sans-serif; color: #FFFFFF; background: radial-gradient(130% 45% at 95% 0%, rgba(104,156,144,0.55) 0%, rgba(104,156,144,0) 65%), linear-gradient(176deg, #2A615B 0%, #164540 34%, #07322E 66%, #032A27 100%)">
+<main style="padding: 52px 24px 40px; display: flex; flex-direction: column; gap: 18px">
+
+<header style="height: 44px; display: flex; align-items: center; gap: 8px; margin-left: -10px">
+<a href="AddAppliance.dc.html" aria-label="กลับ" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"></path></svg></a>
+<h1 style="margin: 0; font-size: 20px; font-weight: 600">เพิ่มแบบกำหนดเอง</h1>
+</header>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="c-name" style="font-size: 14px; color: #D6E4E1">ชื่อเครื่องใช้ไฟฟ้า</label>
+<input id="c-name" type="text" placeholder="เช่น ปั๊มน้ำ ตู้ปลา" style="width: 100%; height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.24); background: rgba(0,0,0,0.2); color: #FFFFFF; font-size: 16px">
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="c-watt" style="font-size: 14px; color: #D6E4E1">กำลังไฟ</label>
+<div style="display: flex; align-items: center; height: 52px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.24); background: rgba(0,0,0,0.2); overflow: hidden">
+<input id="c-watt" type="text" inputmode="numeric" placeholder="ดูจากป้ายบนเครื่อง" aria-describedby="c-watt-hint" style="flex: 1; min-width: 0; height: 50px; box-sizing: border-box; padding: 0 16px; border: 0; background: transparent; color: #FFFFFF; font-size: 16px">
+<span style="padding: 0 16px; font-size: 14px; color: #C4D6D2">วัตต์</span>
+</div>
+<span id="c-watt-hint" style="font-size: 12px; line-height: 1.55; color: #C4D6D2">มักเขียนว่า W หรือ วัตต์ บนป้ายหลังเครื่องหรือที่อะแดปเตอร์</span>
+</div>
+
+<section aria-label="จำนวนและห้อง" style="border-radius: 18px; background: rgba(0,22,20,0.42); border: 1px solid rgba(255,255,255,0.08); padding: 0 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 64px; border-bottom: 1px solid rgba(255,255,255,0.08)">
+<span style="font-size: 15px">จำนวนเครื่อง</span>
+<div style="display: flex; align-items: center; gap: 4px">
+<button type="button" aria-label="ลดจำนวน" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.18); background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H5v-2h14v2z"></path></svg></button>
+<span style="min-width: 56px; text-align: center; font-size: 16px; font-weight: 500">[จำนวน]</span>
+<button type="button" aria-label="เพิ่มจำนวน" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.18); background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path></svg></button>
+</div>
+</div>
+<button type="button" style="display: flex; align-items: center; gap: 8px; width: 100%; height: 56px; padding: 0; border: 0; background: transparent; color: #FFFFFF; text-align: left"><span style="flex: 1; font-size: 15px">ห้อง</span><span style="font-size: 14px; color: #C4D6D2">เลือกห้อง</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#C4D6D2"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></svg></button>
+</section>
+
+<section aria-label="เวลาใช้งาน" style="border-radius: 18px; background: rgba(0,22,20,0.42); border: 1px solid rgba(255,255,255,0.08); padding: 0 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 64px">
+<span style="font-size: 15px">ชั่วโมงที่เปิดต่อวัน</span>
+<div style="display: flex; align-items: center; gap: 4px">
+<button type="button" aria-label="ลดชั่วโมง" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.18); background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H5v-2h14v2z"></path></svg></button>
+<span style="min-width: 56px; text-align: center; font-size: 16px; font-weight: 500">[ชม.]</span>
+<button type="button" aria-label="เพิ่มชั่วโมง" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.18); background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path></svg></button>
+</div>
+</div>
+</section>
+
+<section aria-label="ไฟสแตนด์บาย" style="border-radius: 18px; background: rgba(0,22,20,0.42); border: 1px solid rgba(255,255,255,0.08); padding: 0 16px">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 64px">
+<span id="c-standby" style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px">นับไฟสแตนด์บาย</span><span style="font-size: 12px; color: #C4D6D2">ไฟที่ใช้ตอนปิดเครื่องแต่ยังเสียบปลั๊ก</span></span>
+<button type="button" role="switch" aria-checked="false" aria-labelledby="c-standby" style="width: 56px; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: flex-end"><span style="width: 52px; height: 32px; border-radius: 16px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.45); display: flex; align-items: center; justify-content: flex-start; padding: 3px; box-sizing: border-box"><span style="width: 24px; height: 24px; border-radius: 12px; background: #FFFFFF"></span></span></button>
+</div>
+</section>
+
+<a href="Appliances.dc.html" style="margin-top: 4px; height: 52px; border-radius: 26px; background: #F3CD7A; color: #1F1B10; font-size: 16px; font-weight: 500; text-decoration: none; display: flex; align-items: center; justify-content: center">เพิ่มเครื่องใช้ไฟฟ้า</a>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

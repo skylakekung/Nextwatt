@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ลบบัญชี</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&amp;family=Prompt:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#03292A}
+a{color:#F3CD7A}a:hover{color:#FFE2A3}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #F3CD7A;outline-offset:3px}
+input::placeholder{color:#B8CCC8}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; font-family: 'Poppins', 'Prompt', sans-serif; color: #FFFFFF; background: radial-gradient(130% 55% at 95% 0%, rgba(104,156,144,0.55) 0%, rgba(104,156,144,0) 65%), linear-gradient(172deg, #2A615B 0%, #164540 42%, #07322E 78%, #032A27 100%)">
+<main style="padding: 52px 24px 0; display: flex; flex-direction: column; gap: 18px">
+
+<header style="height: 44px; display: flex; align-items: center; gap: 8px; margin-left: -10px">
+<a href="Settings.dc.html" aria-label="กลับ" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"></path></svg></a>
+<h1 style="margin: 0; font-size: 20px; font-weight: 600">ลบบัญชี</h1>
+</header>
+
+<section style="display: flex; gap: 14px; align-items: flex-start; padding: 16px; border-radius: 18px; background: rgba(240,154,134,0.12); border: 1px solid rgba(240,154,134,0.55)">
+<span style="flex: 0 0 40px; height: 40px; border-radius: 20px; background: rgba(240,154,134,0.18); color: #F4A894; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"></path></svg></span>
+<p style="margin: 0; font-size: 15px; line-height: 1.6">ลบแล้วกู้คืนไม่ได้ ข้อมูลทั้งหมดในบัญชีจะหายไปถาวร</p>
+</section>
+
+<section aria-labelledby="del-what" style="display: flex; flex-direction: column; gap: 8px">
+<h2 id="del-what" style="margin: 0; font-size: 15px; font-weight: 500">สิ่งที่จะถูกลบ</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.8; color: #D6E4E1">
+<li>ชื่อ อีเมล และเบอร์โทรศัพท์ (ถ้าให้ไว้)</li>
+<li>เครื่องใช้ไฟฟ้าและประวัติค่าไฟทั้งหมด</li>
+<li>เป้าหมายค่าไฟและการตั้งค่าการแจ้งเตือน</li>
+</ul>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #C4D6D2">ข้อมูลบางส่วนอาจต้องเก็บไว้ตามกฎหมายอีก [ระยะเวลา] ดูรายละเอียดใน <a href="Privacy.dc.html">นโยบายความเป็นส่วนตัว</a></p>
+</section>
+
+<form style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="del-pw" style="font-size: 14px; color: #D6E4E1">ใส่รหัสผ่านเพื่อยืนยัน</label>
+<input id="del-pw" type="password" autocomplete="current-password" placeholder="รหัสผ่าน" style="height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.24); background: rgba(0,0,0,0.2); color: #FFFFFF; font-size: 16px">
+</div>
+<label style="display: flex; align-items: flex-start; gap: 12px; min-height: 44px; font-size: 14px; line-height: 1.55; color: #D6E4E1">
+<input type="checkbox" style="flex: 0 0 22px; width: 22px; height: 22px; margin: 0; accent-color: #F4A894">
+<span>ฉันเข้าใจว่าลบบัญชีแล้วกู้คืนไม่ได้</span>
+</label>
+<a href="AccountDeleted.dc.html" style="height: 52px; border-radius: 26px; background: #F4A894; color: #2A100A; font-size: 16px; font-weight: 500; text-decoration: none; display: flex; align-items: center; justify-content: center">ลบบัญชีถาวร</a>
+<a href="Settings.dc.html" style="align-self: center; padding: 10px 16px; font-size: 15px; color: #FFFFFF">ยกเลิก</a>
+</form>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "mail", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev:mail", "-w", "@nextwatt/server"], "port": 2525 },
+    { "name": "api", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev:server"], "port": 8080 },
+    { "name": "app", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev:app"], "port": 5173 }
+  ]
+}

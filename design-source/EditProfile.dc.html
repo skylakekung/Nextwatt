@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>แก้ไขโปรไฟล์</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&amp;family=Prompt:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#03292A}
+a{color:#F3CD7A}a:hover{color:#FFE2A3}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #F3CD7A;outline-offset:3px}
+input::placeholder{color:#B8CCC8}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; font-family: 'Poppins', 'Prompt', sans-serif; color: #FFFFFF; background: radial-gradient(130% 55% at 95% 0%, rgba(104,156,144,0.55) 0%, rgba(104,156,144,0) 65%), linear-gradient(172deg, #2A615B 0%, #164540 42%, #07322E 78%, #032A27 100%)">
+<main style="padding: 52px 24px 0; display: flex; flex-direction: column; gap: 18px">
+
+<header style="height: 44px; display: flex; align-items: center; gap: 8px; margin-left: -10px">
+<button type="button" aria-label="กลับ" onClick="{{ openDiscard }}" style="width: 44px; height: 44px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"></path></svg></button>
+<h1 style="margin: 0; font-size: 20px; font-weight: 600">แก้ไขโปรไฟล์</h1>
+</header>
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+<button type="button" aria-label="เปลี่ยนรูปโปรไฟล์" style="position: relative; width: 92px; height: 92px; padding: 0; border-radius: 46px; border: 2px solid #F3CD7A; background: rgba(255,255,255,0.1); color: #D6E4E1; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+<span aria-hidden="true" style="position: absolute; right: -2px; bottom: -2px; width: 32px; height: 32px; border-radius: 16px; background: #F3CD7A; color: #1F1B10; border: 3px solid #1E524C; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15.2a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4zM9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9z"></path></svg></span>
+</button>
+<span style="font-size: 13px; color: #C4D6D2">แตะเพื่อเปลี่ยนรูป</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="ep-name" style="font-size: 14px; color: #D6E4E1">ชื่อ</label>
+<input id="ep-name" type="text" autocomplete="name" defaultValue="[ชื่อผู้ใช้]" style="width: 100%; height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.24); background: rgba(0,0,0,0.2); color: #FFFFFF; font-size: 16px">
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="ep-email" style="font-size: 14px; color: #D6E4E1">อีเมล</label>
+<input id="ep-email" type="email" autocomplete="email" defaultValue="[อีเมล]" aria-describedby="ep-email-hint" style="width: 100%; height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.24); background: rgba(0,0,0,0.2); color: #FFFFFF; font-size: 16px">
+<span id="ep-email-hint" style="font-size: 12px; line-height: 1.55; color: #C4D6D2">ถ้าเปลี่ยน เราจะส่งรหัสยืนยันไปที่อีเมลใหม่ อีเมลเดิมใช้ได้จนกว่าจะยืนยัน</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="ep-phone" style="font-size: 14px; color: #D6E4E1">เบอร์โทรศัพท์ <span style="color: #C4D6D2">(ไม่บังคับ)</span></label>
+<div style="display: flex; height: 52px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.24); background: rgba(0,0,0,0.2); overflow: hidden">
+<span style="display: flex; align-items: center; padding: 0 14px; font-size: 16px; color: #D6E4E1; border-right: 1px solid rgba(255,255,255,0.18)">+66</span>
+<input id="ep-phone" type="tel" inputmode="tel" autocomplete="tel-national" defaultValue="[เบอร์โทร]" aria-describedby="ep-phone-hint" style="flex: 1; min-width: 0; height: 50px; box-sizing: border-box; padding: 0 14px; border: 0; background: transparent; color: #FFFFFF; font-size: 16px">
+</div>
+<span id="ep-phone-hint" style="font-size: 12px; line-height: 1.55; color: #C4D6D2">ใช้เข้าสู่ระบบแทนอีเมลได้ ต้องใส่รหัสผ่านปัจจุบันก่อนบันทึกเบอร์ใหม่</span>
+</div>
+
+<button type="button" aria-haspopup="dialog" onClick="{{ openPassword }}" style="display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.08); background: rgba(0,22,20,0.42); color: #FFFFFF; text-align: left"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#C4D6D2"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"></path></svg><span style="flex: 1; font-size: 15px">เปลี่ยนรหัสผ่าน</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#C4D6D2"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></svg></button>
+
+<a href="Profile.dc.html" style="margin-top: 4px; height: 52px; border-radius: 26px; background: #F3CD7A; color: #1F1B10; font-size: 16px; font-weight: 500; text-decoration: none; display: flex; align-items: center; justify-content: center">บันทึก</a>
+
+</main>
+
+<sc-if value="{{ isPassword }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 20">
+<button type="button" tabIndex="-1" aria-label="ยกเลิก" onClick="{{ close }}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: rgba(1,18,16,0.66); cursor: default"></button>
+<section role="dialog" aria-modal="true" aria-labelledby="pw-title" onKeyDown="{{ onKey }}" style="position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 24px 34px; border-radius: 28px 28px 0 0; background: #0B3A35; border-top: 1px solid rgba(201,180,110,0.55); display: flex; flex-direction: column; gap: 14px">
+<div aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.3)"></div>
+<h2 id="pw-title" style="margin: 0; font-size: 20px; font-weight: 600">เปลี่ยนรหัสผ่าน</h2>
+<form style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="pw-cur" style="font-size: 14px; color: #D6E4E1">รหัสผ่านปัจจุบัน</label><input id="pw-cur" type="password" autocomplete="current-password" autoFocus="{{ true }}" style="width: 100%; height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.24); background: rgba(0,0,0,0.2); color: #FFFFFF; font-size: 16px"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="pw-new" style="font-size: 14px; color: #D6E4E1">รหัสผ่านใหม่</label><input id="pw-new" type="password" autocomplete="new-password" aria-describedby="pw-new-hint" style="width: 100%; height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.24); background: rgba(0,0,0,0.2); color: #FFFFFF; font-size: 16px"><span id="pw-new-hint" style="font-size: 12px; color: #C4D6D2">อย่างน้อย [จำนวน] ตัวอักษร</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="pw-again" style="font-size: 14px; color: #D6E4E1">ยืนยันรหัสผ่านใหม่</label><input id="pw-again" type="password" autocomplete="new-password" style="width: 100%; height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.24); background: rgba(0,0,0,0.2); color: #FFFFFF; font-size: 16px"></div>
+<div style="display: flex; gap: 10px; padding-top: 4px">
+<button type="button" onClick="{{ close }}" style="flex: 1; height: 52px; border-radius: 26px; border: 1px solid rgba(255,255,255,0.35); background: transparent; color: #FFFFFF; font-size: 15px">ยกเลิก</button>
+<button type="button" onClick="{{ close }}" style="flex: 1; height: 52px; border: 0; border-radius: 26px; background: #F3CD7A; color: #1F1B10; font-size: 16px; font-weight: 500">เปลี่ยนรหัสผ่าน</button>
+</div>
+</form>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDiscard }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 20">
+<button type="button" tabIndex="-1" aria-label="แก้ไขต่อ" onClick="{{ close }}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: rgba(1,18,16,0.66); cursor: default"></button>
+<section role="alertdialog" aria-modal="true" aria-labelledby="dc-title" aria-describedby="dc-desc" onKeyDown="{{ onKey }}" style="position: absolute; left: 20px; right: 20px; top: 260px; padding: 24px 22px 18px; border-radius: 24px; background: #0B3A35; border: 1px solid rgba(201,180,110,0.55); display: flex; flex-direction: column; gap: 14px">
+<h2 id="dc-title" style="margin: 0; font-size: 20px; font-weight: 600">ทิ้งการแก้ไข?</h2>
+<p id="dc-desc" style="margin: 0; font-size: 14px; line-height: 1.6; color: #E3ECEA">สิ่งที่แก้ไว้ยังไม่ได้บันทึก ถ้าออกตอนนี้จะหายไป</p>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 4px">
+<button type="button" autoFocus="{{ true }}" onClick="{{ close }}" style="height: 52px; border: 0; border-radius: 26px; background: #F3CD7A; color: #1F1B10; font-size: 16px; font-weight: 500">แก้ไขต่อ</button>
+<a href="Profile.dc.html" style="height: 52px; border-radius: 26px; border: 1px solid rgba(244,168,148,0.6); color: #F4A894; font-size: 15px; text-decoration: none; display: flex; align-items: center; justify-content: center">ทิ้งการแก้ไข</a>
+</div>
+</section>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"preview":{"editor":"enum","options":["none","password","discard"],"default":"none","section":"สถานะ"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const modal = s.modal !== undefined ? s.modal : (this.props.preview ?? 'none');
+const close = () => this.setState({ modal: 'none' });
+return {
+isPassword: modal === 'password',
+isDiscard: modal === 'discard',
+openPassword: () => this.setState({ modal: 'password' }),
+openDiscard: () => this.setState({ modal: 'discard' }),
+close: close,
+onKey: (e) => { if (e.key === 'Escape') { close(); } }
+};
+}
+}
+</script>
+</body>
+</html>

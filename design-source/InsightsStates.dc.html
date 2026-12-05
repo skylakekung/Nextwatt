@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>วิเคราะห์: ข้อมูลไม่พอ กำลังโหลด และโหลดไม่สำเร็จ</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&amp;family=Prompt:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:transparent}
+a{color:#F3CD7A}a:hover{color:#FFE2A3}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #F3CD7A;outline-offset:3px}
+</style>
+</helmet>
+<div style="width: 1250px; height: 900px; display: flex; gap: 40px; font-family: 'Poppins', 'Prompt', sans-serif; color: #FFFFFF">
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 14px; color: #3F5E59">ว่าง: ข้อมูลยังไม่พอสำหรับกราฟ</span>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; border-radius: 4px; background: radial-gradient(130% 55% at 95% 0%, rgba(104,156,144,0.55) 0%, rgba(104,156,144,0) 65%), linear-gradient(172deg, #2A615B 0%, #164540 42%, #07322E 78%, #032A27 100%)">
+<main style="padding: 52px 24px 0; display: flex; flex-direction: column; gap: 16px">
+<div style="height: 44px; display: flex; align-items: center"><h1 style="margin: 0; font-size: 26px; font-weight: 600">วิเคราะห์การใช้ไฟ</h1></div>
+<section style="padding: 24px 20px; border-radius: 20px; background: rgba(0,22,20,0.42); border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 14px">
+<div aria-hidden="true" style="height: 96px; display: flex; align-items: flex-end; gap: 10px; padding: 0 8px; border-bottom: 1px solid rgba(201,180,110,0.45)"><div style="flex: 1; height: 40%; border-radius: 6px 6px 0 0; border: 1.5px dashed rgba(255,255,255,0.25); border-bottom: 0"></div><div style="flex: 1; height: 62%; border-radius: 6px 6px 0 0; border: 1.5px dashed rgba(255,255,255,0.25); border-bottom: 0"></div><div style="flex: 1; height: 50%; border-radius: 6px 6px 0 0; border: 1.5px dashed rgba(255,255,255,0.25); border-bottom: 0"></div><div style="flex: 1; height: 75%; border-radius: 6px 6px 0 0; border: 1.5px dashed rgba(255,255,255,0.25); border-bottom: 0"></div></div>
+<h2 style="margin: 4px 0 0; font-size: 19px; font-weight: 600">ยังมีข้อมูลไม่พอ</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #D6E4E1">กราฟจะขึ้นเมื่อมีเลขมิเตอร์อย่างน้อย 2 ครั้ง หรือบิลค่าไฟ 1 ใบ</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<li style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: 0 0 22px; height: 22px; border-radius: 11px; background: #F3CD7A; color: #1F1B10; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"></path></svg></span><span>จดเลขมิเตอร์ครั้งแรกแล้ว</span></li>
+<li style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: 0 0 22px; height: 22px; box-sizing: border-box; border-radius: 11px; border: 1.5px solid rgba(255,255,255,0.45)"></span><span style="color: #D6E4E1">จดเลขมิเตอร์ครั้งที่ 2 หรือบันทึกบิล</span></li>
+</ul>
+<div style="display: flex; gap: 10px; padding-top: 4px">
+<a href="MeterReading.dc.html" style="flex: 1; height: 48px; border-radius: 24px; background: #F3CD7A; color: #1F1B10; font-size: 15px; font-weight: 500; text-decoration: none; display: flex; align-items: center; justify-content: center">จดเลขมิเตอร์</a>
+<a href="BillEntry.dc.html" style="flex: 1; height: 48px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.35); color: #FFFFFF; font-size: 15px; text-decoration: none; display: flex; align-items: center; justify-content: center">บันทึกบิล</a>
+</div>
+</section>
+<p style="margin: 0; font-size: 12px; line-height: 1.6; color: #C4D6D2">ระหว่างนี้ ค่าไฟประมาณจากเครื่องใช้ไฟฟ้าดูได้ที่หน้าหลัก</p>
+</main>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: rgba(2,30,27,0.95); border-top: 1px solid rgba(201,180,110,0.4)"></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 14px; color: #3F5E59">กำลังโหลด</span>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; border-radius: 4px; background: radial-gradient(130% 55% at 95% 0%, rgba(104,156,144,0.55) 0%, rgba(104,156,144,0) 65%), linear-gradient(172deg, #2A615B 0%, #164540 42%, #07322E 78%, #032A27 100%)">
+<main aria-busy="true" style="padding: 52px 24px 0; display: flex; flex-direction: column; gap: 16px">
+<div style="height: 44px; display: flex; align-items: center"><h1 style="margin: 0; font-size: 26px; font-weight: 600">วิเคราะห์การใช้ไฟ</h1></div>
+<p role="status" style="margin: 0; font-size: 14px; color: #D6E4E1">กำลังโหลดกราฟ…</p>
+<div aria-hidden="true" style="height: 52px; border-radius: 26px; background: rgba(255,255,255,0.08)"></div>
+<div aria-hidden="true" style="padding: 20px; border-radius: 20px; background: rgba(0,22,20,0.42); border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 14px">
+<div style="width: 55%; height: 14px; border-radius: 7px; background: rgba(255,255,255,0.12)"></div>
+<div style="height: 168px; display: flex; align-items: flex-end; gap: 14px; padding: 0 4px; border-bottom: 1px solid rgba(255,255,255,0.1)"><div style="flex: 1; height: 50%; border-radius: 8px 8px 0 0; background: rgba(255,255,255,0.08)"></div><div style="flex: 1; height: 65%; border-radius: 8px 8px 0 0; background: rgba(255,255,255,0.08)"></div><div style="flex: 1; height: 58%; border-radius: 8px 8px 0 0; background: rgba(255,255,255,0.08)"></div><div style="flex: 1; height: 72%; border-radius: 8px 8px 0 0; background: rgba(255,255,255,0.08)"></div><div style="flex: 1; height: 60%; border-radius: 8px 8px 0 0; background: rgba(255,255,255,0.08)"></div><div style="flex: 1; height: 80%; border-radius: 8px 8px 0 0; background: rgba(255,255,255,0.08)"></div></div>
+</div>
+<div aria-hidden="true" style="height: 130px; border-radius: 20px; background: rgba(0,22,20,0.42); border: 1px solid rgba(255,255,255,0.08)"></div>
+</main>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: rgba(2,30,27,0.95); border-top: 1px solid rgba(201,180,110,0.4)"></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 14px; color: #3F5E59">โหลดไม่สำเร็จ</span>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; border-radius: 4px; background: radial-gradient(130% 55% at 95% 0%, rgba(104,156,144,0.55) 0%, rgba(104,156,144,0) 65%), linear-gradient(172deg, #2A615B 0%, #164540 42%, #07322E 78%, #032A27 100%)">
+<main style="padding: 52px 24px 0; display: flex; flex-direction: column; gap: 16px">
+<div style="height: 44px; display: flex; align-items: center"><h1 style="margin: 0; font-size: 26px; font-weight: 600">วิเคราะห์การใช้ไฟ</h1></div>
+<section role="alert" style="padding: 28px 20px; border-radius: 20px; background: rgba(0,22,20,0.42); border: 1px solid rgba(244,168,148,0.45); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">
+<div aria-hidden="true" style="width: 56px; height: 56px; border-radius: 28px; background: rgba(244,168,148,0.14); color: #F4A894; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4c-1.48 0-2.85.43-4.01 1.17l1.46 1.46C10.21 6.23 11.08 6 12 6c3.04 0 5.5 2.46 5.5 5.5v.5H19c1.66 0 3 1.34 3 3 0 1.13-.64 2.11-1.56 2.62l1.45 1.45C23.16 18.16 24 16.68 24 15c0-2.64-2.05-4.78-4.65-4.96zM3 5.27l2.75 2.74C2.56 8.15 0 10.77 0 14c0 3.31 2.69 6 6 6h11.73l2 2L21 20.73 4.27 4 3 5.27zM7.73 10l8 8H6c-2.21 0-4-1.79-4-4s1.79-4 4-4h1.73z"></path></svg></div>
+<h2 style="margin: 0; font-size: 19px; font-weight: 600">โหลดกราฟไม่สำเร็จ</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #D6E4E1">ตรวจสอบการเชื่อมต่อ แล้วลองอีกครั้ง ข้อมูลที่คุณจดไว้ยังอยู่ครบ</p>
+<button type="button" style="margin-top: 6px; width: 100%; height: 52px; border: 0; border-radius: 26px; background: #F3CD7A; color: #1F1B10; font-size: 16px; font-weight: 500">ลองอีกครั้ง</button>
+</section>
+</main>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: rgba(2,30,27,0.95); border-top: 1px solid rgba(201,180,110,0.4)"></div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1250,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
