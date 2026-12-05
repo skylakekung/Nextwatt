@@ -9,6 +9,7 @@
     "test": "npm run test -w @nextwatt/shared && npm run test -w @nextwatt/server && npm run test -w @nextwatt/app",
     "typecheck": "npm run typecheck -w @nextwatt/shared && npm run typecheck -w @nextwatt/server && npm run typecheck -w @nextwatt/app",
     "dev:server": "npm run dev -w @nextwatt/server",
-    "dev:app": "npm run dev -w @nextwatt/app"
+    "dev:app": "npm run dev -w @nextwatt/app",
+    "ios-build-unsigned": "npm run ios-build-unsigned -w @nextwatt/app --"
   }
 }

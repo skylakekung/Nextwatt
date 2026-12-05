@@ -95,6 +95,29 @@ The project uses Swift Package Manager (no CocoaPods). `Info.plist` declares
 the `nextwatt` URL scheme and photo/camera usage strings (profile picture).
 Local notifications ask for permission the first time a reminder is enabled.
 
+### Unsigned .ipa for testing
+```bash
+npm run ios-build-unsigned                    # → app/build/NEXTWATT-unsigned.ipa
+npm run ios-build-unsigned -- out/test.ipa    # custom path (relative to app/)
+```
+Builds the web app, syncs iOS, compiles Release for `iphoneos` with code
+signing turned off and zips `Payload/App.app` into an `.ipa`
+(`app/scripts/ios-build-unsigned.sh`). No Apple account is needed to build,
+but iOS will only install it after it is signed — e.g. sideload with
+AltStore/Sideloadly (they sign with your Apple ID), or re-sign with your own
+certificate. Needs the full Xcode app selected (`xcode-select -p` must not
+point at CommandLineTools). Set `IOS_CONFIGURATION=Debug` for a debug build.
+The API address comes from `app/.env.production`.
+
+Building iOS needs macOS (Apple's compiler and iOS SDK only run there). From
+Linux or any other machine, use the **"iOS unsigned IPA"** GitHub Actions
+workflow (`.github/workflows/ios-unsigned.yml`): Actions › iOS unsigned IPA ›
+Run workflow (or push a `v*` tag). It runs the same script on a GitHub-hosted
+Mac and attaches the `.ipa` to the run under *Artifacts* (kept 30 days).
+`app/.env.production` is not in git, so the workflow uses the repository
+variable `VITE_API_URL`, defaulting to `https://nextwatt.iamddy.fyi`.
+macOS runner minutes count 10× against a private repo's free allowance.
+
 ## App configuration
 `app/capacitor.config.ts`: app id `app.nextwatt`, web assets from `dist`,
 `androidScheme: https`, native keyboard resizing. The API allows the

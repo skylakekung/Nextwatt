@@ -13,3 +13,4 @@ app/ios/App/build/
 app/ios/DerivedData/
 coverage/
 .DS_Store
+app/build/

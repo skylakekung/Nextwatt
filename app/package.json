@@ -10,7 +10,8 @@
     "test": "vitest run",
     "typecheck": "../node_modules/.bin/tsc -p tsconfig.json",
     "cap:sync": "vite build && cap sync",
-    "android:apk": "vite build && cap sync android && cd android && ./gradlew assembleDebug"
+    "android:apk": "vite build && cap sync android && cd android && ./gradlew assembleDebug",
+    "ios-build-unsigned": "bash scripts/ios-build-unsigned.sh"
   },
   "dependencies": {
     "@capacitor/android": "9.1.0",

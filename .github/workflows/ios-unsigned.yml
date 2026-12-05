@@ -1,0 +1,62 @@
+# Builds an UNSIGNED iOS .ipa on a GitHub-hosted Mac, so it can be produced
+# from any machine (Linux included). Download it from the run's "Artifacts".
+#
+# Start it: Actions › "iOS unsigned IPA" › Run workflow, or push a tag like v1.2.0.
+# API address: repository variable VITE_API_URL (Settings › Secrets and
+# variables › Actions › Variables), falling back to the production API.
+name: iOS unsigned IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      configuration:
+        description: Build configuration
+        type: choice
+        options: [Release, Debug]
+        default: Release
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-unsigned-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    env:
+      VITE_API_URL: ${{ vars.VITE_API_URL || 'https://nextwatt.iamddy.fyi' }}
+      IOS_CONFIGURATION: ${{ inputs.configuration || 'Release' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Cache Swift packages
+        uses: actions/cache@v4
+        with:
+          path: app/ios/DerivedData/SourcePackages
+          key: spm-${{ runner.os }}-${{ hashFiles('app/ios/App/CapApp-SPM/Package.swift', 'package-lock.json') }}
+
+      - name: Build unsigned IPA
+        run: npm run ios-build-unsigned -- "build/NEXTWATT-${GITHUB_REF_NAME//\//-}-${GITHUB_RUN_NUMBER}-unsigned.ipa"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NEXTWATT-ios-unsigned-${{ github.run_number }}
+          path: app/build/*.ipa
+          if-no-files-found: error
+          retention-days: 30
