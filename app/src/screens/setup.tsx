@@ -8,6 +8,7 @@ import { parseNum } from '../format.ts';
 import { useApp } from '../state.tsx';
 import { Banner, Brand, Button, OptionGroup, Screen, Sheet, Stepper, TextInput, TopBar } from '../ui/kit.tsx';
 import { Icon } from '../ui/icons.tsx';
+import { tr } from '../i18n.ts';
 
 type Kind = Exclude<ApplianceKind, 'custom'>;
 interface Draft {
@@ -21,7 +22,7 @@ interface Draft {
   appliances: Partial<Record<Kind, number>>;
 }
 const KEY = 'nw.setup.draft';
-const blank: Draft = { name: 'บ้านของฉัน', type: 'house', province: '', readDay: '', billKwh: '', billAmount: '', billMeter: '', appliances: { ac: 1, fridge: 1, light: 6 } };
+const blank: Draft = { name: tr('บ้านของฉัน'), type: 'house', province: '', readDay: '', billKwh: '', billAmount: '', billMeter: '', appliances: { ac: 1, fridge: 1, light: 6 } };
 
 function loadDraft(): Draft {
   try {
@@ -43,22 +44,22 @@ function useDraft() {
 
 export function ProvinceSheet({ value, onPick, onClose }: { value: string; onPick: (code: string) => void; onClose: () => void }) {
   const [q, setQ] = useState('');
-  const list = useMemo(() => PROVINCES.filter((p) => p.nameTh.includes(q.trim())), [q]);
+  const list = useMemo(() => PROVINCES.filter((p) => `${p.nameTh} ${p.nameEn}`.toLowerCase().includes(q.trim().toLowerCase())), [q]);
   return (
-    <Sheet title="เลือกจังหวัด" onClose={onClose}>
+    <Sheet title={tr('เลือกจังหวัด')} onClose={onClose}>
       <div className="input-wrap">
         <span className="affix pre" aria-hidden><Icon name="search" size={18} /></span>
-        <input type="search" aria-label="ค้นหาจังหวัด" placeholder="ค้นหาจังหวัด" value={q} onChange={(e) => setQ(e.target.value)} autoFocus />
+        <input type="search" aria-label={tr('ค้นหาจังหวัด')} placeholder={tr('ค้นหาจังหวัด')} value={q} onChange={(e) => setQ(e.target.value)} autoFocus />
       </div>
-      <div role="radiogroup" aria-label="จังหวัด" style={{ maxHeight: '50dvh', overflowY: 'auto' }}>
+      <div role="radiogroup" aria-label={tr('จังหวัด')} style={{ maxHeight: '50dvh', overflowY: 'auto' }}>
         {list.map((p) => (
           <button key={p.code} type="button" role="radio" aria-checked={p.code === value} className="radio-row" onClick={() => onPick(p.code)}>
-            <span className="grow">{p.nameTh}</span>
-            <span className="tiny muted">{providerForProvince(p.code) === 'MEA' ? 'กฟน.' : 'กฟภ.'}</span>
+            <span className="grow">{tr(p.nameTh)}</span>
+            <span className="tiny muted">{providerForProvince(p.code) === 'MEA' ? tr('กฟน.') : tr('กฟภ.')}</span>
             {p.code === value && <Icon name="check" color="var(--accent)" />}
           </button>
         ))}
-        {!list.length && <p className="hint" style={{ padding: 16 }}>ไม่พบจังหวัดที่ค้นหา</p>}
+        {!list.length && <p className="hint" style={{ padding: 16 }}>{tr('ไม่พบจังหวัดที่ค้นหา')}</p>}
       </div>
     </Sheet>
   );
@@ -100,7 +101,7 @@ export function Setup() {
   const header = (n: number) => (
     <>
       {n === 1 ? (firstHome ? <Brand /> : <TopBar back="/" />) : <TopBar back={`/setup/${n - 1}`} />}
-      <p className="small gold" style={{ marginTop: 8 }} aria-live="polite">ขั้นที่ {n} จาก 3</p>
+      <p className="small gold" style={{ marginTop: 8 }} aria-live="polite">{tr('ขั้นที่')} {n}  {tr('จาก 3')}</p>
       <div className="progress" aria-hidden style={{ marginTop: -8 }}><div style={{ width: `${(n / 3) * 100}%` }} /></div>
     </>
   );
@@ -108,8 +109,8 @@ export function Setup() {
   if (step === '1') {
     const next = () => {
       const e: typeof errs = {};
-      if (!d.province) e.province = 'กรุณาเลือกจังหวัด';
-      if (!d.name.trim()) e.name = 'กรุณาตั้งชื่อบ้าน';
+      if (!d.province) e.province = tr('กรุณาเลือกจังหวัด');
+      if (!d.name.trim()) e.name = tr('กรุณาตั้งชื่อบ้าน');
       setErrs(e);
       if (!e.province && !e.name) nav('/setup/2');
     };
@@ -118,23 +119,23 @@ export function Setup() {
       <Screen>
         {header(1)}
         <div className="stack tight">
-          <h1 className="page-title">บ้านของคุณ</h1>
-          <p className="lead">ใช้เลือกอัตราค่าไฟให้ตรงกับการไฟฟ้าในพื้นที่</p>
+          <h1 className="page-title">{tr('บ้านของคุณ')}</h1>
+          <p className="lead">{tr('ใช้เลือกอัตราค่าไฟให้ตรงกับการไฟฟ้าในพื้นที่')}</p>
         </div>
         <div className="field">
-          <span className="label" id="prov-label">จังหวัด</span>
+          <span className="label" id="prov-label">{tr('จังหวัด')}</span>
           <button type="button" className="input" aria-labelledby="prov-label" aria-describedby="prov-hint" aria-haspopup="dialog" aria-invalid={!!errs.province || undefined} style={{ textAlign: 'left', display: 'flex', alignItems: 'center' }} onClick={() => setProvOpen(true)}>
-            <span className="grow" style={{ color: prov ? '#fff' : 'rgba(214,228,225,0.55)' }}>{prov?.nameTh ?? 'เลือกจังหวัด'}</span>
+            <span className="grow" style={{ color: prov ? '#fff' : 'rgba(214,228,225,0.55)' }}>{tr(prov?.nameTh) ?? tr('เลือกจังหวัด')}</span>
             <Icon name="chevronDown" color="#C4D6D2" />
           </button>
           {errs.province ? <p className="field-error" role="alert">{errs.province}</p> : (
-            <p className="hint" id="prov-hint">{prov ? `ใช้อัตราของ${PROVIDER_FULL_TH[providerForProvince(prov.code)]}` : 'เราจะเลือก กฟน. หรือ กฟภ. ให้อัตโนมัติ'}</p>
+            <p className="hint" id="prov-hint">{prov ? tr('ใช้อัตราของ{0}', tr(PROVIDER_FULL_TH[providerForProvince(prov.code)])) : tr('เราจะเลือก กฟน. หรือ กฟภ. ให้อัตโนมัติ')}</p>
           )}
         </div>
-        <TextInput label="ชื่อบ้าน" value={d.name} onChange={(v) => update({ name: v })} error={errs.name} maxLength={60} />
-        <OptionGroup label="ประเภท" value={d.type} onChange={(v) => update({ type: v })} options={HOME_TYPES.map((t) => ({ value: t, label: HOME_TYPE_TH[t] }))} />
+        <TextInput label={tr('ชื่อบ้าน')} value={d.name} onChange={(v) => update({ name: v })} error={errs.name} maxLength={60} />
+        <OptionGroup label={tr('ประเภท')} value={d.type} onChange={(v) => update({ type: v })} options={HOME_TYPES.map((t) => ({ value: t, label: tr(HOME_TYPE_TH[t]) }))} />
         <div style={{ marginTop: 'auto', paddingTop: 16 }}>
-          <Button onClick={next}>ถัดไป</Button>
+          <Button onClick={next}>{tr('ถัดไป')}</Button>
         </div>
         {provOpen && <ProvinceSheet value={d.province} onClose={() => setProvOpen(false)} onPick={(c) => { update({ province: c }); setProvOpen(false); }} />}
       </Screen>
@@ -147,16 +148,16 @@ export function Setup() {
     const next = (skipBill: boolean) => {
       const e: typeof errs = {};
       const day = parseNum(d.readDay);
-      if (day === null || !Number.isInteger(day) || day < 1 || day > 31) e.readDay = 'ใส่วันที่ 1–31';
+      if (day === null || !Number.isInteger(day) || day < 1 || day > 31) e.readDay = tr('ใส่วันที่ 1–31');
       if (!skipBill) {
         const k = parseNum(d.billKwh);
         const a = parseNum(d.billAmount);
         const m = parseNum(d.billMeter);
         const any = d.billKwh || d.billAmount || d.billMeter;
         if (any) {
-          if (k === null || k < 0) e.billKwh = 'ใส่จำนวนหน่วยเป็นตัวเลข';
-          if (a === null || a < 0) e.billAmount = 'ใส่ยอดรวมเป็นตัวเลข';
-          if (d.billMeter && (m === null || m < 0)) e.billMeter = 'ใส่เลขมิเตอร์เป็นตัวเลข';
+          if (k === null || k < 0) e.billKwh = tr('ใส่จำนวนหน่วยเป็นตัวเลข');
+          if (a === null || a < 0) e.billAmount = tr('ใส่ยอดรวมเป็นตัวเลข');
+          if (d.billMeter && (m === null || m < 0)) e.billMeter = tr('ใส่เลขมิเตอร์เป็นตัวเลข');
         }
       }
       setErrs(e);
@@ -168,28 +169,28 @@ export function Setup() {
       <Screen>
         {header(2)}
         <div className="stack tight">
-          <h1 className="page-title">รอบบิล</h1>
-          <p className="lead">ให้คาดการณ์ค่าไฟตรงกับรอบของการไฟฟ้า</p>
+          <h1 className="page-title">{tr('รอบบิล')}</h1>
+          <p className="lead">{tr('ให้คาดการณ์ค่าไฟตรงกับรอบของการไฟฟ้า')}</p>
         </div>
         <div className="field">
-          <label htmlFor="readday">การไฟฟ้ามาจดมิเตอร์ประมาณวันที่</label>
+          <label htmlFor="readday">{tr('การไฟฟ้ามาจดมิเตอร์ประมาณวันที่')}</label>
           <div className="row">
-            <input id="readday" className="input" style={{ width: 96, textAlign: 'center' }} inputMode="numeric" placeholder="เช่น 15" value={d.readDay} onChange={(e) => update({ readDay: e.target.value.replace(/\D/g, '').slice(0, 2) })} aria-invalid={!!errs.readDay || undefined} aria-describedby="readday-hint" />
-            <span className="sub">ของทุกเดือน</span>
+            <input id="readday" className="input" style={{ width: 96, textAlign: 'center' }} inputMode="numeric" placeholder={tr('เช่น 15')} value={d.readDay} onChange={(e) => update({ readDay: e.target.value.replace(/\D/g, '').slice(0, 2) })} aria-invalid={!!errs.readDay || undefined} aria-describedby="readday-hint" />
+            <span className="sub">{tr('ของทุกเดือน')}</span>
           </div>
-          {errs.readDay ? <p className="field-error" role="alert">{errs.readDay}</p> : <p className="hint" id="readday-hint">ดูจากวันที่อ่านหน่วยบนใบแจ้งค่าไฟ</p>}
+          {errs.readDay ? <p className="field-error" role="alert">{errs.readDay}</p> : <p className="hint" id="readday-hint">{tr('ดูจากวันที่อ่านหน่วยบนใบแจ้งค่าไฟ')}</p>}
         </div>
         <section className="card" aria-labelledby="lastbill">
-          <h2 id="lastbill" className="section-title">บิลล่าสุด <span className="muted small">(ไม่บังคับ)</span></h2>
+          <h2 id="lastbill" className="section-title">{tr('บิลล่าสุด')} <span className="muted small">{tr('(ไม่บังคับ)')}</span></h2>
           <div className="row" style={{ alignItems: 'flex-start' }}>
-            <div className="grow"><TextInput label="หน่วยที่ใช้ (kWh)" inputMode="decimal" placeholder="เช่น 320" value={d.billKwh} onChange={(v) => update({ billKwh: v })} error={errs.billKwh} /></div>
-            <div className="grow"><TextInput label="ยอดรวม (บาท)" inputMode="decimal" placeholder="เช่น 1,250" value={d.billAmount} onChange={(v) => update({ billAmount: v })} error={errs.billAmount} /></div>
+            <div className="grow"><TextInput label={tr('หน่วยที่ใช้ (kWh)')} inputMode="decimal" placeholder={tr('เช่น 320')} value={d.billKwh} onChange={(v) => update({ billKwh: v })} error={errs.billKwh} /></div>
+            <div className="grow"><TextInput label={tr('ยอดรวม (บาท)')} inputMode="decimal" placeholder={tr('เช่น 1,250')} value={d.billAmount} onChange={(v) => update({ billAmount: v })} error={errs.billAmount} /></div>
           </div>
-          <TextInput label="เลขมิเตอร์ครั้งนี้ บนใบแจ้งค่าไฟ" inputMode="numeric" placeholder="เช่น 12345" value={d.billMeter} onChange={(v) => update({ billMeter: v })} error={errs.billMeter} hint="ใช้เป็นจุดเริ่มต้นของรอบบิล และเทียบความแม่นของค่าประมาณ" />
+          <TextInput label={tr('เลขมิเตอร์ครั้งนี้ บนใบแจ้งค่าไฟ')} inputMode="numeric" placeholder={tr('เช่น 12345')} value={d.billMeter} onChange={(v) => update({ billMeter: v })} error={errs.billMeter} hint={tr('ใช้เป็นจุดเริ่มต้นของรอบบิล และเทียบความแม่นของค่าประมาณ')} />
         </section>
         <div className="stack" style={{ marginTop: 'auto', paddingTop: 8 }}>
-          <Button onClick={() => next(false)}>ถัดไป</Button>
-          <button type="button" className="text-btn underline" style={{ alignSelf: 'center' }} onClick={() => next(true)}>ข้ามไปก่อน</button>
+          <Button onClick={() => next(false)}>{tr('ถัดไป')}</Button>
+          <button type="button" className="text-btn underline" style={{ alignSelf: 'center' }} onClick={() => next(true)}>{tr('ข้ามไปก่อน')}</button>
         </div>
       </Screen>
     );
@@ -200,30 +201,30 @@ export function Setup() {
     <Screen>
       {header(3)}
       <div className="stack tight">
-        <h1 className="page-title">บ้านนี้มีเครื่องใช้ไฟฟ้าอะไรบ้าง</h1>
-        <p className="lead">เลือกคร่าว ๆ ก่อน ขนาดและชั่วโมงใช้งานแก้ทีหลังได้</p>
+        <h1 className="page-title">{tr('บ้านนี้มีเครื่องใช้ไฟฟ้าอะไรบ้าง')}</h1>
+        <p className="lead">{tr('เลือกคร่าว ๆ ก่อน ขนาดและชั่วโมงใช้งานแก้ทีหลังได้')}</p>
       </div>
       <fieldset className="card list" style={{ border: '1px solid var(--card-border)', margin: 0 }}>
-        <legend className="sr-only">เครื่องใช้ไฟฟ้าในบ้าน</legend>
+        <legend className="sr-only">{tr('เครื่องใช้ไฟฟ้าในบ้าน')}</legend>
         {APPLIANCE_PRESETS.map((p) => {
           const q = d.appliances[p.kind] ?? 0;
-          const short = p.kind === 'ac' ? 'แอร์' : p.kind === 'light' ? 'หลอดไฟ' : p.nameTh;
+          const short = p.kind === 'ac' ? tr('แอร์') : p.kind === 'light' ? tr('หลอดไฟ') : tr(p.nameTh);
           return (
             <div key={p.kind} className="setting-row">
               <label className="check grow" style={{ alignItems: 'center', color: '#fff', fontSize: 15 }}>
                 <input type="checkbox" checked={q > 0} onChange={(e) => setQty(p.kind, e.target.checked ? Math.max(1, q) : 0)} />
                 {short}
               </label>
-              {q > 0 && <Stepper value={q} min={1} max={p.kind === 'light' ? 100 : 20} onChange={(v) => setQty(p.kind, v)} labelDec={`ลดจำนวน${short}`} labelInc={`เพิ่มจำนวน${short}`} />}
+              {q > 0 && <Stepper value={q} min={1} max={p.kind === 'light' ? 100 : 20} onChange={(v) => setQty(p.kind, v)} labelDec={tr('ลดจำนวน{0}', short)} labelInc={tr('เพิ่มจำนวน{0}', short)} />}
             </div>
           );
         })}
       </fieldset>
-      <p className="hint">เริ่มจากกำลังไฟทั่วไปของแต่ละชนิด ปรับขนาด เช่น BTU ของแอร์ ได้ในหน้าเครื่องใช้ไฟฟ้า</p>
+      <p className="hint">{tr('เริ่มจากกำลังไฟทั่วไปของแต่ละชนิด ปรับขนาด เช่น BTU ของแอร์ ได้ในหน้าเครื่องใช้ไฟฟ้า')}</p>
       {error && <Banner kind="error">{error}</Banner>}
       <div className="stack" style={{ marginTop: 'auto' }}>
-        <Button onClick={() => void finish(true)} busy={busy}>เสร็จสิ้น</Button>
-        <button type="button" className="text-btn underline" style={{ alignSelf: 'center' }} onClick={() => void finish(false)} disabled={busy}>ข้ามไปก่อน</button>
+        <Button onClick={() => void finish(true)} busy={busy}>{tr('เสร็จสิ้น')}</Button>
+        <button type="button" className="text-btn underline" style={{ alignSelf: 'center' }} onClick={() => void finish(false)} disabled={busy}>{tr('ข้ามไปก่อน')}</button>
       </div>
     </Screen>
   );

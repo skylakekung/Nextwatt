@@ -1,3 +1,4 @@
+import { tr } from '../i18n.ts';
 /**
  * Reads an image's pixel dimensions from its file header, without decoding it.
  *
@@ -19,7 +20,7 @@ export const IMAGE_LIMITS = {
   maxSide: 12_000,
 };
 
-export const IMAGE_TOO_LARGE = 'รูปนี้ใหญ่เกินไป เลือกรูปที่เล็กกว่า 50 ล้านพิกเซล หรือ 30 MB';
+export const IMAGE_TOO_LARGE = tr('รูปนี้ใหญ่เกินไป เลือกรูปที่เล็กกว่า 50 ล้านพิกเซล หรือ 30 MB');
 
 /** Throws IMAGE_TOO_LARGE when the image is over any limit. */
 export function assertImageFits(bytes: number, size: ImageSize | null): void {

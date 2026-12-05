@@ -21,6 +21,7 @@ import type { HomeData, RecordEntity, Role, ServerRecord, SyncOpResult } from '@
 import { ApiError, NetworkError, type Api } from '../lib/api.ts';
 import type { LocalDb, LocalHome, LocalRecord, OutboxOp } from './local-db.ts';
 import { merge3 } from './merge.ts';
+import { tr } from '../i18n.ts';
 
 export type SyncState = 'idle' | 'syncing' | 'offline' | 'error';
 
@@ -218,7 +219,7 @@ export class SyncEngine {
       if (op.op === 'delete') return;
       await this.db.addIssue({
         kind: 'deleted-remotely', homeId: op.homeId, entity: op.entity, recordId: op.id, fields: [], local: op.data, server: null,
-        message: isHome ? 'บ้านนี้ถูกลบจากอุปกรณ์อื่น' : 'รายการนี้ถูกลบจากอุปกรณ์อื่นก่อนที่การแก้ไขของคุณจะซิงก์',
+        message: isHome ? tr('บ้านนี้ถูกลบจากอุปกรณ์อื่น') : tr('รายการนี้ถูกลบจากอุปกรณ์อื่นก่อนที่การแก้ไขของคุณจะซิงก์'),
       });
       this.db.outbox = this.db.outbox.filter((o) => o.id !== op.id);
       if (isHome) await this.db.dropHomeLocally(op.id);
@@ -229,7 +230,7 @@ export class SyncEngine {
     if (op.op === 'delete') {
       await this.db.addIssue({
         kind: 'delete-blocked', homeId: op.homeId, entity: op.entity, recordId: op.id, fields: [], local: null, server: server.data,
-        message: 'ไม่ได้ลบ เพราะมีคนแก้ไขรายการนี้ก่อน — ตรวจสอบแล้วลบอีกครั้งได้',
+        message: tr('ไม่ได้ลบ เพราะมีคนแก้ไขรายการนี้ก่อน — ตรวจสอบแล้วลบอีกครั้งได้'),
       });
       await this.applyServer(server, true);
       return;
@@ -251,7 +252,7 @@ export class SyncEngine {
     if (m.conflicts.length) {
       await this.db.addIssue({
         kind: 'server-won', homeId: op.homeId, entity: op.entity, recordId: op.id, fields: m.conflicts, local: op.data, server: server.data,
-        message: 'มีการแก้ไขจากอุปกรณ์อื่นพร้อมกัน ระบบเก็บค่าล่าสุดบนเซิร์ฟเวอร์ไว้สำหรับช่องที่ชนกัน',
+        message: tr('มีการแก้ไขจากอุปกรณ์อื่นพร้อมกัน ระบบเก็บค่าล่าสุดบนเซิร์ฟเวอร์ไว้สำหรับช่องที่ชนกัน'),
       });
     }
   }
@@ -260,7 +261,7 @@ export class SyncEngine {
     const isHome = op.entity === 'home';
     await this.db.addIssue({
       kind: 'rejected', homeId: op.homeId, entity: op.entity, recordId: op.id, fields: [], local: op.data, server: null,
-      message: code === 'FORBIDDEN' ? 'คุณไม่มีสิทธิ์แก้ไขข้อมูลนี้แล้ว การแก้ไขจึงไม่ถูกบันทึก' : `เซิร์ฟเวอร์ไม่รับการแก้ไขนี้: ${message}`,
+      message: code === 'FORBIDDEN' ? tr('คุณไม่มีสิทธิ์แก้ไขข้อมูลนี้แล้ว การแก้ไขจึงไม่ถูกบันทึก') : tr('เซิร์ฟเวอร์ไม่รับการแก้ไขนี้: {0}', message),
     });
     if (this.hasMoreOps(op.id)) return;
     // Revert to the last server-confirmed copy.
@@ -358,7 +359,7 @@ export class SyncEngine {
       for (const local of [...this.db.homesList]) {
         if (local.version !== null && !serverIds.has(local.id) && !this.hasMoreOps(local.id)) {
           report.removedHomes.push(local.data.name);
-          await this.db.addIssue({ kind: 'home-removed', homeId: local.id, entity: 'home', recordId: local.id, fields: [], local: null, server: null, message: `บ้าน “${local.data.name}” ถูกลบ หรือคุณไม่ได้เป็นสมาชิกแล้ว` });
+          await this.db.addIssue({ kind: 'home-removed', homeId: local.id, entity: 'home', recordId: local.id, fields: [], local: null, server: null, message: tr('บ้าน “{0}” ถูกลบ หรือคุณไม่ได้เป็นสมาชิกแล้ว', local.data.name) });
           this.db.outbox = this.db.outbox.filter((o) => o.homeId !== local.id);
           await this.db.saveOutbox();
           await this.db.dropHomeLocally(local.id);
@@ -386,7 +387,7 @@ export class SyncEngine {
         if (e instanceof ApiError && e.status === 404) {
           await this.db.serial(async () => {
             report.removedHomes.push(h.data.name);
-            await this.db.addIssue({ kind: 'home-removed', homeId, entity: 'home', recordId: homeId, fields: [], local: null, server: null, message: `บ้าน “${h.data.name}” ถูกลบ หรือคุณไม่ได้เป็นสมาชิกแล้ว` });
+            await this.db.addIssue({ kind: 'home-removed', homeId, entity: 'home', recordId: homeId, fields: [], local: null, server: null, message: tr('บ้าน “{0}” ถูกลบ หรือคุณไม่ได้เป็นสมาชิกแล้ว', h.data.name) });
             this.db.outbox = this.db.outbox.filter((o) => o.homeId !== homeId);
             await this.db.saveOutbox();
             await this.db.dropHomeLocally(homeId);

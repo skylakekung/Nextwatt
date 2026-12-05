@@ -7,6 +7,7 @@ import { useAction, useApp, useToast } from '../state.tsx';
 import { Banner, Brand, Button, Dialog, PasswordInput, Screen, TextInput, TopBar } from '../ui/kit.tsx';
 import { Icon } from '../ui/icons.tsx';
 import { OnlineOnlyHint } from '../ui/common.tsx';
+import { tr } from '../i18n.ts';
 
 function AuthFooter({ children }: { children: React.ReactNode }) {
   return (
@@ -40,54 +41,59 @@ export function Welcome() {
         <h1 aria-label="NEXTWATT" className="brand" style={{ fontSize: 34, letterSpacing: '0.12em', marginRight: '-0.12em' }}>
           NE<span style={{ color: '#F2C766' }}>XT</span>WATT
         </h1>
-        <p style={{ fontSize: 17 }}>เรื่องค่าไฟ ทำให้ง่าย</p>
+        <p style={{ fontSize: 17 }}>{tr('เรื่องค่าไฟ ทำให้ง่าย')}</p>
       </header>
-      <nav className="stack" style={{ width: '100%', marginTop: 56, gap: 14 }} aria-label="เข้าสู่ระบบ">
+      <nav className="stack" style={{ width: '100%', marginTop: 56, gap: 14 }} aria-label={tr('เข้าสู่ระบบ')}>
         <Link to="/login" className="btn primary">
           <Icon name="mail" size={20} />
-          เข้าสู่ระบบด้วยอีเมล
+          
+          {tr('เข้าสู่ระบบด้วยอีเมล')}
         </Link>
         <Link to="/login/phone" className="btn outline">
           <Icon name="phone" size={20} />
-          เข้าสู่ระบบด้วยเบอร์โทร
+          
+          {tr('เข้าสู่ระบบด้วยเบอร์โทร')}
         </Link>
       </nav>
       <p style={{ marginTop: 26, fontSize: 15 }}>
         <Link to="/signup" style={{ display: 'inline-block', padding: '10px 0' }}>
-          ยังไม่มีบัญชี? สมัครสมาชิก
+          
+          {tr('ยังไม่มีบัญชี? สมัครสมาชิก')}
         </Link>
       </p>
       <div className="stack" style={{ marginTop: 'auto', width: '100%', alignItems: 'center', gap: 0, paddingTop: 32 }}>
-        <span style={{ fontSize: 14, color: '#A9BDB9' }}>หรือ</span>
+        <span style={{ fontSize: 14, color: '#A9BDB9' }}>{tr('หรือ')}</span>
         <button type="button" className="text-btn underline" style={{ color: '#fff' }} aria-haspopup="dialog" onClick={() => setGuestOpen(true)}>
-          ใช้งานแบบผู้เยี่ยมชม
+          
+          {tr('ใช้งานแบบผู้เยี่ยมชม')}
         </button>
         <div aria-hidden style={{ marginTop: 22, width: 'calc(100% + 4px)', height: 2, background: 'rgba(160,150,98,0.8)' }} />
         <footer className="row" style={{ margin: '14px 0 14px', gap: 14, fontSize: 12 }}>
-          <Link to="/legal/terms" style={{ color: '#C0D0CC', padding: '8px 0' }}>ข้อกำหนดการใช้งาน</Link>
-          <Link to="/legal/privacy" style={{ color: '#C0D0CC', padding: '8px 0' }}>ความเป็นส่วนตัวและคุกกี้</Link>
+          <Link to="/legal/terms" style={{ color: '#C0D0CC', padding: '8px 0' }}>{tr('ข้อกำหนดการใช้งาน')}</Link>
+          <Link to="/legal/privacy" style={{ color: '#C0D0CC', padding: '8px 0' }}>{tr('ความเป็นส่วนตัวและคุกกี้')}</Link>
         </footer>
       </div>
       {guestOpen && (
         <Dialog
-          title="ใช้งานแบบผู้เยี่ยมชม?"
+          title={tr('ใช้งานแบบผู้เยี่ยมชม?')}
           icon="person"
           onClose={() => setGuestOpen(false)}
           actions={
             <>
-              <Button onClick={startGuest}>เข้าใจแล้ว ใช้แบบผู้เยี่ยมชม</Button>
-              <Button kind="ghost" onClick={() => nav('/signup')}>สมัครสมาชิกแทน</Button>
+              <Button onClick={startGuest}>{tr('เข้าใจแล้ว ใช้แบบผู้เยี่ยมชม')}</Button>
+              <Button kind="ghost" onClick={() => nav('/signup')}>{tr('สมัครสมาชิกแทน')}</Button>
               <button type="button" className="text-btn underline" style={{ alignSelf: 'center' }} autoFocus onClick={() => setGuestOpen(false)}>
-                ยกเลิก
+                
+                {tr('ยกเลิก')}
               </button>
             </>
           }
         >
           <ul className="stack" style={{ listStyle: 'none', margin: 0, padding: 0, gap: 12, lineHeight: 1.55, color: '#fff' }}>
-            <li className="row" style={{ alignItems: 'flex-start' }}><Icon name="lock" size={20} color="var(--accent)" /><span>ไม่ต้องสมัคร ข้อมูลเก็บไว้ในเครื่องนี้เท่านั้น ไม่สำรองหรือซิงก์ไปเครื่องอื่น</span></li>
-            <li className="row" style={{ alignItems: 'flex-start' }}><Icon name="warning" size={20} color="var(--danger)" /><span>ถ้าลบแอป ล้างข้อมูลแอป หรือเปลี่ยนเครื่อง <strong style={{ fontWeight: 600, color: 'var(--danger)' }}>ข้อมูลจะหายและกู้คืนไม่ได้</strong></span></li>
-            <li className="row" style={{ alignItems: 'flex-start' }}><Icon name="globe" size={20} color="var(--accent)" /><span>ยังใช้อินเทอร์เน็ตเพื่ออัปเดตอัตราค่าไฟและค่า Ft</span></li>
-            <li className="row" style={{ alignItems: 'flex-start' }}><Icon name="cloudUp" size={20} color="var(--accent)" /><span>สมัครสมาชิกภายหลังได้ ข้อมูลในเครื่องจะย้ายเข้าบัญชีและเริ่มซิงก์</span></li>
+            <li className="row" style={{ alignItems: 'flex-start' }}><Icon name="lock" size={20} color="var(--accent)" /><span>{tr('ไม่ต้องสมัคร ข้อมูลเก็บไว้ในเครื่องนี้เท่านั้น ไม่สำรองหรือซิงก์ไปเครื่องอื่น')}</span></li>
+            <li className="row" style={{ alignItems: 'flex-start' }}><Icon name="warning" size={20} color="var(--danger)" /><span>{tr('ถ้าลบแอป ล้างข้อมูลแอป หรือเปลี่ยนเครื่อง')} <strong style={{ fontWeight: 600, color: 'var(--danger)' }}>{tr('ข้อมูลจะหายและกู้คืนไม่ได้')}</strong></span></li>
+            <li className="row" style={{ alignItems: 'flex-start' }}><Icon name="globe" size={20} color="var(--accent)" /><span>{tr('ยังใช้อินเทอร์เน็ตเพื่ออัปเดตอัตราค่าไฟและค่า Ft')}</span></li>
+            <li className="row" style={{ alignItems: 'flex-start' }}><Icon name="cloudUp" size={20} color="var(--accent)" /><span>{tr('สมัครสมาชิกภายหลังได้ ข้อมูลในเครื่องจะย้ายเข้าบัญชีและเริ่มซิงก์')}</span></li>
           </ul>
         </Dialog>
       )}
@@ -117,14 +123,14 @@ export function Login({ by }: { by: 'email' | 'phone' }) {
     let identifier = id.trim();
     if (by === 'email') {
       const r = emailSchema.safeParse(identifier);
-      if (!r.success) e.id = 'กรุณาใส่อีเมลให้ถูกต้อง';
+      if (!r.success) e.id = tr('กรุณาใส่อีเมลให้ถูกต้อง');
       else identifier = r.data;
     } else {
       const p = normalizeThaiPhone(identifier);
-      if (!p) e.id = 'กรุณาใส่เบอร์โทรศัพท์ให้ถูกต้อง';
+      if (!p) e.id = tr('กรุณาใส่เบอร์โทรศัพท์ให้ถูกต้อง');
       else identifier = p;
     }
-    if (!pw) e.pw = 'กรุณาใส่รหัสผ่าน';
+    if (!pw) e.pw = tr('กรุณาใส่รหัสผ่าน');
     setErrs(e);
     if (e.id || e.pw) return;
     try {
@@ -148,33 +154,35 @@ export function Login({ by }: { by: 'email' | 'phone' }) {
         <Brand size={22} />
       </div>
       <div className="stack tight" style={{ marginTop: 16 }}>
-        <h1 className="page-title">{isEmail ? 'เข้าสู่ระบบด้วยอีเมล' : 'เข้าสู่ระบบด้วยเบอร์โทร'}</h1>
-        <p className="lead">{isEmail ? 'ใช้อีเมลและรหัสผ่านที่สมัครไว้' : 'ใช้เบอร์โทรศัพท์และรหัสผ่านเดียวกับบัญชีของคุณ'}</p>
+        <h1 className="page-title">{isEmail ? tr('เข้าสู่ระบบด้วยอีเมล') : tr('เข้าสู่ระบบด้วยเบอร์โทร')}</h1>
+        <p className="lead">{isEmail ? tr('ใช้อีเมลและรหัสผ่านที่สมัครไว้') : tr('ใช้เบอร์โทรศัพท์และรหัสผ่านเดียวกับบัญชีของคุณ')}</p>
       </div>
-      {app.sessionExpired && <Banner kind="warn">เซสชันหมดอายุหรือถูกยกเลิก (เช่น เปลี่ยนรหัสผ่านจากอุปกรณ์อื่น) กรุณาเข้าสู่ระบบอีกครั้ง ข้อมูลที่ยังไม่ซิงก์ยังอยู่ในเครื่อง</Banner>}
+      {app.sessionExpired && <Banner kind="warn">{tr('เซสชันหมดอายุหรือถูกยกเลิก (เช่น เปลี่ยนรหัสผ่านจากอุปกรณ์อื่น) กรุณาเข้าสู่ระบบอีกครั้ง ข้อมูลที่ยังไม่ซิงก์ยังอยู่ในเครื่อง')}</Banner>}
       <form className="stack" style={{ gap: 16 }} onSubmit={(e) => { e.preventDefault(); void act.run(); }} noValidate>
         {isEmail ? (
-          <TextInput label="อีเมล" type="email" inputMode="email" autoComplete="email" placeholder="name@example.com" value={id} onChange={setId} error={errs.id} />
+          <TextInput label={tr('อีเมล')} type="email" inputMode="email" autoComplete="email" placeholder="name@example.com" value={id} onChange={setId} error={errs.id} />
         ) : (
-          <TextInput label="เบอร์โทรศัพท์" type="tel" inputMode="tel" autoComplete="tel-national" prefix="+66" placeholder="08X XXX XXXX" value={id} onChange={setId} error={errs.id} />
+          <TextInput label={tr('เบอร์โทรศัพท์')} type="tel" inputMode="tel" autoComplete="tel-national" prefix="+66" placeholder="08X XXX XXXX" value={id} onChange={setId} error={errs.id} />
         )}
-        <PasswordInput label="รหัสผ่าน" placeholder="รหัสผ่าน" autoComplete="current-password" value={pw} onChange={setPw} error={errs.pw} />
-        <Link to="/forgot" style={{ alignSelf: 'flex-end', fontSize: 14, padding: '8px 0' }}>ลืมรหัสผ่าน?</Link>
+        <PasswordInput label={tr('รหัสผ่าน')} placeholder={tr('รหัสผ่าน')} autoComplete="current-password" value={pw} onChange={setPw} error={errs.pw} />
+        <Link to="/forgot" style={{ alignSelf: 'flex-end', fontSize: 14, padding: '8px 0' }}>{tr('ลืมรหัสผ่าน?')}</Link>
         {act.error ? <Banner kind="error">{errorMessage(act.error)}</Banner> : null}
-        <Button type="submit" busy={act.busy} disabled={!app.conn.state.online}>เข้าสู่ระบบ</Button>
-        <OnlineOnlyHint>ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อเข้าสู่ระบบ</OnlineOnlyHint>
+        <Button type="submit" busy={act.busy} disabled={!app.conn.state.online}>{tr('เข้าสู่ระบบ')}</Button>
+        <OnlineOnlyHint>{tr('ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อเข้าสู่ระบบ')}</OnlineOnlyHint>
       </form>
       <div aria-hidden className="row muted small" style={{ margin: '4px 0' }}>
         <span className="grow" style={{ height: 1, background: 'rgba(255,255,255,0.14)' }} />
-        หรือ
+        
+        {tr('หรือ')}
         <span className="grow" style={{ height: 1, background: 'rgba(255,255,255,0.14)' }} />
       </div>
       <Link to={isEmail ? '/login/phone' : '/login'} className="btn outline" replace>
         <Icon name={isEmail ? 'phone' : 'mail'} size={20} />
-        {isEmail ? 'เข้าสู่ระบบด้วยเบอร์โทร' : 'เข้าสู่ระบบด้วยอีเมล'}
+        {isEmail ? tr('เข้าสู่ระบบด้วยเบอร์โทร') : tr('เข้าสู่ระบบด้วยอีเมล')}
       </Link>
       <AuthFooter>
-        ยังไม่มีบัญชี? <Link to="/signup" style={{ display: 'inline-block', padding: '10px 0', fontWeight: 500 }}>สมัครสมาชิก</Link>
+        
+        {tr('ยังไม่มีบัญชี?')} <Link to="/signup" style={{ display: 'inline-block', padding: '10px 0', fontWeight: 500 }}>{tr('สมัครสมาชิก')}</Link>
       </AuthFooter>
     </Screen>
   );
@@ -189,14 +197,14 @@ export function SignUp() {
   const set = (k: keyof typeof f) => (v: string) => setF({ ...f, [k]: v });
   const act = useAction(async () => {
     const e: Record<string, string | undefined> = {};
-    if (!f.name.trim()) e.name = 'กรุณาใส่ชื่อ';
+    if (!f.name.trim()) e.name = tr('กรุณาใส่ชื่อ');
     const em = emailSchema.safeParse(f.email);
-    if (!em.success) e.email = 'อีเมลไม่ถูกต้อง';
+    if (!em.success) e.email = tr('อีเมลไม่ถูกต้อง');
     const ph = f.phone.trim() ? normalizeThaiPhone(f.phone) : null;
-    if (f.phone.trim() && !ph) e.phone = 'เบอร์โทรศัพท์ไม่ถูกต้อง';
+    if (f.phone.trim() && !ph) e.phone = tr('เบอร์โทรศัพท์ไม่ถูกต้อง');
     const pw = passwordSchema.safeParse(f.password);
     if (!pw.success) e.password = pw.error.issues[0].message;
-    if (!accept) e.accept = 'ต้องยอมรับข้อกำหนดการใช้งานก่อนสมัคร';
+    if (!accept) e.accept = tr('ต้องยอมรับข้อกำหนดการใช้งานก่อนสมัคร');
     setErrs(e);
     if (Object.values(e).some(Boolean)) return;
     try {
@@ -214,27 +222,29 @@ export function SignUp() {
       <TopBar back />
       <Brand size={22} />
       <div className="stack tight" style={{ marginTop: 8 }}>
-        <h1 className="page-title">สร้างบัญชี</h1>
-        <p className="lead">บันทึกข้อมูลค่าไฟและเข้าใช้ได้ทุกเครื่อง</p>
+        <h1 className="page-title">{tr('สร้างบัญชี')}</h1>
+        <p className="lead">{tr('บันทึกข้อมูลค่าไฟและเข้าใช้ได้ทุกเครื่อง')}</p>
       </div>
       <form className="stack" style={{ gap: 16 }} onSubmit={(e) => { e.preventDefault(); void act.run(); }} noValidate>
-        <TextInput label="ชื่อ" placeholder="ชื่อที่ใช้แสดงในแอป" autoComplete="name" value={f.name} onChange={set('name')} error={errs.name} maxLength={60} />
-        <TextInput label="อีเมล" type="email" inputMode="email" autoComplete="email" placeholder="name@example.com" value={f.email} onChange={set('email')} error={errs.email} />
-        <TextInput label="เบอร์โทรศัพท์ (ไม่บังคับ)" type="tel" inputMode="tel" autoComplete="tel-national" prefix="+66" placeholder="08X XXX XXXX" value={f.phone} onChange={set('phone')} error={errs.phone} hint="ใช้เข้าสู่ระบบแทนอีเมลได้ ไม่มีการส่ง SMS" />
-        <PasswordInput label="รหัสผ่าน" placeholder="ตั้งรหัสผ่าน" autoComplete="new-password" value={f.password} onChange={set('password')} error={errs.password} hint={`อย่างน้อย ${PASSWORD_MIN} ตัวอักษร`} />
+        <TextInput label={tr('ชื่อ')} placeholder={tr('ชื่อที่ใช้แสดงในแอป')} autoComplete="name" value={f.name} onChange={set('name')} error={errs.name} maxLength={60} />
+        <TextInput label={tr('อีเมล')} type="email" inputMode="email" autoComplete="email" placeholder="name@example.com" value={f.email} onChange={set('email')} error={errs.email} />
+        <TextInput label={tr('เบอร์โทรศัพท์ (ไม่บังคับ)')} type="tel" inputMode="tel" autoComplete="tel-national" prefix="+66" placeholder="08X XXX XXXX" value={f.phone} onChange={set('phone')} error={errs.phone} hint={tr('ใช้เข้าสู่ระบบแทนอีเมลได้ ไม่มีการส่ง SMS')} />
+        <PasswordInput label={tr('รหัสผ่าน')} placeholder={tr('ตั้งรหัสผ่าน')} autoComplete="new-password" value={f.password} onChange={set('password')} error={errs.password} hint={tr('อย่างน้อย {0} ตัวอักษร', PASSWORD_MIN)} />
         <label className="check">
           <input type="checkbox" checked={accept} onChange={(e) => setAccept(e.target.checked)} aria-invalid={!!errs.accept || undefined} />
           <span>
-            ฉันยอมรับ <Link to="/legal/terms">ข้อกำหนดการใช้งาน</Link> ดูว่าเราใช้ข้อมูลของคุณอย่างไรใน <Link to="/legal/privacy">นโยบายความเป็นส่วนตัว</Link>
+            
+            {tr('ฉันยอมรับ')} <Link to="/legal/terms">{tr('ข้อกำหนดการใช้งาน')}</Link>  {tr('ดูว่าเราใช้ข้อมูลของคุณอย่างไรใน')} <Link to="/legal/privacy">{tr('นโยบายความเป็นส่วนตัว')}</Link>
           </span>
         </label>
         {errs.accept && <p className="field-error" role="alert">{errs.accept}</p>}
         {act.error ? <Banner kind="error">{errorMessage(act.error)}</Banner> : null}
-        <Button type="submit" busy={act.busy} disabled={!app.conn.state.online}>สร้างบัญชี</Button>
-        <OnlineOnlyHint>ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อสมัครสมาชิก</OnlineOnlyHint>
+        <Button type="submit" busy={act.busy} disabled={!app.conn.state.online}>{tr('สร้างบัญชี')}</Button>
+        <OnlineOnlyHint>{tr('ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อสมัครสมาชิก')}</OnlineOnlyHint>
       </form>
       <AuthFooter>
-        มีบัญชีอยู่แล้ว? <Link to="/login" style={{ display: 'inline-block', padding: '10px 0', fontWeight: 500 }}>เข้าสู่ระบบ</Link>
+        
+        {tr('มีบัญชีอยู่แล้ว?')} <Link to="/login" style={{ display: 'inline-block', padding: '10px 0', fontWeight: 500 }}>{tr('เข้าสู่ระบบ')}</Link>
       </AuthFooter>
     </Screen>
   );
@@ -261,14 +271,14 @@ export function OtpInput({ value, onChange, onComplete }: { value: string; onCha
     return next;
   };
   return (
-    <div className="otp" role="group" aria-label="รหัส OTP 6 หลัก">
+    <div className="otp" role="group" aria-label={tr('รหัส OTP 6 หลัก')}>
       {digits.map((d, i) => (
         <input
           key={i}
           ref={(el) => {
             refs.current[i] = el;
           }}
-          aria-label={`หลักที่ ${i + 1}`}
+          aria-label={tr('หลักที่ {0}', i + 1)}
           inputMode="numeric"
           autoComplete={i === 0 ? 'one-time-code' : 'off'}
           maxLength={i === 0 ? 6 : 1}
@@ -307,21 +317,21 @@ export function VerifyEmail() {
   const [left, setLeft] = useCountdown(st.resendAfter ?? 60);
   const act = useAction(async (c: string) => {
     await app.verifyEmail(email, c);
-    toast('ยืนยันอีเมลแล้ว ยินดีต้อนรับ', 'ok');
+    toast(tr('ยืนยันอีเมลแล้ว ยินดีต้อนรับ'), 'ok');
     if (app.hasGuestData()) nav('/migrate', { replace: true });
     else nav(app.db.homes().length ? '/' : '/setup', { replace: true });
   });
   const resend = useAction(async () => {
     const r = await app.resendCode(email);
     setLeft(r.resendAfterSeconds);
-    toast('ส่งรหัสใหม่แล้ว ตรวจสอบอีเมลของคุณ', 'ok');
+    toast(tr('ส่งรหัสใหม่แล้ว ตรวจสอบอีเมลของคุณ'), 'ok');
   });
   if (!email) {
     return (
       <Screen auth>
         <TopBar back="/signup" />
-        <Banner kind="warn">ไม่พบอีเมลที่ต้องยืนยัน กรุณาสมัครหรือเข้าสู่ระบบอีกครั้ง</Banner>
-        <Button onClick={() => nav('/login')}>ไปหน้าเข้าสู่ระบบ</Button>
+        <Banner kind="warn">{tr('ไม่พบอีเมลที่ต้องยืนยัน กรุณาสมัครหรือเข้าสู่ระบบอีกครั้ง')}</Banner>
+        <Button onClick={() => nav('/login')}>{tr('ไปหน้าเข้าสู่ระบบ')}</Button>
       </Screen>
     );
   }
@@ -330,24 +340,27 @@ export function VerifyEmail() {
       <TopBar back="/signup" />
       <Brand size={22} />
       <div className="stack tight" style={{ marginTop: 8 }}>
-        <h1 className="page-title">ยืนยันอีเมล</h1>
+        <h1 className="page-title">{tr('ยืนยันอีเมล')}</h1>
         <p className="lead">
-          ใส่รหัส 6 หลักที่เราส่งไปที่ <strong style={{ color: '#fff' }}>{email}</strong>
+          
+          {tr('ใส่รหัส 6 หลักที่เราส่งไปที่')} <strong style={{ color: '#fff' }}>{email}</strong>
         </p>
-        <Link to="/signup" style={{ alignSelf: 'flex-start', padding: '8px 0', fontSize: 14 }}>แก้ไขอีเมล</Link>
+        <Link to="/signup" style={{ alignSelf: 'flex-start', padding: '8px 0', fontSize: 14 }}>{tr('แก้ไขอีเมล')}</Link>
       </div>
       <OtpInput value={code} onChange={setCode} onComplete={(c) => void act.run(c)} />
       {act.error ? <Banner kind="error">{errorMessage(act.error)}</Banner> : null}
       <Button busy={act.busy} disabled={code.length !== 6 || !app.conn.state.online} onClick={() => void act.run(code)}>
-        ยืนยันและเริ่มใช้งาน
+        
+        {tr('ยืนยันและเริ่มใช้งาน')}
       </Button>
       <OnlineOnlyHint />
       <div className="center sub" style={{ fontSize: 14 }}>
-        ไม่ได้รับรหัส?{' '}
+        
+        {tr('ไม่ได้รับรหัส?')}{' '}
         <button type="button" className="text-btn" disabled={left > 0 || resend.busy || !app.conn.state.online} onClick={() => void resend.run()}>
-          {left > 0 ? `ขอรหัสใหม่ได้ใน ${left} วินาที` : resend.busy ? 'กำลังส่ง…' : 'ขอรหัสใหม่'}
+          {left > 0 ? tr('ขอรหัสใหม่ได้ใน {0} วินาที', left) : resend.busy ? tr('กำลังส่ง…') : tr('ขอรหัสใหม่')}
         </button>
-        <p className="hint">ลองดูในโฟลเดอร์จดหมายขยะ รหัสหมดอายุใน 10 นาที</p>
+        <p className="hint">{tr('ลองดูในโฟลเดอร์จดหมายขยะ รหัสหมดอายุใน 10 นาที')}</p>
       </div>
       {resend.error ? <Banner kind="error">{errorMessage(resend.error)}</Banner> : null}
     </Screen>
@@ -363,7 +376,7 @@ export function ForgotPassword() {
     const t = id.trim();
     const ok = t.includes('@') ? emailSchema.safeParse(t).success : !!normalizeThaiPhone(t);
     if (!ok) {
-      setErr('กรุณาใส่อีเมลหรือเบอร์โทรศัพท์ให้ถูกต้อง');
+      setErr(tr('กรุณาใส่อีเมลหรือเบอร์โทรศัพท์ให้ถูกต้อง'));
       return;
     }
     setErr(undefined);
@@ -376,16 +389,16 @@ export function ForgotPassword() {
       <TopBar back="/login" />
       <Brand size={22} />
       <div className="stack tight" style={{ marginTop: 8 }}>
-        <h1 className="page-title">ลืมรหัสผ่าน</h1>
-        <p className="lead">ใส่อีเมลหรือเบอร์โทรของบัญชี เราจะส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่อีเมลของบัญชีนั้น</p>
+        <h1 className="page-title">{tr('ลืมรหัสผ่าน')}</h1>
+        <p className="lead">{tr('ใส่อีเมลหรือเบอร์โทรของบัญชี เราจะส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่อีเมลของบัญชีนั้น')}</p>
       </div>
       <form className="stack" onSubmit={(e) => { e.preventDefault(); void act.run(); }} noValidate>
-        <TextInput label="อีเมลหรือเบอร์โทรศัพท์" placeholder="name@example.com หรือ 08X XXX XXXX" autoComplete="username" value={id} onChange={setId} error={err} />
+        <TextInput label={tr('อีเมลหรือเบอร์โทรศัพท์')} placeholder={tr('name@example.com หรือ 08X XXX XXXX')} autoComplete="username" value={id} onChange={setId} error={err} />
         {act.error ? <Banner kind="error">{errorMessage(act.error)}</Banner> : null}
-        <Button type="submit" busy={act.busy} disabled={!app.conn.state.online}>ส่งลิงก์ตั้งรหัสผ่านใหม่</Button>
+        <Button type="submit" busy={act.busy} disabled={!app.conn.state.online}>{tr('ส่งลิงก์ตั้งรหัสผ่านใหม่')}</Button>
         <OnlineOnlyHint />
       </form>
-      <p className="hint">รหัสผ่านใหม่ใช้ได้ทั้งการเข้าสู่ระบบด้วยอีเมลและเบอร์โทร ลิงก์ใช้ได้ครั้งเดียว และหมดอายุใน 30 นาที</p>
+      <p className="hint">{tr('รหัสผ่านใหม่ใช้ได้ทั้งการเข้าสู่ระบบด้วยอีเมลและเบอร์โทร ลิงก์ใช้ได้ครั้งเดียว และหมดอายุใน 30 นาที')}</p>
     </Screen>
   );
 }
@@ -399,20 +412,20 @@ export function ResetSent() {
     if (!st.identifier) return;
     await app.forgotPassword(st.identifier);
     setLeft(60);
-    toast('ส่งลิงก์อีกครั้งแล้ว', 'ok');
+    toast(tr('ส่งลิงก์อีกครั้งแล้ว'), 'ok');
   });
   return (
     <Screen auth>
       <TopBar back="/forgot" />
       <div className="empty" style={{ paddingTop: 40 }}>
         <div className="badge" aria-hidden><Icon name="mail" size={34} /></div>
-        <h1 className="page-title">ตรวจสอบอีเมลของคุณ</h1>
-        <p>ถ้า {st.identifier ?? 'ข้อมูลนี้'} ตรงกับบัญชีใน NEXTWATT เราส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่อีเมลของบัญชีนั้นแล้ว ลิงก์หมดอายุใน {st.minutes ?? 30} นาที</p>
-        <p>ถ้าไม่เจอ ลองดูในโฟลเดอร์จดหมายขยะ</p>
+        <h1 className="page-title">{tr('ตรวจสอบอีเมลของคุณ')}</h1>
+        <p>{tr('ถ้า')} {st.identifier ?? tr('ข้อมูลนี้')}  {tr('ตรงกับบัญชีใน NEXTWATT เราส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่อีเมลของบัญชีนั้นแล้ว ลิงก์หมดอายุใน')} {st.minutes ?? 30}  {tr('นาที')}</p>
+        <p>{tr('ถ้าไม่เจอ ลองดูในโฟลเดอร์จดหมายขยะ')}</p>
       </div>
-      <Link to="/login" className="btn primary" replace>กลับไปหน้าเข้าสู่ระบบ</Link>
+      <Link to="/login" className="btn primary" replace>{tr('กลับไปหน้าเข้าสู่ระบบ')}</Link>
       <Button kind="ghost" onClick={() => void act.run()} busy={act.busy} disabled={left > 0 || !st.identifier || !app.conn.state.online}>
-        {left > 0 ? `ส่งลิงก์อีกครั้ง (${left})` : 'ส่งลิงก์อีกครั้ง'}
+        {left > 0 ? tr('ส่งลิงก์อีกครั้ง ({0})', left) : tr('ส่งลิงก์อีกครั้ง')}
       </Button>
       {act.error ? <Banner kind="error">{errorMessage(act.error)}</Banner> : null}
     </Screen>
@@ -424,10 +437,10 @@ export function AccountDeleted() {
     <Screen auth>
       <div className="empty" style={{ marginTop: '15vh' }}>
         <div className="badge" aria-hidden><Icon name="check" size={34} /></div>
-        <h1 className="page-title">ลบบัญชีแล้ว</h1>
-        <p>บัญชีและข้อมูลบ้านที่คุณเป็นเจ้าของถูกลบออกจากระบบแล้วทันที เราส่งอีเมลยืนยันไปที่อีเมลของบัญชี ขอบคุณที่ใช้ NEXTWATT</p>
+        <h1 className="page-title">{tr('ลบบัญชีแล้ว')}</h1>
+        <p>{tr('บัญชีและข้อมูลบ้านที่คุณเป็นเจ้าของถูกลบออกจากระบบแล้วทันที เราส่งอีเมลยืนยันไปที่อีเมลของบัญชี ขอบคุณที่ใช้ NEXTWATT')}</p>
       </div>
-      <Link to="/welcome" className="btn primary" replace style={{ marginTop: 'auto' }}>กลับไปหน้าแรก</Link>
+      <Link to="/welcome" className="btn primary" replace style={{ marginTop: 'auto' }}>{tr('กลับไปหน้าแรก')}</Link>
     </Screen>
   );
 }

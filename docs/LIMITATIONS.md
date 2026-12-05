@@ -34,9 +34,14 @@ Everything below is deliberate or known, and is documented rather than hidden.
 * Billing dates come from the bill month plus the home's meter-read day,
   not from the bill itself. Meter readings, Ft and VAT are not in any barcode.
 
+## English
+* The app UI is in Thai and English (Settings › Language). See I18N.md.
+* Not translated: the terms and privacy policy (Thai only, with a note in
+  English), emails and the server's web pages, and names people typed
+  themselves (homes, rooms, appliances), including default rooms and
+  appliances created while the app was in Thai.
+
 ## Features not implemented
-* **English UI**: the language sheet shows English as "coming soon"; the app
-  is Thai only.
 * **Push notifications**: alerts (near target, forecast over target, tips)
   are computed by the server and shown in the app's Alerts screen when it
   syncs; there is no FCM/APNs push. Meter-reading reminders are local

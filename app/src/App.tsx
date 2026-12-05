@@ -29,6 +29,7 @@ import { DeleteAccount, EditProfile, Help, PrivacySettings, Profile, Settings } 
 import { Setup } from './screens/setup.tsx';
 import { Migrate, SyncStatus } from './screens/sync.tsx';
 import { Goal, Tips, WhatIf } from './screens/tips.tsx';
+import { tr } from './i18n.ts';
 
 /** Routes reachable without an account or guest session. */
 const PUBLIC = /^\/(welcome|login(\/phone)?|signup|verify|forgot|reset-sent|account-deleted|legal\/[a-z]+|join)$/;
@@ -44,7 +45,7 @@ function Guard({ children }: { children: ReactNode }) {
     return (
       <main className="screen auth" style={{ justifyContent: 'center', alignItems: 'center' }}>
         <Brand size={28} />
-        <Loading label="กำลังเปิดแอป" />
+        <Loading label={tr('กำลังเปิดแอป')} />
       </main>
     );
   if (app.mode === 'welcome' && !PUBLIC.test(p)) return <Navigate to="/welcome" replace />;
@@ -79,11 +80,11 @@ function ConnectivityLayer() {
     if (!r || r.at === lastReport.current || !wasOffline.current) return;
     lastReport.current = r.at;
     wasOffline.current = false;
-    if (!r.ok) toast(`กลับมาออนไลน์แล้ว แต่ ${r.message}`, 'error');
+    if (!r.ok) toast(tr('กลับมาออนไลน์แล้ว แต่ {0}', r.message), 'error');
     else if (app.mode === 'user') {
       const issues = app.userDb?.openIssues().length ?? 0;
-      toast(issues ? `กลับมาออนไลน์แล้ว ซิงก์เรียบร้อย มี ${issues} รายการให้ตรวจสอบ` : 'กลับมาออนไลน์แล้ว ซิงก์ข้อมูลเรียบร้อย', 'ok');
-    } else toast('กลับมาออนไลน์แล้ว อัปเดตข้อมูลอัตราค่าไฟแล้ว', 'ok');
+      toast(issues ? tr('กลับมาออนไลน์แล้ว ซิงก์เรียบร้อย มี {0} รายการให้ตรวจสอบ', issues) : tr('กลับมาออนไลน์แล้ว ซิงก์ข้อมูลเรียบร้อย'), 'ok');
+    } else toast(tr('กลับมาออนไลน์แล้ว อัปเดตข้อมูลอัตราค่าไฟแล้ว'), 'ok');
   }, [app.reconnectReport, app, toast]);
 
   const pending = app.userDb?.pendingCount() ?? 0;
@@ -93,28 +94,28 @@ function ConnectivityLayer() {
       {!online && app.mode !== 'loading' && app.mode !== 'welcome' && (
         <div className="offline-pill" role="status" aria-live="polite">
           <Icon name="cloudOff" size={14} />
-          {app.mode === 'user' ? (pending ? `ออฟไลน์ · รอซิงก์ ${pending}` : 'ออฟไลน์ · บันทึกในเครื่อง') : 'ออฟไลน์'}
+          {app.mode === 'user' ? (pending ? tr('ออฟไลน์ · รอซิงก์ {0}', pending) : tr('ออฟไลน์ · บันทึกในเครื่อง')) : tr('ออฟไลน์')}
         </div>
       )}
       {popup && (
         <Dialog
-          title="ไม่มีการเชื่อมต่ออินเทอร์เน็ต"
+          title={tr('ไม่มีการเชื่อมต่ออินเทอร์เน็ต')}
           icon="cloudOff"
           onClose={() => setPopup(false)}
-          actions={<Button onClick={() => setPopup(false)} autoFocus>เข้าใจแล้ว</Button>}
+          actions={<Button onClick={() => setPopup(false)} autoFocus>{tr('เข้าใจแล้ว')}</Button>}
         >
           {app.mode === 'user' ? (
-            <>ใช้แอปต่อได้ตามปกติ การแก้ไขจะบันทึกในเครื่องและซิงก์ขึ้นบัญชีให้อัตโนมัติเมื่อเชื่อมต่อได้ การเข้าสู่ระบบ เชิญสมาชิก และแก้ไขโปรไฟล์ต้องใช้อินเทอร์เน็ต</>
+            <>{tr('ใช้แอปต่อได้ตามปกติ การแก้ไขจะบันทึกในเครื่องและซิงก์ขึ้นบัญชีให้อัตโนมัติเมื่อเชื่อมต่อได้ การเข้าสู่ระบบ เชิญสมาชิก และแก้ไขโปรไฟล์ต้องใช้อินเทอร์เน็ต')}</>
           ) : app.mode === 'guest' ? (
             cached ? (
-              <>ใช้แอปต่อได้ด้วยอัตราค่าไฟที่ดาวน์โหลดไว้ ซึ่งอาจไม่ใช่อัตราล่าสุด ข้อมูลของคุณบันทึกในเครื่องตามปกติ</>
+              <>{tr('ใช้แอปต่อได้ด้วยอัตราค่าไฟที่ดาวน์โหลดไว้ ซึ่งอาจไม่ใช่อัตราล่าสุด ข้อมูลของคุณบันทึกในเครื่องตามปกติ')}</>
             ) : (
-              <>ยังไม่มีข้อมูลอัตราค่าไฟในเครื่อง จึงคำนวณค่าไฟไม่ได้จนกว่าจะเชื่อมต่ออินเทอร์เน็ต บันทึกเครื่องใช้ไฟฟ้าและเลขมิเตอร์ได้ตามปกติ</>
+              <>{tr('ยังไม่มีข้อมูลอัตราค่าไฟในเครื่อง จึงคำนวณค่าไฟไม่ได้จนกว่าจะเชื่อมต่ออินเทอร์เน็ต บันทึกเครื่องใช้ไฟฟ้าและเลขมิเตอร์ได้ตามปกติ')}</>
             )
           ) : (
-            <>ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อเข้าสู่ระบบหรือสมัครสมาชิก ใช้งานแบบผู้เยี่ยมชมได้เมื่อดาวน์โหลดอัตราค่าไฟแล้ว</>
+            <>{tr('ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อเข้าสู่ระบบหรือสมัครสมาชิก ใช้งานแบบผู้เยี่ยมชมได้เมื่อดาวน์โหลดอัตราค่าไฟแล้ว')}</>
           )}
-          <p className="tiny muted" style={{ marginTop: 8 }}>จะไม่แสดงข้อความนี้ซ้ำ ดูสถานะได้จากแถบด้านบน</p>
+          <p className="tiny muted" style={{ marginTop: 8 }}>{tr('จะไม่แสดงข้อความนี้ซ้ำ ดูสถานะได้จากแถบด้านบน')}</p>
         </Dialog>
       )}
     </>
@@ -138,7 +139,7 @@ function NativeBridge() {
       CapApp.addListener('appUrlOpen', ({ url }) => {
         const token = extractInviteToken(url);
         if (/invite/.test(url) && token) nav(`/join?token=${encodeURIComponent(token)}`);
-        else toast('เปิดลิงก์นี้ในแอปไม่ได้', 'error');
+        else toast(tr('เปิดลิงก์นี้ในแอปไม่ได้'), 'error');
       }),
       CapApp.addListener('backButton', () => {
         // Close the top-most sheet/dialog first (they all handle Escape).

@@ -1,3 +1,4 @@
+import { tr } from '../i18n.ts';
 /**
  * HTTP client for the NEXTWATT API.
  *
@@ -34,7 +35,7 @@ export class ApiError extends Error {
 }
 
 export class NetworkError extends Error {
-  constructor(message = 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้') {
+  constructor(message = tr('ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้')) {
     super(message);
     this.name = 'NetworkError';
   }
@@ -85,7 +86,7 @@ export class Api {
       });
     } catch (e) {
       this.opts.onReachability?.(false);
-      throw new NetworkError((e as Error)?.name === 'AbortError' ? 'เซิร์ฟเวอร์ตอบช้าเกินไป ลองอีกครั้ง' : undefined);
+      throw new NetworkError((e as Error)?.name === 'AbortError' ? tr('เซิร์ฟเวอร์ตอบช้าเกินไป ลองอีกครั้ง') : undefined);
     } finally {
       clearTimeout(timer);
     }
@@ -102,7 +103,7 @@ export class Api {
     if (!res.ok && res.status !== 304) {
       const e = (parsed as { error?: { code?: string; message?: string; details?: unknown } } | null)?.error;
       if (res.status === 401 && token) this.opts.onUnauthorized?.();
-      throw new ApiError(res.status, e?.code ?? `HTTP_${res.status}`, e?.message ?? 'เกิดข้อผิดพลาด ลองอีกครั้ง', e?.details ?? []);
+      throw new ApiError(res.status, e?.code ?? `HTTP_${res.status}`, e?.message ?? tr('เกิดข้อผิดพลาด ลองอีกครั้ง'), e?.details ?? []);
     }
     return { status: res.status, body: parsed as T, headers: res.headers };
   }
@@ -129,6 +130,7 @@ export class Api {
 
 /** Thai message for any error, for toasts and inline banners. */
 export function errorMessage(e: unknown): string {
-  if (e instanceof ApiError || e instanceof NetworkError) return e.message;
-  return 'เกิดข้อผิดพลาดที่ไม่คาดคิด ลองอีกครั้ง';
+  // Server messages are Thai; tr() shows the English entry when there is one.
+  if (e instanceof ApiError || e instanceof NetworkError) return tr(e.message);
+  return tr('เกิดข้อผิดพลาดที่ไม่คาดคิด ลองอีกครั้ง');
 }

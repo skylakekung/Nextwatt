@@ -7,6 +7,7 @@ import { useApp, useCurrentHome, useToast } from '../state.tsx';
 import { NoTariffData, TabBar, TariffNotice, planLabel } from '../ui/common.tsx';
 import { Button, ConfirmDialog, Screen, Segmented, Sheet, Stepper, TextInput } from '../ui/kit.tsx';
 import { APPLIANCE_ICON, Icon } from '../ui/icons.tsx';
+import { tr } from '../i18n.ts';
 
 export function Calculator() {
   const app = useApp();
@@ -14,7 +15,7 @@ export function Calculator() {
   const toast = useToast();
   const [mode, setMode] = useState<'appliance' | 'units'>('appliance');
   const [kind, setKind] = useState<ApplianceKind>('ac');
-  const [name, setName] = useState('เครื่องปรับอากาศ');
+  const [name, setName] = useState(tr('เครื่องปรับอากาศ'));
   const [watts, setWatts] = useState('1000');
   const [hrs, setHrs] = useState(8);
   const [days, setDays] = useState(30);
@@ -41,7 +42,7 @@ export function Calculator() {
     <Link to="/tariff" className="link-card">
       <Icon name="bolt" size={20} color="var(--accent)" />
       <span className="grow stack tight" style={{ gap: 0 }}>
-        <span className="tiny muted">อัตราค่าไฟ</span>
+        <span className="tiny muted">{tr('อัตราค่าไฟ')}</span>
         <span style={{ fontSize: 14 }}>{planLabel(hv.home.data.provider, hv.home.data.tariffPlan)}</span>
       </span>
       <Icon name="chevronRight" size={20} color="#C4D6D2" />
@@ -51,48 +52,49 @@ export function Calculator() {
   return (
     <Screen tabs>
       <header style={{ minHeight: 44, display: 'flex', alignItems: 'center' }}>
-        <h1 className="page-title">คำนวณค่าไฟ</h1>
+        <h1 className="page-title">{tr('คำนวณค่าไฟ')}</h1>
       </header>
-      <Segmented label="วิธีคำนวณ" value={mode} onChange={setMode} options={[{ value: 'appliance', label: 'รายเครื่อง' }, { value: 'units', label: 'จากหน่วยไฟ' }]} />
+      <Segmented label={tr('วิธีคำนวณ')} value={mode} onChange={setMode} options={[{ value: 'appliance', label: tr('รายเครื่อง') }, { value: 'units', label: tr('จากหน่วยไฟ') }]} />
       {!app.ref.bundle ? <NoTariffData /> : <TariffNotice tariff={tariff} />}
       {mode === 'appliance' ? (
         <>
-          <button type="button" className="radio-card" aria-label={`เลือกเครื่องใช้ไฟฟ้า: ${name}`} aria-haspopup="dialog" onClick={() => setPick(true)}>
+          <button type="button" className="radio-card" aria-label={tr('เลือกเครื่องใช้ไฟฟ้า: {0}', name)} aria-haspopup="dialog" onClick={() => setPick(true)}>
             <span aria-hidden style={{ flex: '0 0 44px', height: 44, borderRadius: 14, background: 'rgba(243,205,122,0.14)', color: 'var(--accent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Icon name={APPLIANCE_ICON[kind] ?? 'power'} />
             </span>
             <span className="grow" style={{ fontSize: 16, fontWeight: 500 }}>{name}</span>
             <Icon name="chevronDown" color="#C4D6D2" />
           </button>
-          <TextInput label="กำลังไฟ" inputMode="decimal" value={watts} onChange={setWatts} suffix="วัตต์" hint="ดูจากป้ายบนเครื่อง (W)" />
+          <TextInput label={tr('กำลังไฟ')} inputMode="decimal" value={watts} onChange={setWatts} suffix={tr('วัตต์')} hint={tr('ดูจากป้ายบนเครื่อง (W)')} />
           <section className="card list">
-            <div className="setting-row"><span className="grow">ชั่วโมงที่ใช้ต่อวัน</span><Stepper value={hrs} min={0} max={24} step={0.5} onChange={setHrs} labelDec="ลดชั่วโมง" labelInc="เพิ่มชั่วโมง" format={hours} /></div>
-            <div className="setting-row"><span className="grow">จำนวนวันที่ใช้</span><Stepper value={days} min={1} max={31} onChange={setDays} labelDec="ลดจำนวนวัน" labelInc="เพิ่มจำนวนวัน" /></div>
-            <div className="setting-row"><span className="grow">จำนวนเครื่อง</span><Stepper value={qty} min={1} max={200} onChange={setQty} labelDec="ลดจำนวน" labelInc="เพิ่มจำนวน" /></div>
+            <div className="setting-row"><span className="grow">{tr('ชั่วโมงที่ใช้ต่อวัน')}</span><Stepper value={hrs} min={0} max={24} step={0.5} onChange={setHrs} labelDec={tr('ลดชั่วโมง')} labelInc={tr('เพิ่มชั่วโมง')} format={hours} /></div>
+            <div className="setting-row"><span className="grow">{tr('จำนวนวันที่ใช้')}</span><Stepper value={days} min={1} max={31} onChange={setDays} labelDec={tr('ลดจำนวนวัน')} labelInc={tr('เพิ่มจำนวนวัน')} /></div>
+            <div className="setting-row"><span className="grow">{tr('จำนวนเครื่อง')}</span><Stepper value={qty} min={1} max={200} onChange={setQty} labelDec={tr('ลดจำนวน')} labelInc={tr('เพิ่มจำนวน')} /></div>
           </section>
           {tariffRow}
           <section className="card gold" aria-live="polite" style={{ gap: 6 }}>
-            <span className="small muted">ทำให้ค่าไฟเพิ่มขึ้นประมาณ</span>
-            <span className="big-money num" style={{ fontSize: 34 }}>{extra !== null ? baht(extra) : '–'} <span className="sub" style={{ fontSize: 15, fontWeight: 400 }}>ต่อเดือน</span></span>
-            <span className="small">ใช้พลังงาน {kwh(monthKwh)} kWh ต่อเดือน</span>
-            <span className="tiny muted">คิดตามอัตราก้าวหน้า รวม Ft และภาษี เทียบกับการใช้ไฟทั้งบ้านของคุณ ({kwh(base)} kWh/เดือน)</span>
+            <span className="small muted">{tr('ทำให้ค่าไฟเพิ่มขึ้นประมาณ')}</span>
+            <span className="big-money num" style={{ fontSize: 34 }}>{extra !== null ? baht(extra) : '–'} <span className="sub" style={{ fontSize: 15, fontWeight: 400 }}>{tr('ต่อเดือน')}</span></span>
+            <span className="small">{tr('ใช้พลังงาน')} {kwh(monthKwh)}  {tr('kWh ต่อเดือน')}</span>
+            <span className="tiny muted">{tr('คิดตามอัตราก้าวหน้า รวม Ft และภาษี เทียบกับการใช้ไฟทั้งบ้านของคุณ (')}{kwh(base)}  {tr('kWh/เดือน)')}</span>
           </section>
           {hv.canEdit && (
             <Button
               kind="outline"
               onClick={async () => {
-                const r = calcData.safeParse({ name: name.trim() || 'เครื่องใช้ไฟฟ้า', watts: w, hoursPerDay: hrs, days, quantity: qty });
-                if (!r.success) return toast('ใส่กำลังไฟให้ถูกต้องก่อนบันทึก', 'error');
+                const r = calcData.safeParse({ name: name.trim() || tr('เครื่องใช้ไฟฟ้า'), watts: w, hoursPerDay: hrs, days, quantity: qty });
+                if (!r.success) return toast(tr('ใส่กำลังไฟให้ถูกต้องก่อนบันทึก'), 'error');
                 await hv.db.upsert(hv.home.id, 'calc', r.data);
-                toast('บันทึกผลการคำนวณแล้ว', 'ok');
+                toast(tr('บันทึกผลการคำนวณแล้ว'), 'ok');
               }}
             >
-              บันทึกผลการคำนวณ
+              
+              {tr('บันทึกผลการคำนวณ')}
             </Button>
           )}
           {saved.length > 0 && (
             <section className="stack" aria-labelledby="saved">
-              <h2 id="saved" className="section-title">ผลที่บันทึกไว้</h2>
+              <h2 id="saved" className="section-title">{tr('ผลที่บันทึกไว้')}</h2>
               <div className="card list">
                 {saved.map((c) => {
                   const k = (c.data.watts * c.data.hoursPerDay * c.data.days * c.data.quantity) / 1000;
@@ -101,11 +103,11 @@ export function Calculator() {
                     <div key={c.id} className="list-row">
                       <button type="button" className="grow stack tight" style={{ gap: 1, border: 0, background: 'transparent', textAlign: 'left', padding: 0, minHeight: 44 }} onClick={() => { setName(c.data.name); setWatts(String(c.data.watts)); setHrs(c.data.hoursPerDay); setDays(c.data.days); setQty(c.data.quantity); setKind('custom'); }}>
                         <span>{c.data.name}</span>
-                        <span className="meta">{num(c.data.watts)} W × {hours(c.data.hoursPerDay)} ชม. × {c.data.days} วัน{c.data.quantity > 1 ? ` × ${c.data.quantity}` : ''} · {kwh(k)} kWh</span>
+                        <span className="meta">{num(c.data.watts)} W × {hours(c.data.hoursPerDay)}  {tr('ชม. ×')} {c.data.days}  {tr('วัน')}{c.data.quantity > 1 ? ` × ${c.data.quantity}` : ''} · {kwh(k)} kWh</span>
                       </button>
                       <span className="value num">{cost !== null ? baht(cost) : '–'}</span>
                       {hv.canEdit && (
-                        <button type="button" className="icon-btn" aria-label={`ลบผลการคำนวณ ${c.data.name}`} onClick={() => setDel(c.id)}>
+                        <button type="button" className="icon-btn" aria-label={tr('ลบผลการคำนวณ {0}', c.data.name)} onClick={() => setDel(c.id)}>
                           <Icon name="delete" size={20} color="var(--danger)" />
                         </button>
                       )}
@@ -118,28 +120,28 @@ export function Calculator() {
         </>
       ) : (
         <>
-          <TextInput label="หน่วยไฟที่ใช้ในรอบบิล" inputMode="decimal" placeholder="เช่น 300" value={units} onChange={setUnits} suffix="kWh" hint="ดูจากช่อง จำนวนหน่วย บนบิล หรือใส่ตัวเลขที่อยากลองคิด" />
-          {isTou && <TextInput label="ในจำนวนนี้เป็น On-Peak" inputMode="decimal" placeholder="เช่น 120" value={peak} onChange={setPeak} suffix="kWh" />}
+          <TextInput label={tr('หน่วยไฟที่ใช้ในรอบบิล')} inputMode="decimal" placeholder={tr('เช่น 300')} value={units} onChange={setUnits} suffix="kWh" hint={tr('ดูจากช่อง จำนวนหน่วย บนบิล หรือใส่ตัวเลขที่อยากลองคิด')} />
+          {isTou && <TextInput label={tr('ในจำนวนนี้เป็น On-Peak')} inputMode="decimal" placeholder={tr('เช่น 120')} value={peak} onChange={setPeak} suffix="kWh" />}
           {tariffRow}
           <section className="card gold" aria-live="polite">
-            <span className="small muted">ค่าไฟโดยประมาณ</span>
+            <span className="small muted">{tr('ค่าไฟโดยประมาณ')}</span>
             <span className="big-money num" style={{ fontSize: 34 }}>{unitBill ? baht2(unitBill.total) : '–'}</span>
             {unitBill && (
               <>
-                <div className="between small"><span className="muted">ค่าพลังงานไฟฟ้า ({isTou ? 'TOU' : 'ตามขั้นอัตรา'})</span><span className="num">{baht2(unitBill.energyCharge)}</span></div>
-                <div className="between small"><span className="muted">ค่าบริการรายเดือน</span><span className="num">{baht2(unitBill.serviceCharge)}</span></div>
-                <div className="between small"><span className="muted">ค่า Ft ({num(unitBill.ftRateSatang, 2)} สตางค์/หน่วย)</span><span className="num">{baht2(unitBill.ftCharge)}</span></div>
-                <div className="between small"><span className="muted">ภาษีมูลค่าเพิ่ม {num(unitBill.vatRate * 100)}%</span><span className="num">{baht2(unitBill.vat)}</span></div>
+                <div className="between small"><span className="muted">{tr('ค่าพลังงานไฟฟ้า (')}{isTou ? 'TOU' : tr('ตามขั้นอัตรา')})</span><span className="num">{baht2(unitBill.energyCharge)}</span></div>
+                <div className="between small"><span className="muted">{tr('ค่าบริการรายเดือน')}</span><span className="num">{baht2(unitBill.serviceCharge)}</span></div>
+                <div className="between small"><span className="muted">{tr('ค่า Ft (')}{num(unitBill.ftRateSatang, 2)}  {tr('สตางค์/หน่วย)')}</span><span className="num">{baht2(unitBill.ftCharge)}</span></div>
+                <div className="between small"><span className="muted">{tr('ภาษีมูลค่าเพิ่ม')} {num(unitBill.vatRate * 100)}%</span><span className="num">{baht2(unitBill.vat)}</span></div>
                 <div className="divider" />
-                <span className="small">ใช้เพิ่มอีก 10 หน่วย ค่าไฟเพิ่มประมาณ <span className="gold num">{baht2(plus10)}</span></span>
+                <span className="small">{tr('ใช้เพิ่มอีก 10 หน่วย ค่าไฟเพิ่มประมาณ')} <span className="gold num">{baht2(plus10)}</span></span>
               </>
             )}
           </section>
         </>
       )}
       {pick && (
-        <Sheet title="เลือกเครื่องใช้ไฟฟ้า" onClose={() => setPick(false)}>
-          <div role="radiogroup" aria-label="เครื่องใช้ไฟฟ้า">
+        <Sheet title={tr('เลือกเครื่องใช้ไฟฟ้า')} onClose={() => setPick(false)}>
+          <div role="radiogroup" aria-label={tr('เครื่องใช้ไฟฟ้า')}>
             {APPLIANCE_PRESETS.map((p) => (
               <button
                 key={p.kind}
@@ -149,27 +151,27 @@ export function Calculator() {
                 className="radio-row"
                 onClick={() => {
                   setKind(p.kind);
-                  setName(p.nameTh);
+                  setName(tr(p.nameTh));
                   setWatts(String(presetSize(p.kind, p.defaultSize)?.watts ?? ''));
                   setHrs(p.defaultHours);
                   setPick(false);
                 }}
               >
                 <Icon name={APPLIANCE_ICON[p.kind]} color="var(--accent)" />
-                <span className="grow">{p.nameTh}</span>
+                <span className="grow">{tr(p.nameTh)}</span>
                 <span className="tiny muted">{num(presetSize(p.kind, p.defaultSize)?.watts)} W</span>
               </button>
             ))}
-            <button type="button" role="radio" aria-checked={kind === 'custom'} className="radio-row" onClick={() => { setKind('custom'); setName('เครื่องใช้ไฟฟ้าอื่น'); setPick(false); }}>
+            <button type="button" role="radio" aria-checked={kind === 'custom'} className="radio-row" onClick={() => { setKind('custom'); setName(tr('เครื่องใช้ไฟฟ้าอื่น')); setPick(false); }}>
               <Icon name="power" color="var(--accent)" />
-              <span className="grow">อื่น ๆ (กำหนดเอง)</span>
+              <span className="grow">{tr('อื่น ๆ (กำหนดเอง)')}</span>
             </button>
           </div>
-          {kind === 'custom' && <TextInput label="ชื่อ" value={name} onChange={setName} maxLength={60} />}
+          {kind === 'custom' && <TextInput label={tr('ชื่อ')} value={name} onChange={setName} maxLength={60} />}
         </Sheet>
       )}
       {del && (
-        <ConfirmDialog title="ลบผลการคำนวณนี้?" body="ลบออกจากรายการที่บันทึกไว้ ไม่กระทบเครื่องใช้ไฟฟ้าในบ้าน" confirmLabel="ลบ" onCancel={() => setDel(null)} onConfirm={async () => { await hv.db.remove(hv.home.id, del); setDel(null); }} />
+        <ConfirmDialog title={tr('ลบผลการคำนวณนี้?')} body={tr('ลบออกจากรายการที่บันทึกไว้ ไม่กระทบเครื่องใช้ไฟฟ้าในบ้าน')} confirmLabel={tr('ลบ')} onCancel={() => setDel(null)} onConfirm={async () => { await hv.db.remove(hv.home.id, del); setDel(null); }} />
       )}
       <TabBar />
     </Screen>

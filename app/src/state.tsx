@@ -5,6 +5,7 @@ import type { AppModel } from './data/app-model.ts';
 import type { LocalDb, LocalHome } from './data/local-db.ts';
 import { homeInputs } from './data/selectors.ts';
 import { Icon } from './ui/icons.tsx';
+import { tr } from './i18n.ts';
 
 const Ctx = createContext<AppModel | null>(null);
 
@@ -89,7 +90,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div key={t.id} className={`toast ${t.kind}`}>
             <Icon name={t.kind === 'error' ? 'warning' : t.kind === 'ok' ? 'check' : 'info'} size={18} color={t.kind === 'error' ? 'var(--danger)' : 'var(--accent)'} />
             <span className="grow">{t.text}</span>
-            <button type="button" className="icon-btn" style={{ margin: -10 }} aria-label="ปิด" onClick={() => setItems((xs) => xs.filter((x) => x.id !== t.id))}>
+            <button type="button" className="icon-btn" style={{ margin: -10 }} aria-label={tr('ปิด')} onClick={() => setItems((xs) => xs.filter((x) => x.id !== t.id))}>
               <Icon name="close" size={16} />
             </button>
           </div>

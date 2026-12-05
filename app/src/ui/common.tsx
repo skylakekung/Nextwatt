@@ -7,17 +7,18 @@ import { homeInputs } from '../data/selectors.ts';
 import { baht, dateTimeOf, relative } from '../format.ts';
 import { Banner, Button, Sheet } from './kit.tsx';
 import { Icon } from './icons.tsx';
+import { tr } from '../i18n.ts';
 
 export function TabBar() {
   const tabs = [
-    { to: '/', label: 'หน้าหลัก', icon: 'home' as const, end: true },
-    { to: '/calc', label: 'คำนวณ', icon: 'calc' as const },
-    { to: '/appliances', label: 'เครื่องใช้', icon: 'plug' as const },
-    { to: '/insights', label: 'วิเคราะห์', icon: 'chart' as const },
-    { to: '/profile', label: 'โปรไฟล์', icon: 'person' as const },
+    { to: '/', label: tr('หน้าหลัก'), icon: 'home' as const, end: true },
+    { to: '/calc', label: tr('คำนวณ'), icon: 'calc' as const },
+    { to: '/appliances', label: tr('เครื่องใช้'), icon: 'plug' as const },
+    { to: '/insights', label: tr('วิเคราะห์'), icon: 'chart' as const },
+    { to: '/profile', label: tr('โปรไฟล์'), icon: 'person' as const },
   ];
   return (
-    <nav className="tabbar" aria-label="เมนูหลัก">
+    <nav className="tabbar" aria-label={tr('เมนูหลัก')}>
       <div className="inner">
         {tabs.map((t) => (
           <NavLink key={t.to} to={t.to} end={t.end}>
@@ -31,7 +32,7 @@ export function TabBar() {
 }
 
 export function planLabel(provider: 'MEA' | 'PEA', plan: 'normal' | 'tou'): string {
-  return `${PROVIDER_NAME_TH[provider]} · ${plan === 'tou' ? 'อัตรา TOU' : 'อัตราปกติ'}`;
+  return `${tr(PROVIDER_NAME_TH[provider])} · ${plan === 'tou' ? tr('อัตรา TOU') : tr('อัตราปกติ')}`;
 }
 
 /** Shown wherever a calculation needs tariff data that was never downloaded. */
@@ -50,15 +51,15 @@ export function NoTariffData({ compact }: { compact?: boolean }) {
           disabled={!online || app.ref.state.refreshing}
           onClick={async () => {
             const r = await app.ref.refresh();
-            toast(r === 'failed' ? `โหลดอัตราค่าไฟไม่สำเร็จ: ${app.ref.state.lastError}` : 'โหลดอัตราค่าไฟแล้ว', r === 'failed' ? 'error' : 'ok');
+            toast(r === 'failed' ? tr('โหลดอัตราค่าไฟไม่สำเร็จ: {0}', app.ref.state.lastError) : tr('โหลดอัตราค่าไฟแล้ว'), r === 'failed' ? 'error' : 'ok');
           }}
         >
-          {app.ref.state.refreshing ? 'กำลังโหลด…' : online ? 'โหลดอัตราค่าไฟ' : 'ต้องเชื่อมต่ออินเทอร์เน็ต'}
+          {app.ref.state.refreshing ? tr('กำลังโหลด…') : online ? tr('โหลดอัตราค่าไฟ') : tr('ต้องเชื่อมต่ออินเทอร์เน็ต')}
         </button>
       }
     >
-      <strong>ยังคำนวณค่าไฟเป็นเงินบาทไม่ได้</strong>
-      {!compact && <> — ต้องดาวน์โหลดอัตราค่าไฟ ค่า Ft และภาษีจากเซิร์ฟเวอร์อย่างน้อยหนึ่งครั้ง ส่วนหน่วยไฟ (kWh) ยังคำนวณได้ตามปกติ</>}
+      <strong>{tr('ยังคำนวณค่าไฟเป็นเงินบาทไม่ได้')}</strong>
+      {!compact && <>  {tr('— ต้องดาวน์โหลดอัตราค่าไฟ ค่า Ft และภาษีจากเซิร์ฟเวอร์อย่างน้อยหนึ่งครั้ง ส่วนหน่วยไฟ (kWh) ยังคำนวณได้ตามปกติ')}</>}
     </Banner>
   );
 }
@@ -78,28 +79,28 @@ export function TariffNotice({ tariff, showAlways }: { tariff: ResolvedTariff | 
   if (!showAlways && !old && stale.length === 0) return null;
   const refresh = async () => {
     const r = await app.ref.refresh();
-    toast(r === 'failed' ? `อัปเดตไม่สำเร็จ: ${app.ref.state.lastError}` : r === 'updated' ? 'อัปเดตอัตราค่าไฟแล้ว' : 'อัตราค่าไฟเป็นฉบับล่าสุดบนเซิร์ฟเวอร์แล้ว', r === 'failed' ? 'error' : 'ok');
+    toast(r === 'failed' ? tr('อัปเดตไม่สำเร็จ: {0}', app.ref.state.lastError) : r === 'updated' ? tr('อัปเดตอัตราค่าไฟแล้ว') : tr('อัตราค่าไฟเป็นฉบับล่าสุดบนเซิร์ฟเวอร์แล้ว'), r === 'failed' ? 'error' : 'ok');
   };
   return (
     <Banner
       kind={old || stale.length ? 'warn' : 'info'}
       action={
         <button type="button" className="text-btn" onClick={refresh} disabled={!app.conn.state.online || app.ref.state.refreshing}>
-          {app.ref.state.refreshing ? 'กำลังตรวจสอบ…' : app.conn.state.online ? 'ตรวจสอบอัตราล่าสุด' : 'ออฟไลน์ — ตรวจสอบไม่ได้'}
+          {app.ref.state.refreshing ? tr('กำลังตรวจสอบ…') : app.conn.state.online ? tr('ตรวจสอบอัตราล่าสุด') : tr('ออฟไลน์ — ตรวจสอบไม่ได้')}
         </button>
       }
     >
       {stale.map((s) => (
-        <div key={s}>{STALE_MESSAGES_TH[s]}</div>
+        <div key={s}>{tr(STALE_MESSAGES_TH[s])}</div>
       ))}
-      {old && <div>ข้อมูลอัตราค่าไฟในเครื่องอาจไม่เป็นปัจจุบัน</div>}
-      <div className="tiny muted">ดึงข้อมูลล่าสุดเมื่อ {dateTimeOf(cached.retrievedAt)} · ฉบับที่ {cached.bundle.revision}</div>
+      {old && <div>{tr('ข้อมูลอัตราค่าไฟในเครื่องอาจไม่เป็นปัจจุบัน')}</div>}
+      <div className="tiny muted">{tr('ดึงข้อมูลล่าสุดเมื่อ')} {dateTimeOf(cached.retrievedAt)}  {tr('· ฉบับที่')} {cached.bundle.revision}</div>
     </Banner>
   );
 }
 
 /** Small hint under buttons that need the server. */
-export function OnlineOnlyHint({ children = 'ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อใช้ส่วนนี้' }: { children?: ReactNode }) {
+export function OnlineOnlyHint({ children = tr('ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อใช้ส่วนนี้') }: { children?: ReactNode }) {
   const app = useApp();
   if (app.conn.state.online) return null;
   return (
@@ -110,7 +111,7 @@ export function OnlineOnlyHint({ children = 'ต้องเชื่อมต�
 }
 
 export function ReadOnlyNotice() {
-  return <Banner icon="lock">คุณมีสิทธิ์ดูอย่างเดียวในบ้านนี้ เจ้าของบ้านเปลี่ยนสิทธิ์ให้แก้ไขได้</Banner>;
+  return <Banner icon="lock">{tr('คุณมีสิทธิ์ดูอย่างเดียวในบ้านนี้ เจ้าของบ้านเปลี่ยนสิทธิ์ให้แก้ไขได้')}</Banner>;
 }
 
 /** "Choose home" bottom sheet (Main / HomeGuest designs). */
@@ -120,8 +121,8 @@ export function HomeSwitcher({ onClose }: { onClose: () => void }) {
   const db = app.db;
   const current = db.meta.currentHomeId ?? db.homes()[0]?.id;
   return (
-    <Sheet title="เลือกบ้าน" onClose={onClose} headerEnd={<Link to="/homes" onClick={onClose} style={{ padding: '10px 0', fontSize: 14 }}>จัดการบ้าน</Link>}>
-      <div role="radiogroup" aria-label="เลือกบ้าน" className="stack" style={{ gap: 8 }}>
+    <Sheet title={tr('เลือกบ้าน')} onClose={onClose} headerEnd={<Link to="/homes" onClick={onClose} style={{ padding: '10px 0', fontSize: 14 }}>{tr('จัดการบ้าน')}</Link>}>
+      <div role="radiogroup" aria-label={tr('เลือกบ้าน')} className="stack" style={{ gap: 8 }}>
         {db.homes().map((h) => {
           const pred = predictCycle(homeInputs(db, h.id)!, app.ref.bundle);
           const checked = h.id === current;
@@ -144,8 +145,8 @@ export function HomeSwitcher({ onClose }: { onClose: () => void }) {
               <span className="grow stack tight" style={{ gap: 1 }}>
                 <span style={{ fontSize: 16, fontWeight: 500 }}>{h.data.name}</span>
                 <span className="tiny muted">
-                  {PROVIDER_NAME_TH[h.data.provider]} · รอบนี้ {pred.bill ? baht(pred.bill.total) : '–'}
-                  {!app.isGuest && h.role !== 'owner' ? ' · แชร์กับคุณ' : ''}
+                  {tr(PROVIDER_NAME_TH[h.data.provider])}  {tr('· รอบนี้')} {pred.bill ? baht(pred.bill.total) : '–'}
+                  {!app.isGuest && h.role !== 'owner' ? tr(' · แชร์กับคุณ') : ''}
                 </span>
               </span>
               {checked && <Icon name="check" color="var(--accent)" />}
@@ -154,7 +155,8 @@ export function HomeSwitcher({ onClose }: { onClose: () => void }) {
         })}
       </div>
       <Button kind="dashed" icon="add" onClick={() => { onClose(); nav('/homes/new'); }}>
-        เพิ่มบ้าน
+        
+        {tr('เพิ่มบ้าน')}
       </Button>
     </Sheet>
   );
@@ -175,27 +177,27 @@ export function SyncChip() {
   if (!online) {
     cls = 'warn';
     icon = 'cloudOff';
-    text = pending ? `ออฟไลน์ · รอซิงก์ ${pending}` : 'ออฟไลน์';
+    text = pending ? tr('ออฟไลน์ · รอซิงก์ {0}', pending) : tr('ออฟไลน์');
   } else if (issues) {
     cls = 'error';
     icon = 'warning';
-    text = `ต้องตรวจสอบ ${issues}`;
+    text = tr('ต้องตรวจสอบ {0}', issues);
   } else if (s?.state === 'syncing') {
     icon = 'sync';
-    text = 'กำลังซิงก์…';
+    text = tr('กำลังซิงก์…');
   } else if (pending) {
     cls = 'warn';
     icon = 'cloudUp';
-    text = `รอซิงก์ ${pending}`;
+    text = tr('รอซิงก์ {0}', pending);
   } else if (s?.state === 'error') {
     cls = 'error';
     icon = 'warning';
-    text = 'ซิงก์ไม่สำเร็จ';
+    text = tr('ซิงก์ไม่สำเร็จ');
   } else {
-    text = 'ซิงก์แล้ว';
+    text = tr('ซิงก์แล้ว');
   }
   return (
-    <button type="button" className={`status-pill ${cls}`} onClick={() => nav('/sync')} aria-label={`สถานะการซิงก์: ${text} แตะเพื่อดูรายละเอียด`} title={`ซิงก์ล่าสุด ${relative(s?.lastSyncAt)}`}>
+    <button type="button" className={`status-pill ${cls}`} onClick={() => nav('/sync')} aria-label={tr('สถานะการซิงก์: {0} แตะเพื่อดูรายละเอียด', text)} title={tr('ซิงก์ล่าสุด {0}', relative(s?.lastSyncAt))}>
       <Icon name={icon} size={14} />
       {text}
     </button>

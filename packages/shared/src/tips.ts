@@ -15,6 +15,7 @@ import {
 import type { ApplianceData, TipStateData, UserPrefs } from './schemas.ts';
 import { computeBill, round2, type TariffBundle } from './tariffs.ts';
 import { AVERAGE_MONTH_DAYS } from './appliances.ts';
+import { tr } from './i18n.ts';
 
 export const TIP_THRESHOLDS = {
   /** AC hours per day above which we suggest cutting back, and the target. */
@@ -86,8 +87,8 @@ export function deriveTips(
         id: `ac-hours:${a.id}`,
         kind: 'ac-hours',
         applianceId: a.id,
-        reasonTh: `${d.name}เปิด ${fmtH(d.hoursPerDay)} ชม. ต่อวัน`,
-        titleTh: 'ลดชั่วโมงเปิดแอร์ หรือตั้งเวลาปิดตอนเช้า',
+        reasonTh: tr('{0}เปิด {1} ชม. ต่อวัน', d.name, fmtH(d.hoursPerDay)),
+        titleTh: tr('ลดชั่วโมงเปิดแอร์ หรือตั้งเวลาปิดตอนเช้า'),
         savingBaht: saving(kwh, d.usagePeriod === 'day' ? kwh : 0),
         gapKwh: null,
         suggestedHours: target,
@@ -101,8 +102,8 @@ export function deriveTips(
         id: `water-heater:${a.id}`,
         kind: 'water-heater',
         applianceId: a.id,
-        reasonTh: `${d.name}เปิด ${fmtH(d.hoursPerDay)} ชม. ต่อวัน`,
-        titleTh: 'อาบน้ำให้สั้นลง หรือลดอุณหภูมิน้ำอุ่น',
+        reasonTh: tr('{0}เปิด {1} ชม. ต่อวัน', d.name, fmtH(d.hoursPerDay)),
+        titleTh: tr('อาบน้ำให้สั้นลง หรือลดอุณหภูมิน้ำอุ่น'),
         savingBaht: saving(kwh),
         gapKwh: null,
         suggestedHours: TIP_THRESHOLDS.waterHeaterHours,
@@ -118,8 +119,8 @@ export function deriveTips(
           id: `fridge:${a.id}`,
           kind: 'fridge',
           applianceId: a.id,
-          reasonTh: 'ตู้เย็นใช้ไฟมากกว่าตู้ขนาดเดียวกันทั่วไป',
-          titleTh: 'เช็กอุณหภูมิตู้และขอบยางประตู',
+          reasonTh: tr('ตู้เย็นใช้ไฟมากกว่าตู้ขนาดเดียวกันทั่วไป'),
+          titleTh: tr('เช็กอุณหภูมิตู้และขอบยางประตู'),
           savingBaht: saving(kwh),
           gapKwh: null,
           suggestedHours: null,
@@ -136,8 +137,8 @@ export function deriveTips(
           id: `lighting:${a.id}`,
           kind: 'lighting',
           applianceId: a.id,
-          reasonTh: `${d.name} ${d.quantity} ดวง ยังไม่ใช่ LED`,
-          titleTh: d.sizeId === 'incandescent' ? 'เปลี่ยนหลอดไส้เป็น LED' : 'เปลี่ยนหลอดฟลูออเรสเซนต์เป็น LED',
+          reasonTh: tr('{0} {1} ดวง ยังไม่ใช่ LED', d.name, d.quantity),
+          titleTh: d.sizeId === 'incandescent' ? tr('เปลี่ยนหลอดไส้เป็น LED') : tr('เปลี่ยนหลอดฟลูออเรสเซนต์เป็น LED'),
           savingBaht: saving(kwh),
           gapKwh: null,
           suggestedHours: null,
@@ -153,8 +154,8 @@ export function deriveTips(
         id: `tou-shift:${a.id}`,
         kind: 'tou-shift',
         applianceId: a.id,
-        reasonTh: `${d.name}ใช้ไฟช่วง On-Peak ประมาณ ${Math.round(peakKwh)} หน่วยต่อเดือน`,
-        titleTh: 'ย้ายไปใช้ช่วง Off-Peak (หลัง 22:00 หรือวันหยุด)',
+        reasonTh: tr('{0}ใช้ไฟช่วง On-Peak ประมาณ {1} หน่วยต่อเดือน', d.name, Math.round(peakKwh)),
+        titleTh: tr('ย้ายไปใช้ช่วง Off-Peak (หลัง 22:00 หรือวันหยุด)'),
         savingBaht: round2(peakKwh * diff * (1 + tariff.vat.rate)),
         gapKwh: null,
         suggestedHours: null,
@@ -170,8 +171,8 @@ export function deriveTips(
       id: 'standby',
       kind: 'standby',
       applianceId: null,
-      reasonTh: `ไฟสแตนด์บายรวมประมาณ ${Math.round(standbyMonthly)} หน่วยต่อเดือน`,
-      titleTh: 'ถอดปลั๊กเครื่องที่ไม่ได้ใช้ หรือใช้ปลั๊กพ่วงมีสวิตช์',
+      reasonTh: tr('ไฟสแตนด์บายรวมประมาณ {0} หน่วยต่อเดือน', Math.round(standbyMonthly)),
+      titleTh: tr('ถอดปลั๊กเครื่องที่ไม่ได้ใช้ หรือใช้ปลั๊กพ่วงมีสวิตช์'),
       savingBaht: saving(standbyMonthly),
       gapKwh: null,
       suggestedHours: null,
@@ -189,8 +190,8 @@ export function deriveTips(
         id: 'unexplained',
         kind: 'unexplained',
         applianceId: null,
-        reasonTh: 'เลขมิเตอร์สูงกว่าที่เครื่องใช้ไฟฟ้าอธิบายได้',
-        titleTh: 'ตรวจไฟสแตนด์บาย หรือเครื่องที่ยังไม่ได้เพิ่ม',
+        reasonTh: tr('เลขมิเตอร์สูงกว่าที่เครื่องใช้ไฟฟ้าอธิบายได้'),
+        titleTh: tr('ตรวจไฟสแตนด์บาย หรือเครื่องที่ยังไม่ได้เพิ่ม'),
         savingBaht: null,
         gapKwh: gap * AVERAGE_MONTH_DAYS,
         suggestedHours: null,
@@ -231,7 +232,7 @@ export interface DerivedAlert {
   link: string | null;
 }
 
-const baht = (n: number) => `฿${n.toLocaleString('th-TH', { maximumFractionDigits: 0 })}`;
+const baht = (n: number) => tr('฿{0}', n.toLocaleString('th-TH', { maximumFractionDigits: 0 }));
 const pct = (f: number) => `${f >= 0 ? '+' : '−'}${Math.abs(Math.round(f * 100))}%`;
 
 export function deriveAlerts(
@@ -253,8 +254,8 @@ export function deriveAlerts(
       out.push({
         key: `${prefix}forecast:${pred.cycle.start}`,
         kind: 'bill',
-        titleTh: 'ค่าไฟอาจเกินเป้าหมาย',
-        bodyTh: `${homeName}: ยอดประมาณการรอบนี้ ${baht(pred.bill.total)} สูงกว่าเป้า ${baht(h.target)}`,
+        titleTh: tr('ค่าไฟอาจเกินเป้าหมาย'),
+        bodyTh: tr('{0}: ยอดประมาณการรอบนี้ {1} สูงกว่าเป้า {2}', homeName, baht(pred.bill.total), baht(h.target)),
         link: '/',
       });
     }
@@ -262,8 +263,8 @@ export function deriveAlerts(
       out.push({
         key: `${prefix}percent:${pred.cycle.start}:${h.alertPercent}`,
         kind: 'bill',
-        titleTh: `ใช้ไฟถึง ${h.alertPercent}% ของเป้าแล้ว`,
-        bodyTh: `${homeName}: ถึงวันนี้ประมาณ ${baht(pred.costToDate ?? 0)} จากเป้า ${baht(h.target)} เหลืออีก ${pred.daysLeft} วัน`,
+        titleTh: tr('ใช้ไฟถึง {0}% ของเป้าแล้ว', h.alertPercent),
+        bodyTh: tr('{0}: ถึงวันนี้ประมาณ {1} จากเป้า {2} เหลืออีก {3} วัน', homeName, baht(pred.costToDate ?? 0), baht(h.target), pred.daysLeft),
         link: '/',
       });
     }
@@ -272,13 +273,13 @@ export function deriveAlerts(
     const bills = [...inputs.bills].sort((a, b) => (a.data.periodEnd < b.data.periodEnd ? 1 : -1));
     const [last, prev] = bills;
     const [y, m] = last.data.periodEnd.split('-').map(Number);
-    const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
-    const cmp = prev && prev.data.amount > 0 ? ` เทียบกับรอบก่อน ${pct((last.data.amount - prev.data.amount) / prev.data.amount)}` : '';
+    const months = [tr('ม.ค.'), tr('ก.พ.'), tr('มี.ค.'), tr('เม.ย.'), tr('พ.ค.'), tr('มิ.ย.'), tr('ก.ค.'), tr('ส.ค.'), tr('ก.ย.'), tr('ต.ค.'), tr('พ.ย.'), tr('ธ.ค.')];
+    const cmp = prev && prev.data.amount > 0 ? tr(' เทียบกับรอบก่อน {0}', pct((last.data.amount - prev.data.amount) / prev.data.amount)) : '';
     out.push({
       key: `${prefix}summary:${last.id}`,
       kind: 'bill',
-      titleTh: `สรุปค่าไฟเดือน${months[m - 1]} ${(y + 543) % 100}`,
-      bodyTh: `${homeName}: ค่าไฟ ${baht(last.data.amount)} (${Math.round(last.data.kwh)} หน่วย)${cmp}`,
+      titleTh: tr('สรุปค่าไฟเดือน{0} {1}', months[m - 1], (y + 543) % 100),
+      bodyTh: tr('{0}: ค่าไฟ {1} ({2} หน่วย){3}', homeName, baht(last.data.amount), Math.round(last.data.kwh), cmp),
       link: '/insights',
     });
   }
@@ -289,7 +290,7 @@ export function deriveAlerts(
         key: `${prefix}tip:${top.id}`,
         kind: 'tip',
         titleTh: top.titleTh,
-        bodyTh: `${top.reasonTh} ประหยัดได้ประมาณ ${baht(top.savingBaht ?? 0)} ต่อเดือน`,
+        bodyTh: tr('{0} ประหยัดได้ประมาณ {1} ต่อเดือน', top.reasonTh, baht(top.savingBaht ?? 0)),
         link: '/tips',
       });
     }
@@ -300,8 +301,8 @@ export function deriveAlerts(
       out.push({
         key: `${prefix}reading:${pred.lastReading.id}`,
         kind: 'reminder',
-        titleTh: 'ถึงเวลาจดเลขมิเตอร์',
-        bodyTh: `${homeName}: จดครั้งล่าสุดเมื่อ ${since} วันก่อน`,
+        titleTh: tr('ถึงเวลาจดเลขมิเตอร์'),
+        bodyTh: tr('{0}: จดครั้งล่าสุดเมื่อ {1} วันก่อน', homeName, since),
         link: '/meter',
       });
     }

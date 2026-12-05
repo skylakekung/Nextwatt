@@ -1,4 +1,5 @@
 /** Entry point: fonts, styles, the app model and the React root. */
+import './i18n.ts';
 import '@fontsource/prompt/400.css';
 import '@fontsource/prompt/500.css';
 import '@fontsource/prompt/600.css';

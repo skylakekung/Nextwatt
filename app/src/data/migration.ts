@@ -18,6 +18,7 @@ import { getJson, setJson, type KVStore } from '../lib/kv.ts';
 import { ApiError, type Api } from '../lib/api.ts';
 import type { LocalDb } from './local-db.ts';
 import type { SyncEngine } from './sync.ts';
+import { tr } from '../i18n.ts';
 
 export interface MigrationPayload {
   migrationId: string;
@@ -90,7 +91,7 @@ export async function migrateGuest(opts: {
     pending = null;
   }
   if (!pending) {
-    if (guest.homes().length === 0) throw new MigrationError('preparing', 'ไม่มีข้อมูลในเครื่องให้ย้าย');
+    if (guest.homes().length === 0) throw new MigrationError('preparing', tr('ไม่มีข้อมูลในเครื่องให้ย้าย'));
     const migrationId = crypto.randomUUID();
     pending = { migrationId, userId, payload: buildPayload(guest, migrationId), startedAt: new Date().toISOString(), uploadedAt: null, result: null };
     await setJson(kv, KEY, pending);
@@ -109,7 +110,7 @@ export async function migrateGuest(opts: {
       await sync.sync();
       const homeIds = pending.payload.homes.map((h) => h.home.id);
       if (!homeIds.every((id) => userDb.home(id))) {
-        throw new MigrationError('uploading', 'ข้อมูลในเครื่องนี้ถูกย้ายเข้าบัญชีอื่นไปแล้ว เข้าสู่ระบบด้วยบัญชีนั้นเพื่อใช้งานต่อ หรือลบสำเนาในเครื่องได้');
+        throw new MigrationError('uploading', tr('ข้อมูลในเครื่องนี้ถูกย้ายเข้าบัญชีอื่นไปแล้ว เข้าสู่ระบบด้วยบัญชีนั้นเพื่อใช้งานต่อ หรือลบสำเนาในเครื่องได้'));
       }
       result = { migrationId: pending.migrationId, homeIds, counts: {}, skipped: [], replayed: true };
     }
@@ -126,9 +127,9 @@ export async function migrateGuest(opts: {
   const skippedIds = new Set(result.skipped.map((s) => s.id));
   for (const h of pending.payload.homes) skippedByHome.set(h.home.id, h.records.filter((r) => skippedIds.has(r.id)).length);
   for (const [homeId, n] of expected) {
-    if (!userDb.home(homeId)) throw new MigrationError('verifying', 'ย้ายข้อมูลแล้วแต่ยังตรวจสอบบ้านในบัญชีไม่ได้ ลองอีกครั้ง');
+    if (!userDb.home(homeId)) throw new MigrationError('verifying', tr('ย้ายข้อมูลแล้วแต่ยังตรวจสอบบ้านในบัญชีไม่ได้ ลองอีกครั้ง'));
     const got = (userDb.recs.get(homeId) ?? []).length;
-    if (got < n - (skippedByHome.get(homeId) ?? 0)) throw new MigrationError('verifying', 'ข้อมูลบางส่วนยังไม่ครบ ลองตรวจสอบอีกครั้ง');
+    if (got < n - (skippedByHome.get(homeId) ?? 0)) throw new MigrationError('verifying', tr('ข้อมูลบางส่วนยังไม่ครบ ลองตรวจสอบอีกครั้ง'));
   }
 
   onStage?.('cleaning');

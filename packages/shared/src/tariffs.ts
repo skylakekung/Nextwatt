@@ -7,6 +7,7 @@
  * so Ft or VAT changes are a data update, not an app release.
  */
 import type { LocalDate } from './dates.ts';
+import { tr } from './i18n.ts';
 
 export type Provider = 'MEA' | 'PEA';
 export type TariffPlan = 'normal' | 'tou';
@@ -258,8 +259,8 @@ export function marginalCost(resolved: ResolvedTariff, baseKwh: number, extraKwh
 }
 
 export const STALE_MESSAGES_TH: Record<StaleReason, string> = {
-  'ft-expired': 'ค่า Ft ที่มีอยู่หมดงวดแล้ว อาจไม่ใช่ค่าปัจจุบัน',
-  'vat-expired': 'อัตราภาษีที่มีอยู่หมดช่วงที่ประกาศไว้แล้ว',
-  'schedule-expired': 'ตารางอัตราค่าไฟอาจไม่ใช่ฉบับปัจจุบัน',
-  'no-schedule-for-date': 'ไม่มีตารางอัตราสำหรับช่วงวันที่นี้',
+  'ft-expired': tr('ค่า Ft ที่มีอยู่หมดงวดแล้ว อาจไม่ใช่ค่าปัจจุบัน'),
+  'vat-expired': tr('อัตราภาษีที่มีอยู่หมดช่วงที่ประกาศไว้แล้ว'),
+  'schedule-expired': tr('ตารางอัตราค่าไฟอาจไม่ใช่ฉบับปัจจุบัน'),
+  'no-schedule-for-date': tr('ไม่มีตารางอัตราสำหรับช่วงวันที่นี้'),
 };

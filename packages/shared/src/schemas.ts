@@ -4,18 +4,19 @@
  */
 import { z } from 'zod';
 import { isLocalDate } from './dates.ts';
+import { tr } from './i18n.ts';
 
-export const localDate = z.string().refine(isLocalDate, 'ต้องเป็นวันที่ YYYY-MM-DD');
+export const localDate = z.string().refine(isLocalDate, tr('ต้องเป็นวันที่ YYYY-MM-DD'));
 const money = z.number().finite().min(0).max(10_000_000);
 const kwh = z.number().finite().min(0).max(1_000_000);
-const name = (max: number) => z.string().trim().min(1, 'กรุณากรอกชื่อ').max(max);
+const name = (max: number) => z.string().trim().min(1, tr('กรุณากรอกชื่อ')).max(max);
 
 export const HOME_TYPES = ['house', 'townhome', 'condo', 'other'] as const;
 export const HOME_TYPE_TH: Record<(typeof HOME_TYPES)[number], string> = {
-  house: 'บ้านเดี่ยว',
-  townhome: 'ทาวน์โฮม',
-  condo: 'คอนโด',
-  other: 'อื่น ๆ',
+  house: tr('บ้านเดี่ยว'),
+  townhome: tr('ทาวน์โฮม'),
+  condo: tr('คอนโด'),
+  other: tr('อื่น ๆ'),
 };
 
 export const homeData = z.object({
@@ -63,7 +64,7 @@ export const readingData = z
     source: z.enum(['manual', 'bill']),
   })
   .refine((r) => r.value !== null || (r.peak !== null && r.offPeak !== null), {
-    message: 'ต้องมีเลขมิเตอร์',
+    message: tr('ต้องมีเลขมิเตอร์'),
   });
 export type ReadingData = z.infer<typeof readingData>;
 
@@ -79,7 +80,7 @@ export const billData = z
     ftSatang: z.number().finite().min(-500).max(500).nullable(),
     vatAmount: money.nullable(),
   })
-  .refine((b) => b.periodStart < b.periodEnd, { message: 'วันเริ่มต้องก่อนวันสิ้นสุดรอบบิล', path: ['periodEnd'] });
+  .refine((b) => b.periodStart < b.periodEnd, { message: tr('วันเริ่มต้องก่อนวันสิ้นสุดรอบบิล'), path: ['periodEnd'] });
 export type BillData = z.infer<typeof billData>;
 
 export const calcData = z.object({
@@ -163,16 +164,16 @@ export interface ServerRecord<D = unknown> {
 
 export type Role = 'owner' | 'editor' | 'viewer';
 export const ROLE_RANK: Record<Role, number> = { viewer: 1, editor: 2, owner: 3 };
-export const ROLE_TH: Record<Role, string> = { owner: 'เจ้าของบ้าน', editor: 'แก้ไขได้', viewer: 'ดูอย่างเดียว' };
+export const ROLE_TH: Record<Role, string> = { owner: tr('เจ้าของบ้าน'), editor: tr('แก้ไขได้'), viewer: tr('ดูอย่างเดียว') };
 
 // ---- Accounts -------------------------------------------------------------
 
 export const PASSWORD_MIN = 8;
 export const password = z
   .string()
-  .min(PASSWORD_MIN, `รหัสผ่านอย่างน้อย ${PASSWORD_MIN} ตัวอักษร`)
-  .max(128, 'รหัสผ่านยาวเกินไป');
-export const email = z.string().trim().toLowerCase().pipe(z.email('อีเมลไม่ถูกต้อง').max(254));
+  .min(PASSWORD_MIN, tr('รหัสผ่านอย่างน้อย {0} ตัวอักษร', PASSWORD_MIN))
+  .max(128, tr('รหัสผ่านยาวเกินไป'));
+export const email = z.string().trim().toLowerCase().pipe(z.email(tr('อีเมลไม่ถูกต้อง')).max(254));
 
 /** Thai phone numbers are stored normalised as +66XXXXXXXXX (no leading 0). */
 export function normalizeThaiPhone(input: string): string | null {
@@ -190,7 +191,7 @@ export function normalizeThaiPhone(input: string): string | null {
 export const phone = z.string().transform((v, ctx) => {
   const n = normalizeThaiPhone(v);
   if (!n) {
-    ctx.addIssue({ code: 'custom', message: 'เบอร์โทรศัพท์ไม่ถูกต้อง' });
+    ctx.addIssue({ code: 'custom', message: tr('เบอร์โทรศัพท์ไม่ถูกต้อง') });
     return z.NEVER;
   }
   return n;

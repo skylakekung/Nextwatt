@@ -2,6 +2,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Icon, type IconName } from './icons.tsx';
+import { tr } from '../i18n.ts';
 
 export function Brand({ size = 20 }: { size?: number }) {
   return (
@@ -11,7 +12,7 @@ export function Brand({ size = 20 }: { size?: number }) {
   );
 }
 
-export function BackButton({ to, label = 'กลับ', onClick }: { to?: string; label?: string; onClick?: () => void }) {
+export function BackButton({ to, label = tr('กลับ'), onClick }: { to?: string; label?: string; onClick?: () => void }) {
   const nav = useNavigate();
   return (
     <button type="button" className="icon-btn" aria-label={label} onClick={onClick ?? (() => (to ? nav(to) : history.length > 1 ? nav(-1) : nav('/')))}>
@@ -124,7 +125,7 @@ export function PasswordInput(p: { label: ReactNode; value: string; onChange: (v
             id={id} className="input" style={{ paddingRight: 52 }} type={show ? 'text' : 'password'} value={p.value} onChange={(e) => p.onChange(e.target.value)} placeholder={p.placeholder}
             autoComplete={p.autoComplete} aria-describedby={describedBy} aria-invalid={invalid || undefined} onKeyDown={(e) => e.key === 'Enter' && p.onEnter?.()} autoFocus={p.autoFocus}
           />
-          <button type="button" className="icon-btn" style={{ position: 'absolute', top: 4, right: 4, color: 'var(--text-3)' }} aria-label={show ? 'ซ่อนรหัสผ่าน' : 'แสดงรหัสผ่าน'} aria-pressed={show} onClick={() => setShow(!show)}>
+          <button type="button" className="icon-btn" style={{ position: 'absolute', top: 4, right: 4, color: 'var(--text-3)' }} aria-label={show ? tr('ซ่อนรหัสผ่าน') : tr('แสดงรหัสผ่าน')} aria-pressed={show} onClick={() => setShow(!show)}>
             <Icon name={show ? 'eyeOff' : 'eye'} />
           </button>
         </div>
@@ -259,7 +260,7 @@ function useEscape(onClose: () => void, ref: React.RefObject<HTMLElement | null>
 }
 
 /** Bottom sheet with dimmed overlay. Escape / tapping the scrim closes it. */
-export function Sheet({ title, onClose, children, headerEnd, closeLabel = 'ปิด' }: { title: ReactNode; onClose: () => void; children: ReactNode; headerEnd?: ReactNode; closeLabel?: string }) {
+export function Sheet({ title, onClose, children, headerEnd, closeLabel = tr('ปิด') }: { title: ReactNode; onClose: () => void; children: ReactNode; headerEnd?: ReactNode; closeLabel?: string }) {
   const ref = useRef<HTMLElement>(null);
   const id = useId();
   useEscape(onClose, ref);
@@ -291,7 +292,7 @@ export function Dialog({ title, children, onClose, icon, danger, actions }: { ti
   useEscape(onClose, ref);
   return (
     <div className="overlay">
-      <button type="button" tabIndex={-1} className="scrim" aria-label="ยกเลิก" onClick={onClose} />
+      <button type="button" tabIndex={-1} className="scrim" aria-label={tr('ยกเลิก')} onClick={onClose} />
       <section ref={ref} className="dialog" role="alertdialog" aria-modal="true" aria-labelledby={id} tabIndex={-1}>
         {icon && (
           <div className={`badge${danger ? ' danger' : ''}`} aria-hidden>
@@ -323,7 +324,8 @@ export function ConfirmDialog({ title, body, confirmLabel, onConfirm, onCancel, 
             {confirmLabel}
           </Button>
           <Button kind="ghost" onClick={onCancel} autoFocus>
-            ยกเลิก
+            
+            {tr('ยกเลิก')}
           </Button>
         </>
       }
@@ -343,7 +345,7 @@ export function Banner({ kind = 'info', icon, children, onClose, action }: { kin
         {action && <div style={{ marginTop: 4 }}>{action}</div>}
       </div>
       {onClose && (
-        <button type="button" className="icon-btn x" aria-label="ปิดข้อความนี้" onClick={onClose}>
+        <button type="button" className="icon-btn x" aria-label={tr('ปิดข้อความนี้')} onClick={onClose}>
           <Icon name="close" size={18} />
         </button>
       )}
@@ -375,7 +377,7 @@ export function Loading({ label }: { label: string }) {
 
 export function ErrorState({ title, body, onRetry, busy }: { title: string; body: string; onRetry?: () => void; busy?: boolean }) {
   return (
-    <Empty icon="cloudOff" title={title} action={onRetry && <Button kind="outline" onClick={onRetry} busy={busy}>ลองอีกครั้ง</Button>}>
+    <Empty icon="cloudOff" title={title} action={onRetry && <Button kind="outline" onClick={onRetry} busy={busy}>{tr('ลองอีกครั้ง')}</Button>}>
       {body}
     </Empty>
   );

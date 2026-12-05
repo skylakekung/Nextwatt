@@ -8,8 +8,9 @@ import { useApp, useToast } from '../state.tsx';
 import { Button, Empty, ErrorState, Loading, Screen, TopBar } from '../ui/kit.tsx';
 import { Icon } from '../ui/icons.tsx';
 import type { AppAlert } from '../data/app-model.ts';
+import { tr } from '../i18n.ts';
 
-const LINK_LABEL: Record<string, string> = { '/tips': 'ดูคำแนะนำ', '/insights': 'ดูการวิเคราะห์', '/meter': 'จดเลขมิเตอร์', '/': 'ดูหน้าหลัก', '/bill': 'ดูรายละเอียดค่าไฟ' };
+const LINK_LABEL: Record<string, string> = { '/tips': tr('ดูคำแนะนำ'), '/insights': tr('ดูการวิเคราะห์'), '/meter': tr('จดเลขมิเตอร์'), '/': tr('ดูหน้าหลัก'), '/bill': tr('ดูรายละเอียดค่าไฟ') };
 
 export function Alerts() {
   const app = useApp();
@@ -23,9 +24,9 @@ export function Alerts() {
   const today = toLocalDate(Date.now());
   const yesterday = addDays(today, -1);
   const groups: { title: string; items: AppAlert[] }[] = [
-    { title: 'วันนี้', items: shown.filter((a) => toLocalDate(a.createdAt) === today) },
-    { title: 'เมื่อวาน', items: shown.filter((a) => toLocalDate(a.createdAt) === yesterday) },
-    { title: 'ก่อนหน้านี้', items: shown.filter((a) => toLocalDate(a.createdAt) < yesterday) },
+    { title: tr('วันนี้'), items: shown.filter((a) => toLocalDate(a.createdAt) === today) },
+    { title: tr('เมื่อวาน'), items: shown.filter((a) => toLocalDate(a.createdAt) === yesterday) },
+    { title: tr('ก่อนหน้านี้'), items: shown.filter((a) => toLocalDate(a.createdAt) < yesterday) },
   ].filter((g) => g.items.length);
   const unread = list.some((a) => !a.read);
   const loading = !app.isGuest && app.alerts.loading && !app.alerts.fetchedAt && list.length === 0;
@@ -35,32 +36,34 @@ export function Alerts() {
     <Screen>
       <TopBar
         back="/"
-        title="การแจ้งเตือน"
+        title={tr('การแจ้งเตือน')}
         end={
           unread && (
             <button type="button" className="text-btn" onClick={() => void app.markAlertsRead().catch((e) => toast(errorMessage(e), 'error'))}>
-              อ่านทั้งหมดแล้ว
+              
+              {tr('อ่านทั้งหมดแล้ว')}
             </button>
           )
         }
       />
       {loading ? (
-        <Loading label="กำลังโหลดการแจ้งเตือน…" />
+        <Loading label={tr('กำลังโหลดการแจ้งเตือน…')} />
       ) : failed ? (
-        <ErrorState title="โหลดการแจ้งเตือนไม่สำเร็จ" body="ตรวจสอบการเชื่อมต่อ แล้วลองอีกครั้ง" onRetry={() => void app.loadAlerts()} busy={app.alerts.loading} />
+        <ErrorState title={tr('โหลดการแจ้งเตือนไม่สำเร็จ')} body={tr('ตรวจสอบการเชื่อมต่อ แล้วลองอีกครั้ง')} onRetry={() => void app.loadAlerts()} busy={app.alerts.loading} />
       ) : list.length === 0 ? (
-        <Empty icon="bell" title="ยังไม่มีการแจ้งเตือน" action={<Link to="/settings" className="btn ghost">ตั้งค่าการแจ้งเตือน</Link>}>
-          เราจะแจ้งเมื่อค่าไฟใกล้เกินเป้า ถึงเวลาจดมิเตอร์ หรือมีคำแนะนำใหม่
+        <Empty icon="bell" title={tr('ยังไม่มีการแจ้งเตือน')} action={<Link to="/settings" className="btn ghost">{tr('ตั้งค่าการแจ้งเตือน')}</Link>}>
+          
+          {tr('เราจะแจ้งเมื่อค่าไฟใกล้เกินเป้า ถึงเวลาจดมิเตอร์ หรือมีคำแนะนำใหม่')}
         </Empty>
       ) : (
         <>
-          {app.alerts.error && !app.isGuest && <p className="hint">แสดงรายการที่บันทึกไว้ในเครื่อง ({app.alerts.error})</p>}
-          <div className="chips" role="group" aria-label="กรองการแจ้งเตือน">
+          {app.alerts.error && !app.isGuest && <p className="hint">{tr('แสดงรายการที่บันทึกไว้ในเครื่อง (')}{app.alerts.error})</p>}
+          <div className="chips" role="group" aria-label={tr('กรองการแจ้งเตือน')}>
             {(
               [
-                ['all', 'ทั้งหมด'],
-                ['bill', 'ค่าไฟ'],
-                ['tip', 'คำแนะนำ'],
+                ['all', tr('ทั้งหมด')],
+                ['bill', tr('ค่าไฟ')],
+                ['tip', tr('คำแนะนำ')],
               ] as const
             ).map(([k, l]) => (
               <button key={k} type="button" className="chip" aria-pressed={filter === k} onClick={() => setFilter(k)}>
@@ -68,7 +71,7 @@ export function Alerts() {
               </button>
             ))}
           </div>
-          {groups.length === 0 && <p className="hint center">ไม่มีการแจ้งเตือนในหมวดนี้</p>}
+          {groups.length === 0 && <p className="hint center">{tr('ไม่มีการแจ้งเตือนในหมวดนี้')}</p>}
           {groups.map((g) => (
             <section key={g.title} className="stack" aria-label={g.title}>
               <h2 className="small muted" style={{ fontWeight: 500 }}>{g.title}</h2>
@@ -80,11 +83,11 @@ export function Alerts() {
                     </span>
                     <div className="grow stack tight" style={{ gap: 3 }}>
                       <h3 style={{ fontSize: 15, fontWeight: 600 }}>
-                        {a.titleTh}
-                        {!a.read && <span className="sr-only"> ยังไม่ได้อ่าน</span>}
+                        {tr(a.titleTh)}
+                        {!a.read && <span className="sr-only">  {tr('ยังไม่ได้อ่าน')}</span>}
                       </h3>
-                      <p className="small sub" style={{ lineHeight: 1.5 }}>{a.bodyTh}</p>
-                      <span className="tiny muted">{homeName(a.homeId) ? `${homeName(a.homeId)} · ` : ''}{g.title === 'ก่อนหน้านี้' ? dateOf(a.createdAt) : timeOf(a.createdAt)}</span>
+                      <p className="small sub" style={{ lineHeight: 1.5 }}>{tr(a.bodyTh)}</p>
+                      <span className="tiny muted">{homeName(a.homeId) ? `${homeName(a.homeId)} · ` : ''}{g.title === tr('ก่อนหน้านี้') ? dateOf(a.createdAt) : timeOf(a.createdAt)}</span>
                       {a.link && (
                         <Link
                           to={a.link}
@@ -94,7 +97,7 @@ export function Alerts() {
                             if (!a.read) void app.markAlertsRead([a.id]).catch(() => undefined);
                           }}
                         >
-                          {LINK_LABEL[a.link] ?? 'ดูรายละเอียด'}
+                          {LINK_LABEL[a.link] ?? tr('ดูรายละเอียด')}
                         </Link>
                       )}
                     </div>
@@ -104,7 +107,7 @@ export function Alerts() {
               ))}
             </section>
           ))}
-          {!app.isGuest && <Button kind="ghost" onClick={() => void app.loadAlerts()} busy={app.alerts.loading} disabled={!app.conn.state.online}>รีเฟรช</Button>}
+          {!app.isGuest && <Button kind="ghost" onClick={() => void app.loadAlerts()} busy={app.alerts.loading} disabled={!app.conn.state.online}>{tr('รีเฟรช')}</Button>}
         </>
       )}
     </Screen>

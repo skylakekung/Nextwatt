@@ -21,6 +21,7 @@ import { migrateGuest, pendingMigration, type MigrationResult, type MigrationSta
 import { ReferenceData } from './reference.ts';
 import { SyncEngine } from './sync.ts';
 import { homeInputs } from './selectors.ts';
+import { tr } from '../i18n.ts';
 
 export interface Profile {
   id: string;
@@ -211,7 +212,7 @@ export class AppModel {
 
   async syncNow(): Promise<void> {
     if (!this.sync) return;
-    if (!this.conn.state.online) throw new NetworkError('ออฟไลน์อยู่ จะซิงก์ให้เมื่อเชื่อมต่อได้');
+    if (!this.conn.state.online) throw new NetworkError(tr('ออฟไลน์อยู่ จะซิงก์ให้เมื่อเชื่อมต่อได้'));
     try {
       await this.sync.sync();
       this.retryDelay = 5_000;
@@ -233,11 +234,11 @@ export class AppModel {
       try {
         await this.sync?.sync();
       } catch (e) {
-        problems.push(`ซิงก์ไม่สำเร็จ: ${(e as Error).message}`);
+        problems.push(tr('ซิงก์ไม่สำเร็จ: {0}', (e as Error).message));
       }
     }
     const r = await this.ref.refresh();
-    if (r === 'failed') problems.push('อัปเดตอัตราค่าไฟไม่สำเร็จ');
+    if (r === 'failed') problems.push(tr('อัปเดตอัตราค่าไฟไม่สำเร็จ'));
     if (this.mode === 'user') void this.loadAlerts();
     this.reconnectReport = { at: new Date().toISOString(), ok: problems.length === 0, message: problems.join(' · ') };
     this.emit();
@@ -276,7 +277,7 @@ export class AppModel {
   }
 
   async migrateGuest(onStage?: (s: MigrationStage) => void): Promise<MigrationResult> {
-    if (!this.user || !this.userDb || !this.sync) throw new Error('ต้องเข้าสู่ระบบก่อน');
+    if (!this.user || !this.userDb || !this.sync) throw new Error(tr('ต้องเข้าสู่ระบบก่อน'));
     const r = await migrateGuest({ kv: this.kv, api: this.api, guest: this.guest, userId: this.user.id, userDb: this.userDb, sync: this.sync, onStage });
     await this.saveDevice({ guestStarted: false, guestAlerts: [] });
     return r;
@@ -455,7 +456,7 @@ export class AppModel {
       const derived = deriveAlerts(h.id, h.data.name, homeInputs(this.guest, h.id)!, this.guest.records(h.id, 'tipstate'), bundle, this.device.guestPrefs, now);
       for (const d of derived) {
         if (existing.has(d.key)) continue;
-        existing.set(d.key, { id: d.key, homeId: h.id, kind: d.kind, titleTh: d.titleTh, bodyTh: d.bodyTh, link: d.link, createdAt: now.toISOString(), read: false });
+        existing.set(d.key, { id: d.key, homeId: h.id, kind: d.kind, titleTh: tr(d.titleTh), bodyTh: tr(d.bodyTh), link: d.link, createdAt: now.toISOString(), read: false });
         changed = true;
       }
     }
@@ -487,7 +488,7 @@ export class AppModel {
 export class UnsyncedChangesError extends Error {
   count: number;
   constructor(count: number) {
-    super(`มีการแก้ไข ${count} รายการที่ยังไม่ได้ซิงก์`);
+    super(tr('มีการแก้ไข {0} รายการที่ยังไม่ได้ซิงก์', count));
     this.count = count;
   }
 }

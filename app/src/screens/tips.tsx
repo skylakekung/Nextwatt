@@ -7,6 +7,7 @@ import { useApp, useCurrentHome, useToast } from '../state.tsx';
 import { NoTariffData, ReadOnlyNotice } from '../ui/common.tsx';
 import { Banner, Button, Empty, Screen, SettingSwitch, Stepper, TopBar } from '../ui/kit.tsx';
 import { Icon } from '../ui/icons.tsx';
+import { tr } from '../i18n.ts';
 
 export function Tips() {
   const app = useApp();
@@ -21,38 +22,39 @@ export function Tips() {
   const setState = async (tipId: string, status: 'done' | 'dismissed') => {
     const existing = hv.db.records(hv.home.id, 'tipstate').find((r) => r.data.tipId === tipId);
     await hv.db.upsert(hv.home.id, 'tipstate', { tipId, status }, existing?.id);
-    toast(status === 'done' ? 'เยี่ยมเลย บันทึกว่าทำแล้ว' : 'ซ่อนคำแนะนำนี้แล้ว', 'ok');
+    toast(status === 'done' ? tr('เยี่ยมเลย บันทึกว่าทำแล้ว') : tr('ซ่อนคำแนะนำนี้แล้ว'), 'ok');
   };
   return (
     <Screen>
-      <TopBar back="/" title="คำแนะนำสำหรับบ้านคุณ" />
+      <TopBar back="/" title={tr('คำแนะนำสำหรับบ้านคุณ')} />
       {!app.ref.bundle && <NoTariffData compact />}
       {tips.length === 0 ? (
-        <Empty icon="bulb" title="ยังไม่มีคำแนะนำ" action={hv.canEdit ? <Button onClick={() => nav('/appliances/add')}>เพิ่มเครื่องใช้ไฟฟ้า</Button> : undefined}>
-          เพิ่มเครื่องใช้ไฟฟ้าและจดเลขมิเตอร์ แอปจะวิเคราะห์และแนะนำวิธีลดค่าไฟที่ตรงกับบ้านของคุณ
+        <Empty icon="bulb" title={tr('ยังไม่มีคำแนะนำ')} action={hv.canEdit ? <Button onClick={() => nav('/appliances/add')}>{tr('เพิ่มเครื่องใช้ไฟฟ้า')}</Button> : undefined}>
+          
+          {tr('เพิ่มเครื่องใช้ไฟฟ้าและจดเลขมิเตอร์ แอปจะวิเคราะห์และแนะนำวิธีลดค่าไฟที่ตรงกับบ้านของคุณ')}
         </Empty>
       ) : (
         <>
           <section className="card gold" style={{ gap: 4 }}>
-            <span className="small muted">ทำครบทุกข้อ ค่าไฟลดลงได้ประมาณ</span>
-            <span className="big-money num" style={{ fontSize: 34 }}>{app.ref.bundle ? baht(total) : '–'} <span className="sub" style={{ fontSize: 15, fontWeight: 400 }}>ต่อเดือน</span></span>
-            <span className="tiny muted">จากเครื่องใช้ไฟฟ้าและเลขมิเตอร์ของคุณ คิดที่อัตราต่อหน่วยสูงสุดที่บ้านคุณจ่าย</span>
+            <span className="small muted">{tr('ทำครบทุกข้อ ค่าไฟลดลงได้ประมาณ')}</span>
+            <span className="big-money num" style={{ fontSize: 34 }}>{app.ref.bundle ? baht(total) : '–'} <span className="sub" style={{ fontSize: 15, fontWeight: 400 }}>{tr('ต่อเดือน')}</span></span>
+            <span className="tiny muted">{tr('จากเครื่องใช้ไฟฟ้าและเลขมิเตอร์ของคุณ คิดที่อัตราต่อหน่วยสูงสุดที่บ้านคุณจ่าย')}</span>
           </section>
           {open.map((t) => (
             <article key={t.id} className="card" style={{ gap: 8 }}>
-              <span className="small muted">{t.reasonTh}</span>
-              <h2 style={{ fontSize: 16, fontWeight: 600, lineHeight: 1.4 }}>{t.titleTh}</h2>
+              <span className="small muted">{tr(t.reasonTh)}</span>
+              <h2 style={{ fontSize: 16, fontWeight: 600, lineHeight: 1.4 }}>{tr(t.titleTh)}</h2>
               <span className="small gold">
-                {t.gapKwh !== null ? `ส่วนต่าง ~ ${kwh(t.gapKwh)} kWh /เดือน` : t.savingBaht !== null ? `ประหยัด ~ ${baht(t.savingBaht)} /เดือน` : 'ประหยัดได้'}
+                {t.gapKwh !== null ? tr('ส่วนต่าง ~ {0} kWh /เดือน', kwh(t.gapKwh)) : t.savingBaht !== null ? tr('ประหยัด ~ {0} /เดือน', baht(t.savingBaht)) : tr('ประหยัดได้')}
               </span>
               {hv.canEdit && (
                 <div className="between">
                   <div className="row" style={{ gap: 8 }}>
-                    {t.action === 'whatif' && t.applianceId && <Link to={`/whatif/${t.applianceId}${t.suggestedHours !== null ? `?h=${t.suggestedHours}` : ''}`} className="btn outline small">ลองปรับดู</Link>}
-                    {t.action === 'add-appliance' && <Link to="/appliances/add" className="btn outline small">เพิ่มเครื่อง</Link>}
-                    {t.action === 'mark-done' && <Button kind="outline" small onClick={() => void setState(t.id, 'done')}>ทำแล้ว</Button>}
+                    {t.action === 'whatif' && t.applianceId && <Link to={`/whatif/${t.applianceId}${t.suggestedHours !== null ? `?h=${t.suggestedHours}` : ''}`} className="btn outline small">{tr('ลองปรับดู')}</Link>}
+                    {t.action === 'add-appliance' && <Link to="/appliances/add" className="btn outline small">{tr('เพิ่มเครื่อง')}</Link>}
+                    {t.action === 'mark-done' && <Button kind="outline" small onClick={() => void setState(t.id, 'done')}>{tr('ทำแล้ว')}</Button>}
                   </div>
-                  <button type="button" className="icon-btn" aria-label={`ซ่อนคำแนะนำ ${t.titleTh}`} onClick={() => void setState(t.id, 'dismissed')} style={{ marginRight: -10 }}>
+                  <button type="button" className="icon-btn" aria-label={tr('ซ่อนคำแนะนำ {0}', tr(t.titleTh))} onClick={() => void setState(t.id, 'dismissed')} style={{ marginRight: -10 }}>
                     <Icon name="close" size={18} color="#C4D6D2" />
                   </button>
                 </div>
@@ -62,7 +64,7 @@ export function Tips() {
           {done.map((t) => (
             <article key={t.id} className="card compact row" style={{ flexDirection: 'row', opacity: 0.8 }}>
               <Icon name="check" color="var(--accent)" />
-              <span className="grow small">{t.titleTh} <span className="muted">ทำแล้ว{t.savingBaht ? ` · ประหยัด ~${baht(t.savingBaht)}/เดือน` : ''}</span></span>
+              <span className="grow small">{tr(t.titleTh)} <span className="muted">{tr('ทำแล้ว')}{t.savingBaht ? tr(' · ประหยัด ~{0}/เดือน', baht(t.savingBaht)) : ''}</span></span>
             </article>
           ))}
         </>
@@ -97,38 +99,39 @@ export function WhatIf() {
   const monthly = saving !== null ? (saving / days) * AVERAGE_MONTH_DAYS : null;
   return (
     <Screen>
-      <TopBar back="/tips" title="ลองปรับการใช้งาน" />
-      <p className="small sub">{a.name} · {num(a.watts)} วัตต์{a.quantity > 1 ? ` × ${a.quantity}` : ''}</p>
+      <TopBar back="/tips" title={tr('ลองปรับการใช้งาน')} />
+      <p className="small sub">{a.name} · {num(a.watts)}  {tr('วัตต์')}{a.quantity > 1 ? ` × ${a.quantity}` : ''}</p>
       {!tariff && <NoTariffData compact />}
       {!hv.canEdit && <ReadOnlyNotice />}
       <section className="card">
-        <div className="between"><span>ชั่วโมงที่เปิดต่อวัน</span><span className="small muted">ตอนนี้ {hours(a.hoursPerDay)} ชม.</span></div>
-        <span className="gold num" style={{ fontSize: 28, fontWeight: 600 }} aria-live="polite">{hours(h)} ชม./วัน</span>
-        <input type="range" className="range" min={0} max={24} step={0.5} value={h} onChange={(e) => setH(Number(e.target.value))} aria-label="ชั่วโมงที่เปิดต่อวัน" aria-valuetext={`${hours(h)} ชั่วโมง`} />
-        <div className="between tiny muted" aria-hidden><span>0</span><span>12</span><span>24 ชม.</span></div>
+        <div className="between"><span>{tr('ชั่วโมงที่เปิดต่อวัน')}</span><span className="small muted">{tr('ตอนนี้')} {hours(a.hoursPerDay)}  {tr('ชม.')}</span></div>
+        <span className="gold num" style={{ fontSize: 28, fontWeight: 600 }} aria-live="polite">{hours(h)}  {tr('ชม./วัน')}</span>
+        <input type="range" className="range" min={0} max={24} step={0.5} value={h} onChange={(e) => setH(Number(e.target.value))} aria-label={tr('ชั่วโมงที่เปิดต่อวัน')} aria-valuetext={tr('{0} ชั่วโมง', hours(h))} />
+        <div className="between tiny muted" aria-hidden><span>0</span><span>12</span><span>{tr('24 ชม.')}</span></div>
       </section>
       <section className="card compact">
-        <div className="between small"><span className="muted">ค่าไฟตอนนี้</span><span className="num">{baht(nowBill)} · {kwh(baseKwh)} kWh</span></div>
-        <div className="between small"><span className="muted">หลังปรับ</span><span className="num">{baht(newBill)} · {kwh(baseKwh - deltaCycle)} kWh</span></div>
+        <div className="between small"><span className="muted">{tr('ค่าไฟตอนนี้')}</span><span className="num">{baht(nowBill)} · {kwh(baseKwh)} kWh</span></div>
+        <div className="between small"><span className="muted">{tr('หลังปรับ')}</span><span className="num">{baht(newBill)} · {kwh(baseKwh - deltaCycle)} kWh</span></div>
       </section>
       <section className="card gold" style={{ gap: 4 }} aria-live="polite">
-        <span className="small muted">{(saving ?? 0) >= 0 ? 'ประหยัดได้ประมาณ' : 'ค่าไฟเพิ่มขึ้นประมาณ'}</span>
-        <span className="big-money num" style={{ fontSize: 34 }}>{monthly !== null ? baht(Math.abs(monthly)) : '–'} <span className="sub" style={{ fontSize: 15, fontWeight: 400 }}>ต่อเดือน</span></span>
-        <span className="small">ประมาณ {monthly !== null ? baht(Math.abs(monthly) * 12) : '–'} ต่อปี</span>
-        <span className="tiny muted">หน่วยรวมทั้งบ้านลดลง ราคาต่อหน่วยในขั้นสูงสุดจึงลดลงด้วย</span>
+        <span className="small muted">{(saving ?? 0) >= 0 ? tr('ประหยัดได้ประมาณ') : tr('ค่าไฟเพิ่มขึ้นประมาณ')}</span>
+        <span className="big-money num" style={{ fontSize: 34 }}>{monthly !== null ? baht(Math.abs(monthly)) : '–'} <span className="sub" style={{ fontSize: 15, fontWeight: 400 }}>{tr('ต่อเดือน')}</span></span>
+        <span className="small">{tr('ประมาณ')} {monthly !== null ? baht(Math.abs(monthly) * 12) : '–'}  {tr('ต่อปี')}</span>
+        <span className="tiny muted">{tr('หน่วยรวมทั้งบ้านลดลง ราคาต่อหน่วยในขั้นสูงสุดจึงลดลงด้วย')}</span>
       </section>
       {hv.canEdit && (
         <Button
           onClick={async () => {
             await hv.db.upsert(hv.home.id, 'appliance', { ...a, hoursPerDay: h }, rec.id);
-            toast(`ใช้ ${hours(h)} ชม./วัน กับ${a.name}แล้ว`, 'ok');
+            toast(tr('ใช้ {0} ชม./วัน กับ{1}แล้ว', hours(h), a.name), 'ok');
             nav('/appliances');
           }}
         >
-          ใช้ชั่วโมงนี้กับ{a.name}
+          
+          {tr('ใช้ชั่วโมงนี้กับ')}{a.name}
         </Button>
       )}
-      <Link to="/tips" className="btn ghost">ยังไม่เปลี่ยน</Link>
+      <Link to="/tips" className="btn ghost">{tr('ยังไม่เปลี่ยน')}</Link>
     </Screen>
   );
 }
@@ -166,57 +169,58 @@ export function Goal() {
   const avg = recent.length ? recent.reduce((s, b) => s + b.data.amount, 0) / recent.length : null;
   return (
     <Screen>
-      <TopBar back title="เป้าหมายค่าไฟ" />
-      <p className="small muted">{hv.home.data.name} · ต่อรอบบิล</p>
-      {ro && <Banner icon="lock">เฉพาะเจ้าของบ้านตั้งเป้าหมายได้</Banner>}
+      <TopBar back title={tr('เป้าหมายค่าไฟ')} />
+      <p className="small muted">{hv.home.data.name}  {tr('· ต่อรอบบิล')}</p>
+      {ro && <Banner icon="lock">{tr('เฉพาะเจ้าของบ้านตั้งเป้าหมายได้')}</Banner>}
       <fieldset disabled={ro} className="stack loose" style={{ border: 0, padding: 0, margin: 0 }}>
         <div className="field">
-          <label htmlFor="target">ไม่อยากให้ค่าไฟเกิน</label>
+          <label htmlFor="target">{tr('ไม่อยากให้ค่าไฟเกิน')}</label>
           <div className="input-wrap" data-invalid={!!err} style={{ height: 64 }}>
-            <span className="affix pre" style={{ fontSize: 22, color: 'var(--accent)' }}>฿</span>
-            <input id="target" inputMode="decimal" value={target} onChange={(e) => setTarget(e.target.value)} placeholder="เช่น 1,500" style={{ fontSize: 24, fontWeight: 600 }} aria-describedby="target-hint" />
+            <span className="affix pre" style={{ fontSize: 22, color: 'var(--accent)' }}>{tr('฿')}</span>
+            <input id="target" inputMode="decimal" value={target} onChange={(e) => setTarget(e.target.value)} placeholder={tr('เช่น 1,500')} style={{ fontSize: 24, fontWeight: 600 }} aria-describedby="target-hint" />
           </div>
           {err ? <p className="field-error" role="alert">{err}</p> : (
-            <p id="target-hint" className="hint">{kwhForTarget !== null ? `ประมาณ ${kwh(kwhForTarget)} kWh ต่อรอบ หรือ ${kwh(kwhForTarget / cycleDays)} kWh ต่อวัน` : 'เว้นว่างไว้ถ้าไม่ต้องการตั้งเป้าหมาย'}</p>
+            <p id="target-hint" className="hint">{kwhForTarget !== null ? tr('ประมาณ {0} kWh ต่อรอบ หรือ {1} kWh ต่อวัน', kwh(kwhForTarget), kwh(kwhForTarget / cycleDays)) : tr('เว้นว่างไว้ถ้าไม่ต้องการตั้งเป้าหมาย')}</p>
           )}
         </div>
         <section className="card" aria-labelledby="from-bills">
-          <h2 id="from-bills" className="section-title">ตั้งจากบิลที่ผ่านมา</h2>
+          <h2 id="from-bills" className="section-title">{tr('ตั้งจากบิลที่ผ่านมา')}</h2>
           {avg !== null ? (
             <>
-              <span className="small muted">เฉลี่ย {recent.length} รอบล่าสุด {baht(avg)}</span>
+              <span className="small muted">{tr('เฉลี่ย')} {recent.length}  {tr('รอบล่าสุด')} {baht(avg)}</span>
               <div className="opt-grid">
                 {[5, 10, 15].map((p) => (
-                  <button key={p} type="button" className="opt" onClick={() => setTarget(String(Math.round(avg * (1 - p / 100))))}>ลด {p}%</button>
+                  <button key={p} type="button" className="opt" onClick={() => setTarget(String(Math.round(avg * (1 - p / 100))))}>{tr('ลด')} {p}%</button>
                 ))}
               </div>
             </>
           ) : (
-            <p className="small muted">บันทึกบิลค่าไฟเพื่อให้แอปช่วยแนะนำเป้าหมาย</p>
+            <p className="small muted">{tr('บันทึกบิลค่าไฟเพื่อให้แอปช่วยแนะนำเป้าหมาย')}</p>
           )}
         </section>
         <section className="card list">
-          <SettingSwitch title={`เตือนเมื่อใช้ถึง ${pctV}% ของเป้า`} desc="ระหว่างรอบบิล" checked={pEn} onChange={setPEn} />
+          <SettingSwitch title={tr('เตือนเมื่อใช้ถึง {0}% ของเป้า', pctV)} desc={tr('ระหว่างรอบบิล')} checked={pEn} onChange={setPEn} />
           {pEn && (
             <div className="setting-row">
-              <span className="grow">เปอร์เซ็นต์ที่เตือน</span>
-              <Stepper value={pctV} min={10} max={100} step={5} onChange={setPct} labelDec="ลดเปอร์เซ็นต์" labelInc="เพิ่มเปอร์เซ็นต์" format={(v) => `${v}%`} />
+              <span className="grow">{tr('เปอร์เซ็นต์ที่เตือน')}</span>
+              <Stepper value={pctV} min={10} max={100} step={5} onChange={setPct} labelDec={tr('ลดเปอร์เซ็นต์')} labelInc={tr('เพิ่มเปอร์เซ็นต์')} format={(v) => `${v}%`} />
             </div>
           )}
-          <SettingSwitch title="เตือนเมื่อคาดว่าจะเกินเป้า" desc="จากการคาดการณ์ถึงสิ้นรอบ" checked={fEn} onChange={setFEn} />
+          <SettingSwitch title={tr('เตือนเมื่อคาดว่าจะเกินเป้า')} desc={tr('จากการคาดการณ์ถึงสิ้นรอบ')} checked={fEn} onChange={setFEn} />
         </section>
       </fieldset>
-      {!app.prefs.notifyNearTarget && <Banner>การแจ้งเตือน “ค่าไฟใกล้เกินเป้า” ปิดอยู่ในหน้าตั้งค่า เปิดเพื่อรับการแจ้งเตือนจากเป้าหมายนี้</Banner>}
+      {!app.prefs.notifyNearTarget && <Banner>{tr('การแจ้งเตือน “ค่าไฟใกล้เกินเป้า” ปิดอยู่ในหน้าตั้งค่า เปิดเพื่อรับการแจ้งเตือนจากเป้าหมายนี้')}</Banner>}
       {!ro && (
         <Button
           onClick={async () => {
-            if (target.trim() && (t === null || t <= 0)) return setErr('ใส่เป้าหมายเป็นจำนวนเงินมากกว่า 0');
+            if (target.trim() && (t === null || t <= 0)) return setErr(tr('ใส่เป้าหมายเป็นจำนวนเงินมากกว่า 0'));
             await hv.db.updateHome(hv.home.id, { ...hv.home.data, target: target.trim() ? t : null, alertPercent: pctV, alertPercentEnabled: pEn, alertForecastEnabled: fEn });
-            toast('บันทึกเป้าหมายแล้ว', 'ok');
+            toast(tr('บันทึกเป้าหมายแล้ว'), 'ok');
             nav(-1);
           }}
         >
-          บันทึกเป้าหมาย
+          
+          {tr('บันทึกเป้าหมาย')}
         </Button>
       )}
     </Screen>

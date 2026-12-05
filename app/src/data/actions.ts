@@ -10,8 +10,9 @@ import {
   type HomeData,
 } from '@nextwatt/shared';
 import type { LocalDb } from './local-db.ts';
+import { tr } from '../i18n.ts';
 
-export const DEFAULT_ROOMS = ['ห้องนอน', 'ห้องนั่งเล่น', 'ครัว', 'ห้องน้ำ'];
+export const DEFAULT_ROOMS = [tr('ห้องนอน'), tr('ห้องนั่งเล่น'), tr('ครัว'), tr('ห้องน้ำ')];
 
 export function defaultHome(p: Pick<HomeData, 'name' | 'type' | 'province' | 'provider'>): HomeData {
   return {
@@ -32,7 +33,7 @@ export function presetAppliance(kind: Exclude<ApplianceKind, 'custom'>, quantity
   const p = presetFor(kind)!;
   const size = presetSize(kind, p.defaultSize)!;
   return {
-    name: p.nameTh,
+    name: tr(p.nameTh),
     kind,
     sizeId: size.id,
     watts: size.watts,
@@ -77,7 +78,7 @@ export async function createHomeWithDefaults(
   }
   for (const a of opts.appliances ?? []) {
     const p = APPLIANCE_PRESETS.find((x) => x.kind === a.kind)!;
-    await db.upsert(h.id, 'appliance', presetAppliance(a.kind, a.quantity, p.defaultRoom ? (roomIds.get(p.defaultRoom) ?? null) : null));
+    await db.upsert(h.id, 'appliance', presetAppliance(a.kind, a.quantity, p.defaultRoom ? (roomIds.get(tr(p.defaultRoom)) ?? null) : null));
   }
   await db.setMeta({ currentHomeId: h.id });
   return h.id;

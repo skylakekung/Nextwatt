@@ -8,6 +8,7 @@ import { ReadOnlyNotice } from '../ui/common.tsx';
 import { Banner, Button, ConfirmDialog, Empty, Screen, SettingSwitch, Stepper, TextInput, TopBar } from '../ui/kit.tsx';
 import { Icon } from '../ui/icons.tsx';
 import { ensureNotificationPermission } from '../lib/notify.ts';
+import { tr } from '../i18n.ts';
 
 function bangkokIso(localDateTime: string): string {
   // "2026-12-05T08:30" (device shows Bangkok time) → ISO with +07:00.
@@ -46,12 +47,12 @@ export function MeterReading() {
     const e: Record<string, string | undefined> = {};
     if (!r.success || (isTou ? data.peak === null || data.offPeak === null : data.value === null)) {
       if (isTou) {
-        if (data.peak === null) e.peak = 'ใส่เลข On-Peak';
-        if (data.offPeak === null) e.off = 'ใส่เลข Off-Peak';
-      } else e.value = 'ใส่เลขมิเตอร์เป็นตัวเลข';
+        if (data.peak === null) e.peak = tr('ใส่เลข On-Peak');
+        if (data.offPeak === null) e.off = tr('ใส่เลข Off-Peak');
+      } else e.value = tr('ใส่เลขมิเตอร์เป็นตัวเลข');
     }
-    if (!Number.isFinite(at)) e.when = 'วันที่ไม่ถูกต้อง';
-    else if (at > Date.now() + 5 * 60_000) e.when = 'วันที่จดต้องไม่อยู่ในอนาคต';
+    if (!Number.isFinite(at)) e.when = tr('วันที่ไม่ถูกต้อง');
+    else if (at > Date.now() + 5 * 60_000) e.when = tr('วันที่จดต้องไม่อยู่ในอนาคต');
     setErrs(e);
     if (Object.values(e).some(Boolean) || !r.success) return;
     if (!force && used !== null && used < 0 && last && at > last.at) {
@@ -61,7 +62,7 @@ export function MeterReading() {
     setBusy(true);
     try {
       await hv.db.upsert(hv.home.id, 'reading', r.data);
-      toast('บันทึกเลขมิเตอร์แล้ว', 'ok');
+      toast(tr('บันทึกเลขมิเตอร์แล้ว'), 'ok');
       nav(-1);
     } finally {
       setBusy(false);
@@ -70,16 +71,16 @@ export function MeterReading() {
 
   return (
     <Screen>
-      <TopBar back="/" title="จดเลขมิเตอร์" end={<button type="button" className="text-btn" onClick={() => nav('/meter/history')}>ประวัติ</button>} />
+      <TopBar back="/" title={tr('จดเลขมิเตอร์')} end={<button type="button" className="text-btn" onClick={() => nav('/meter/history')}>{tr('ประวัติ')}</button>} />
       {!hv.canEdit ? <ReadOnlyNotice /> : null}
       {last ? (
         <section className="card compact">
-          <span className="small muted">ครั้งก่อน · {date(last.date, true)}</span>
+          <span className="small muted">{tr('ครั้งก่อน ·')} {date(last.date, true)}</span>
           <span className="num" style={{ fontSize: 24, fontWeight: 600, letterSpacing: '0.06em' }}>{num(last.total)}</span>
           {last.peak !== null && <span className="tiny muted">On-Peak {num(last.peak)} · Off-Peak {num(last.offPeak)}</span>}
         </section>
       ) : (
-        <Banner>นี่คือการจดเลขครั้งแรก ใช้เป็นจุดเริ่มต้นของการคำนวณ จดอีกครั้งในอีกไม่กี่วันเพื่อดูการใช้ไฟจริง</Banner>
+        <Banner>{tr('นี่คือการจดเลขครั้งแรก ใช้เป็นจุดเริ่มต้นของการคำนวณ จดอีกครั้งในอีกไม่กี่วันเพื่อดูการใช้ไฟจริง')}</Banner>
       )}
       <fieldset disabled={!hv.canEdit} className="stack" style={{ border: 0, padding: 0, margin: 0 }}>
         {isTou ? (
@@ -88,47 +89,47 @@ export function MeterReading() {
             <div className="grow"><TextInput label="Off-Peak" inputMode="numeric" placeholder="00000" value={off} onChange={setOff} error={errs.off} /></div>
           </div>
         ) : (
-          <TextInput label="เลขบนมิเตอร์ตอนนี้" inputMode="numeric" placeholder="00000" value={value} onChange={setValue} error={errs.value} autoFocus hint="ใส่เฉพาะตัวเลขหลัก ไม่ต้องใส่ตัวเลขหลังจุดหรือในช่องสีแดง" />
+          <TextInput label={tr('เลขบนมิเตอร์ตอนนี้')} inputMode="numeric" placeholder="00000" value={value} onChange={setValue} error={errs.value} autoFocus hint={tr('ใส่เฉพาะตัวเลขหลัก ไม่ต้องใส่ตัวเลขหลังจุดหรือในช่องสีแดง')} />
         )}
-        <TextInput label="วันที่จด (เวลาประเทศไทย)" type="datetime-local" value={when} onChange={setWhen} error={errs.when} />
+        <TextInput label={tr('วันที่จด (เวลาประเทศไทย)')} type="datetime-local" value={when} onChange={setWhen} error={errs.when} />
       </fieldset>
       {used !== null && daysSince !== null && daysSince > 0 && (
         <section className="card compact" aria-live="polite">
-          <span className="small muted">ใช้ไปตั้งแต่ครั้งก่อน</span>
+          <span className="small muted">{tr('ใช้ไปตั้งแต่ครั้งก่อน')}</span>
           {used < 0 ? (
-            <span className="danger-text small">เลขน้อยกว่าครั้งก่อน ตรวจสอบตัวเลขอีกครั้ง (หรือมีการเปลี่ยนมิเตอร์)</span>
+            <span className="danger-text small">{tr('เลขน้อยกว่าครั้งก่อน ตรวจสอบตัวเลขอีกครั้ง (หรือมีการเปลี่ยนมิเตอร์)')}</span>
           ) : (
             <>
-              <span className="num" style={{ fontSize: 18, fontWeight: 600 }}>{kwh(used)} kWh <span className="sub small" style={{ fontWeight: 400 }}>ใน {num(daysSince, 1)} วัน</span></span>
-              <span className="small">เฉลี่ย {kwh(used / daysSince)} kWh ต่อวัน</span>
+              <span className="num" style={{ fontSize: 18, fontWeight: 600 }}>{kwh(used)} kWh <span className="sub small" style={{ fontWeight: 400 }}>{tr('ใน')} {num(daysSince, 1)}  {tr('วัน')}</span></span>
+              <span className="small">{tr('เฉลี่ย')} {kwh(used / daysSince)}  {tr('kWh ต่อวัน')}</span>
             </>
           )}
         </section>
       )}
       <section className="card list">
         <SettingSwitch
-          title={reminder ? `เตือนให้จดเลขมิเตอร์ ทุก ${reminder} วัน` : 'เตือนให้จดเลขมิเตอร์'}
-          desc="ยิ่งจดบ่อย การคาดการณ์ยิ่งแม่น"
+          title={reminder ? tr('เตือนให้จดเลขมิเตอร์ ทุก {0} วัน', reminder) : tr('เตือนให้จดเลขมิเตอร์')}
+          desc={tr('ยิ่งจดบ่อย การคาดการณ์ยิ่งแม่น')}
           checked={reminder !== null}
           disabled={!hv.canEdit}
           onChange={async (v) => {
-            if (v && !(await ensureNotificationPermission())) toast('ยังไม่ได้รับอนุญาตให้แจ้งเตือน เปิดได้ในการตั้งค่าของเครื่อง', 'error');
+            if (v && !(await ensureNotificationPermission())) toast(tr('ยังไม่ได้รับอนุญาตให้แจ้งเตือน เปิดได้ในการตั้งค่าของเครื่อง'), 'error');
             await hv.db.updateHome(hv.home.id, { ...hv.home.data, readingReminderDays: v ? 7 : null });
           }}
         />
         {reminder !== null && (
           <div className="setting-row">
-            <span className="grow">ทุกกี่วัน</span>
-            <Stepper value={reminder} min={1} max={31} onChange={(n) => void hv.db.updateHome(hv.home.id, { ...hv.home.data, readingReminderDays: n })} labelDec="ลดจำนวนวัน" labelInc="เพิ่มจำนวนวัน" />
+            <span className="grow">{tr('ทุกกี่วัน')}</span>
+            <Stepper value={reminder} min={1} max={31} onChange={(n) => void hv.db.updateHome(hv.home.id, { ...hv.home.data, readingReminderDays: n })} labelDec={tr('ลดจำนวนวัน')} labelInc={tr('เพิ่มจำนวนวัน')} />
           </div>
         )}
       </section>
-      {hv.canEdit && <Button onClick={() => void save()} busy={busy}>บันทึกเลขมิเตอร์</Button>}
+      {hv.canEdit && <Button onClick={() => void save()} busy={busy}>{tr('บันทึกเลขมิเตอร์')}</Button>}
       {confirmLower && (
         <ConfirmDialog
-          title="เลขน้อยกว่าครั้งก่อน"
-          body="ปกติเลขมิเตอร์จะเพิ่มขึ้นเสมอ ถ้าการไฟฟ้าเปลี่ยนมิเตอร์ใหม่ให้บันทึกได้ ช่วงนี้จะไม่ถูกใช้คำนวณ"
-          confirmLabel="บันทึกต่อ"
+          title={tr('เลขน้อยกว่าครั้งก่อน')}
+          body={tr('ปกติเลขมิเตอร์จะเพิ่มขึ้นเสมอ ถ้าการไฟฟ้าเปลี่ยนมิเตอร์ใหม่ให้บันทึกได้ ช่วงนี้จะไม่ถูกใช้คำนวณ')}
+          confirmLabel={tr('บันทึกต่อ')}
           danger={false}
           onCancel={() => setConfirmLower(false)}
           onConfirm={() => { setConfirmLower(false); void save(true); }}
@@ -155,19 +156,20 @@ export function MeterHistory() {
   const list = [...pts].reverse();
   return (
     <Screen>
-      <TopBar back title="ประวัติเลขมิเตอร์" end={hv.canEdit && <button type="button" className="icon-btn round plain" aria-label="จดเลขมิเตอร์ใหม่" onClick={() => nav('/meter')}><Icon name="add" /></button>} />
+      <TopBar back title={tr('ประวัติเลขมิเตอร์')} end={hv.canEdit && <button type="button" className="icon-btn round plain" aria-label={tr('จดเลขมิเตอร์ใหม่')} onClick={() => nav('/meter')}><Icon name="add" /></button>} />
       {pts.length === 0 ? (
-        <Empty icon="gauge" title="ยังไม่มีเลขมิเตอร์" action={hv.canEdit ? <Button onClick={() => nav('/meter')}>จดเลขมิเตอร์</Button> : undefined}>
-          จดเลขมิเตอร์เป็นระยะ แอปจะคำนวณการใช้ไฟจริงระหว่างแต่ละครั้ง
+        <Empty icon="gauge" title={tr('ยังไม่มีเลขมิเตอร์')} action={hv.canEdit ? <Button onClick={() => nav('/meter')}>{tr('จดเลขมิเตอร์')}</Button> : undefined}>
+          
+          {tr('จดเลขมิเตอร์เป็นระยะ แอปจะคำนวณการใช้ไฟจริงระหว่างแต่ละครั้ง')}
         </Empty>
       ) : (
         <>
           <section className="card compact">
-            <div className="between"><span className="muted small">รอบบิลนี้</span><span className="num" style={{ fontWeight: 600 }}>{pred.source === 'meter' ? `${kwh(pred.usedKwh)} kWh` : '–'}</span></div>
-            <div className="between"><span className="muted small">เฉลี่ยต่อวัน</span><span className="num" style={{ fontWeight: 600 }}>{pred.source === 'meter' ? `${kwh(pred.avgKwhPerDay)} kWh` : '–'}</span></div>
-            {peak && <p className="small sub">ช่วงที่ใช้มากที่สุด {date(peak.from.date)}–{date(peak.to.date)} เฉลี่ย {kwh(peak.perDay)} kWh ต่อวัน</p>}
+            <div className="between"><span className="muted small">{tr('รอบบิลนี้')}</span><span className="num" style={{ fontWeight: 600 }}>{pred.source === 'meter' ? `${kwh(pred.usedKwh)} kWh` : '–'}</span></div>
+            <div className="between"><span className="muted small">{tr('เฉลี่ยต่อวัน')}</span><span className="num" style={{ fontWeight: 600 }}>{pred.source === 'meter' ? `${kwh(pred.avgKwhPerDay)} kWh` : '–'}</span></div>
+            {peak && <p className="small sub">{tr('ช่วงที่ใช้มากที่สุด')} {date(peak.from.date)}–{date(peak.to.date)}  {tr('เฉลี่ย')} {kwh(peak.perDay)}  {tr('kWh ต่อวัน')}</p>}
           </section>
-          <h2 className="section-title">เลขที่จดไว้</h2>
+          <h2 className="section-title">{tr('เลขที่จดไว้')}</h2>
           <div className="card list">
             {list.map((p, i) => {
               const iv = ivs.find((x) => x.to.id === p.id);
@@ -178,15 +180,15 @@ export function MeterHistory() {
                     <span className="num" style={{ fontWeight: 500 }}>{num(p.total)}</span>
                     <span className="meta">
                       {date(p.date, true)} {timeOf(new Date(p.at).toISOString())}
-                      {isLatest ? ' · ล่าสุด' : ''}
-                      {p.source === 'bill' ? ' · จุดเริ่มรอบบิล จากบิลค่าไฟ' : ''}
+                      {isLatest ? tr(' · ล่าสุด') : ''}
+                      {p.source === 'bill' ? tr(' · จุดเริ่มรอบบิล จากบิลค่าไฟ') : ''}
                     </span>
                   </span>
                   <span className="value num">
-                    {iv ? (iv.invalid ? <span className="danger-text">ตรวจสอบ</span> : <>+{kwh(iv.kwh)}<br /><span className="tiny">{kwh(iv.perDay)}/วัน</span></>) : <span className="tiny">เริ่มต้น</span>}
+                    {iv ? (iv.invalid ? <span className="danger-text">{tr('ตรวจสอบ')}</span> : <>+{kwh(iv.kwh)}<br /><span className="tiny">{kwh(iv.perDay)}{tr('/วัน')}</span></>) : <span className="tiny">{tr('เริ่มต้น')}</span>}
                   </span>
                   {hv.canEdit && (
-                    <button type="button" className="icon-btn" aria-label={`ลบเลขมิเตอร์ ${num(p.total)} วันที่ ${date(p.date)}`} onClick={() => setDel(p.id)}>
+                    <button type="button" className="icon-btn" aria-label={tr('ลบเลขมิเตอร์ {0} วันที่ {1}', num(p.total), date(p.date))} onClick={() => setDel(p.id)}>
                       <Icon name="delete" size={20} color="var(--danger)" />
                     </button>
                   )}
@@ -194,19 +196,19 @@ export function MeterHistory() {
               );
             })}
           </div>
-          <p className="hint">เลขมิเตอร์จากบิลค่าไฟใช้เป็นจุดเริ่มของแต่ละรอบบิล เวลาแสดงตามเวลาประเทศไทย</p>
+          <p className="hint">{tr('เลขมิเตอร์จากบิลค่าไฟใช้เป็นจุดเริ่มของแต่ละรอบบิล เวลาแสดงตามเวลาประเทศไทย')}</p>
         </>
       )}
       {del && (
         <ConfirmDialog
-          title="ลบเลขมิเตอร์นี้?"
-          body="การคาดการณ์และกราฟจะคำนวณใหม่โดยไม่ใช้เลขนี้"
-          confirmLabel="ลบ"
+          title={tr('ลบเลขมิเตอร์นี้?')}
+          body={tr('การคาดการณ์และกราฟจะคำนวณใหม่โดยไม่ใช้เลขนี้')}
+          confirmLabel={tr('ลบ')}
           onCancel={() => setDel(null)}
           onConfirm={async () => {
             await hv.db.remove(hv.home.id, del);
             setDel(null);
-            toast('ลบเลขมิเตอร์แล้ว', 'ok');
+            toast(tr('ลบเลขมิเตอร์แล้ว'), 'ok');
           }}
         />
       )}

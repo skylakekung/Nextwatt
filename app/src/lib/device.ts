@@ -4,6 +4,7 @@ import { Browser } from '@capacitor/browser';
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 import { assertImageFits, readImageSize } from './image-size.ts';
+import { tr } from '../i18n.ts';
 
 declare const __APP_VERSION__: string;
 /** From app/package.json, injected at build time by Vite. */
@@ -15,7 +16,7 @@ export function platformName(): string {
 
 /** Resize an image file to a square JPEG data URL (≤ 256 px, for avatars). */
 export async function resizeImage(file: File, size = 256, quality = 0.82): Promise<string> {
-  if (!/^image\/(jpeg|png|webp|heic|heif)$/.test(file.type) && !file.type.startsWith('image/')) throw new Error('ไฟล์ต้องเป็นรูปภาพ');
+  if (!/^image\/(jpeg|png|webp|heic|heif)$/.test(file.type) && !file.type.startsWith('image/')) throw new Error(tr('ไฟล์ต้องเป็นรูปภาพ'));
   // Refuse oversized images from their header, before the browser decodes them
   // (decoding allocates width × height × 4 bytes and can get the web view killed).
   assertImageFits(file.size, await readImageSize(file));
@@ -24,7 +25,7 @@ export async function resizeImage(file: File, size = 256, quality = 0.82): Promi
     const img = await new Promise<HTMLImageElement>((resolve, reject) => {
       const i = new Image();
       i.onload = () => resolve(i);
-      i.onerror = () => reject(new Error('เปิดรูปนี้ไม่ได้ ลองรูปอื่น'));
+      i.onerror = () => reject(new Error(tr('เปิดรูปนี้ไม่ได้ ลองรูปอื่น')));
       i.src = url;
     });
     // Formats the header reader does not know are checked once decoded.
@@ -34,7 +35,7 @@ export async function resizeImage(file: File, size = 256, quality = 0.82): Promi
     canvas.width = size;
     canvas.height = size;
     const ctx = canvas.getContext('2d');
-    if (!ctx) throw new Error('ย่อรูปไม่สำเร็จ');
+    if (!ctx) throw new Error(tr('ย่อรูปไม่สำเร็จ'));
     ctx.drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, size, size);
     let out = canvas.toDataURL('image/jpeg', quality);
     if (out.length > 190_000) out = canvas.toDataURL('image/jpeg', 0.6);
@@ -49,7 +50,7 @@ export async function exportJsonFile(filename: string, data: unknown): Promise<'
   const json = JSON.stringify(data, null, 2);
   if (Capacitor.isNativePlatform()) {
     const r = await Filesystem.writeFile({ path: filename, data: json, directory: Directory.Cache, encoding: Encoding.UTF8 });
-    await Share.share({ title: filename, url: r.uri, dialogTitle: 'บันทึกหรือส่งไฟล์สำรองข้อมูล' });
+    await Share.share({ title: filename, url: r.uri, dialogTitle: tr('บันทึกหรือส่งไฟล์สำรองข้อมูล') });
     return 'shared';
   }
   const blob = new Blob([json], { type: 'application/json' });

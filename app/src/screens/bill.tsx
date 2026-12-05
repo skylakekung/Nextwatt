@@ -11,12 +11,13 @@ import {
   type BillData,
   type HomeData,
 } from '@nextwatt/shared';
-import { baht, baht2, date, dateTimeOf, kwh, monthLong, num, parseNum } from '../format.ts';
+import { baht, baht2, date, dateTimeOf, kwh, monthLong, num, parseNum, yearOf } from '../format.ts';
 import { useApp, useCurrentHome, useToast } from '../state.tsx';
 import { NoTariffData, ReadOnlyNotice, TariffNotice, planLabel } from '../ui/common.tsx';
 import { Banner, Button, ConfirmDialog, Empty, ListRow, Screen, TextInput, TopBar } from '../ui/kit.tsx';
 import { Icon } from '../ui/icons.tsx';
 import { periodForBillMonth, type BillScan } from '../lib/bill-barcode.ts';
+import { tr } from '../i18n.ts';
 
 export function BillBreakdown() {
   const hv = useCurrentHome();
@@ -28,10 +29,10 @@ export function BillBreakdown() {
   const sched = pred.tariff?.schedule;
   return (
     <Screen>
-      <TopBar back="/" title={`ค่าไฟเดือน${monthLong(pred.cycle.end)}`} />
+      <TopBar back="/" title={tr('ค่าไฟเดือน{0}', monthLong(pred.cycle.end))} />
       <div className="between">
-        <span className="sub small">{planLabel(home.data.provider, home.data.tariffPlan)} · {sched?.nameTh ?? 'บ้านอยู่อาศัย'}</span>
-        <Link to="/tariff" style={{ fontSize: 14, padding: '8px 0' }}>เปลี่ยน</Link>
+        <span className="sub small">{planLabel(home.data.provider, home.data.tariffPlan)} · {tr(sched?.nameTh) ?? tr('บ้านอยู่อาศัย')}</span>
+        <Link to="/tariff" style={{ fontSize: 14, padding: '8px 0' }}>{tr('เปลี่ยน')}</Link>
       </div>
       {!app.ref.bundle ? (
         <NoTariffData />
@@ -39,17 +40,17 @@ export function BillBreakdown() {
         <TariffNotice tariff={pred.tariff} />
       )}
       <section className="card gold">
-        <span className="small muted">ค่าไฟโดยประมาณ รอบ {date(pred.cycle.start)} – {date(pred.cycle.end)}</span>
+        <span className="small muted">{tr('ค่าไฟโดยประมาณ รอบ')} {date(pred.cycle.start)} – {date(pred.cycle.end)}</span>
         <span className="big-money num">{b ? baht2(b.total) : '–'}</span>
-        <span className="small sub">รวมค่าบริการ Ft และภาษีแล้ว</span>
+        <span className="small sub">{tr('รวมค่าบริการ Ft และภาษีแล้ว')}</span>
         <div className="divider" />
-        <div className="between"><span className="muted small">หน่วยที่ใช้ (ประมาณ)</span><span className="num" style={{ fontWeight: 600 }}>{kwh(pred.projectedKwh)} kWh</span></div>
+        <div className="between"><span className="muted small">{tr('หน่วยที่ใช้ (ประมาณ)')}</span><span className="num" style={{ fontWeight: 600 }}>{kwh(pred.projectedKwh)} kWh</span></div>
         <div className="between">
-          <span className="muted small">ค่าไฟจริงจากบิล</span>
+          <span className="muted small">{tr('ค่าไฟจริงจากบิล')}</span>
           {actual ? <span style={{ fontWeight: 600 }}>{baht2(actual.data.amount)}</span> : (
             <span className="row small" style={{ gap: 8 }}>
-              <span className="muted">ยังไม่ได้บันทึก</span>
-              {hv.canEdit && <Link to="/bill/new" style={{ fontWeight: 500 }}>บันทึกบิล</Link>}
+              <span className="muted">{tr('ยังไม่ได้บันทึก')}</span>
+              {hv.canEdit && <Link to="/bill/new" style={{ fontWeight: 500 }}>{tr('บันทึกบิล')}</Link>}
             </span>
           )}
         </div>
@@ -57,16 +58,17 @@ export function BillBreakdown() {
       {b && b.plan === 'normal' && sched?.energy.type === 'progressive' && (
         <section className="card" aria-labelledby="tiers">
           <div className="stack tight">
-            <h2 id="tiers" className="section-title">ค่าพลังงานไฟฟ้า อัตราก้าวหน้า</h2>
+            <h2 id="tiers" className="section-title">{tr('ค่าพลังงานไฟฟ้า อัตราก้าวหน้า')}</h2>
             <p className="small muted">
-              หน่วยที่เกิน {sched.energy.tiers.filter((t) => t.upTo !== null).map((t) => num(t.upTo)).join(' และ ')} คิดราคาต่อหน่วยสูงขึ้น
+              
+              {tr('หน่วยที่เกิน')} {sched.energy.tiers.filter((t) => t.upTo !== null).map((t) => num(t.upTo)).join(tr(' และ '))}  {tr('คิดราคาต่อหน่วยสูงขึ้น')}
             </p>
           </div>
           <TierBar tiers={sched.energy.tiers.map((t) => t.upTo)} kwhUsed={b.kwh} />
           {b.tiers.map((t, i) => (
             <div key={i} className="between small">
-              <span className="muted">หน่วยที่ {num(t.from)}{t.to !== null ? `–${num(t.to)}` : ' ขึ้นไป'}</span>
-              <span className="num">{t.kwh > 0 ? `${kwh(t.kwh)} × ฿${t.rate.toFixed(4)}` : 'ยังไม่ถึงขั้นนี้'}</span>
+              <span className="muted">{tr('หน่วยที่')} {num(t.from)}{t.to !== null ? `–${num(t.to)}` : tr(' ขึ้นไป')}</span>
+              <span className="num">{t.kwh > 0 ? tr('{0} × ฿{1}', kwh(t.kwh), t.rate.toFixed(4)) : tr('ยังไม่ถึงขั้นนี้')}</span>
               <span className="num" style={{ minWidth: 80, textAlign: 'right' }}>{baht2(t.amount)}</span>
             </div>
           ))}
@@ -74,33 +76,34 @@ export function BillBreakdown() {
       )}
       {b && b.plan === 'tou' && sched?.energy.type === 'tou' && (
         <section className="card" aria-labelledby="tou">
-          <h2 id="tou" className="section-title">ค่าพลังงานไฟฟ้า อัตรา TOU</h2>
-          <div className="between small"><span className="muted">On-Peak {kwh(b.peakKwh)} × ฿{sched.energy.peakRate.toFixed(4)}</span><span className="num">{baht2((b.peakKwh ?? 0) * sched.energy.peakRate)}</span></div>
-          <div className="between small"><span className="muted">Off-Peak {kwh(b.offPeakKwh)} × ฿{sched.energy.offPeakRate.toFixed(4)}</span><span className="num">{baht2((b.offPeakKwh ?? 0) * sched.energy.offPeakRate)}</span></div>
-          {pred.source === 'appliances' && <p className="hint">สัดส่วน On-Peak ประมาณจากช่วงเวลาที่ใช้เครื่องใช้ไฟฟ้า จดมิเตอร์ TOU ทั้ง 2 ช่องเพื่อความแม่นยำ</p>}
-          <Link to="/tou" style={{ fontSize: 14 }}>ดูช่วงเวลาและอัตรา TOU</Link>
+          <h2 id="tou" className="section-title">{tr('ค่าพลังงานไฟฟ้า อัตรา TOU')}</h2>
+          <div className="between small"><span className="muted">On-Peak {kwh(b.peakKwh)}  {tr('× ฿')}{sched.energy.peakRate.toFixed(4)}</span><span className="num">{baht2((b.peakKwh ?? 0) * sched.energy.peakRate)}</span></div>
+          <div className="between small"><span className="muted">Off-Peak {kwh(b.offPeakKwh)}  {tr('× ฿')}{sched.energy.offPeakRate.toFixed(4)}</span><span className="num">{baht2((b.offPeakKwh ?? 0) * sched.energy.offPeakRate)}</span></div>
+          {pred.source === 'appliances' && <p className="hint">{tr('สัดส่วน On-Peak ประมาณจากช่วงเวลาที่ใช้เครื่องใช้ไฟฟ้า จดมิเตอร์ TOU ทั้ง 2 ช่องเพื่อความแม่นยำ')}</p>}
+          <Link to="/tou" style={{ fontSize: 14 }}>{tr('ดูช่วงเวลาและอัตรา TOU')}</Link>
         </section>
       )}
       {b && (
         <section className="card" aria-labelledby="parts">
-          <h2 id="parts" className="section-title">ค่าไฟประกอบด้วย</h2>
-          <Line label="ค่าพลังงานไฟฟ้า" value={baht2(b.energyCharge)} />
-          <Line label="ค่าบริการรายเดือน" value={baht2(b.serviceCharge)} />
-          <Line label={`ค่า Ft (${num(b.ftRateSatang, 2)} สตางค์ × ${kwh(b.kwh)} หน่วย)`} value={baht2(b.ftCharge)} />
+          <h2 id="parts" className="section-title">{tr('ค่าไฟประกอบด้วย')}</h2>
+          <Line label={tr('ค่าพลังงานไฟฟ้า')} value={baht2(b.energyCharge)} />
+          <Line label={tr('ค่าบริการรายเดือน')} value={baht2(b.serviceCharge)} />
+          <Line label={tr('ค่า Ft ({0} สตางค์ × {1} หน่วย)', num(b.ftRateSatang, 2), kwh(b.kwh))} value={baht2(b.ftCharge)} />
           <div className="divider" />
-          <Line label="รวมก่อนภาษี" value={baht2(b.subtotal)} />
-          <Line label={`ภาษีมูลค่าเพิ่ม ${num(b.vatRate * 100)}%`} value={baht2(b.vat)} />
+          <Line label={tr('รวมก่อนภาษี')} value={baht2(b.subtotal)} />
+          <Line label={tr('ภาษีมูลค่าเพิ่ม {0}%', num(b.vatRate * 100))} value={baht2(b.vat)} />
           <div className="divider" />
-          <div className="between"><strong>รวมทั้งสิ้น</strong><strong className="gold num">{baht2(b.total)}</strong></div>
+          <div className="between"><strong>{tr('รวมทั้งสิ้น')}</strong><strong className="gold num">{baht2(b.total)}</strong></div>
         </section>
       )}
       {b && (
         <p className="hint">
-          อัตรา {b.scheduleCode} มีผลตั้งแต่ {date(b.effectiveFrom, true)} · Ft งวด {date(b.ftPeriod.from, true)}–{date(b.ftPeriod.until, true)} · ข้อมูลดึงเมื่อ {dateTimeOf(app.ref.state.cached?.retrievedAt)}
-          <br />ตัวเลขนี้เป็นการประมาณ ยอดที่ต้องชำระจริงดูจากใบแจ้งค่าไฟ
+          
+          {tr('อัตรา')} {b.scheduleCode}  {tr('มีผลตั้งแต่')} {date(b.effectiveFrom, true)}  {tr('· Ft งวด')} {date(b.ftPeriod.from, true)}–{date(b.ftPeriod.until, true)}  {tr('· ข้อมูลดึงเมื่อ')} {dateTimeOf(app.ref.state.cached?.retrievedAt)}
+          <br />{tr('ตัวเลขนี้เป็นการประมาณ ยอดที่ต้องชำระจริงดูจากใบแจ้งค่าไฟ')}
           {sched && (
             <>
-              <br />แหล่งข้อมูล: <a href={sched.source.url} target="_blank" rel="noreferrer">{sched.source.publisher}</a>
+              <br />{tr('แหล่งข้อมูล:')} <a href={sched.source.url} target="_blank" rel="noreferrer">{tr(sched.source.publisher)}</a>
             </>
           )}
         </p>
@@ -141,19 +144,20 @@ function TierBar({ tiers, kwhUsed }: { tiers: (number | null)[]; kwhUsed: number
 /** What the barcode scan filled in, and what the user still has to check or type. */
 function ScanSummary({ r, meterReadDay, onClose }: { r: BillScan; meterReadDay: number; onClose: () => void }) {
   const got = [
-    r.amount !== null && `ยอดเงิน ${baht2(r.amount)}`,
-    r.kwh !== null && `${num(r.kwh)} หน่วย`,
-    r.period && `รอบบิลเดือน${monthLong(`${r.period.year}-${String(r.period.month).padStart(2, '0')}-01`)} ${r.period.year + 543}`,
+    r.amount !== null && tr('ยอดเงิน {0}', baht2(r.amount)),
+    r.kwh !== null && tr('{0} หน่วย', num(r.kwh)),
+    r.period && tr('รอบบิลเดือน{0} {1}', monthLong(`${r.period.year}-${String(r.period.month).padStart(2, '0')}-01`), yearOf(r.period.year)),
   ].filter(Boolean);
   return (
     <Banner kind="ok" onClose={onClose}>
-      <strong>อ่านจากบาร์โค้ดแล้ว: {got.join(' · ')}</strong>
+      <strong>{tr('อ่านจากบาร์โค้ดแล้ว:')} {got.join(' · ')}</strong>
       <br />
       <span className="small">
-        ตรวจตัวเลขให้ตรงกับใบแจ้งก่อนบันทึก
-        {r.period ? ` · วันที่รอบบิลคิดจากวันจดมิเตอร์ของบ้าน (วันที่ ${meterReadDay}) แก้ได้ถ้าไม่ตรง` : ''}
-        {r.utility === 'other' ? ' · ใบแจ้งแบบนี้อ่านได้เฉพาะยอดเงิน กรอกหน่วยและรอบบิลเอง' : ''}
-        {' · เลขมิเตอร์ ค่า Ft และภาษี ไม่มีในบาร์โค้ด กรอกเองได้ในรายละเอียดเพิ่มเติม'}
+        
+        {tr('ตรวจตัวเลขให้ตรงกับใบแจ้งก่อนบันทึก')}
+        {r.period ? tr(' · วันที่รอบบิลคิดจากวันจดมิเตอร์ของบ้าน (วันที่ {0}) แก้ได้ถ้าไม่ตรง', meterReadDay) : ''}
+        {r.utility === 'other' ? tr(' · ใบแจ้งแบบนี้อ่านได้เฉพาะยอดเงิน กรอกหน่วยและรอบบิลเอง') : ''}
+        {tr(' · เลขมิเตอร์ ค่า Ft และภาษี ไม่มีในบาร์โค้ด กรอกเองได้ในรายละเอียดเพิ่มเติม')}
       </span>
     </Banner>
   );
@@ -201,11 +205,11 @@ export function BillEntry() {
       for (const i of r.error.issues) {
         const k = String(i.path[0]);
         const map: Record<string, string> = { periodStart: 'start', periodEnd: 'end', kwh: 'kwh', amount: 'amount', meterReading: 'meter', peakKwh: 'peak', offPeakKwh: 'off', ftSatang: 'ft', vatAmount: 'vat' };
-        e[map[k] ?? k] = i.code === 'invalid_type' ? 'ใส่เป็นตัวเลข' : i.message;
+        e[map[k] ?? k] = i.code === 'invalid_type' ? tr('ใส่เป็นตัวเลข') : i.message;
       }
     }
-    if (Number.isNaN(data.kwh)) e.kwh = 'ใส่จำนวนหน่วยเป็นตัวเลข';
-    if (Number.isNaN(data.amount)) e.amount = 'ใส่ยอดรวมเป็นตัวเลข';
+    if (Number.isNaN(data.kwh)) e.kwh = tr('ใส่จำนวนหน่วยเป็นตัวเลข');
+    if (Number.isNaN(data.amount)) e.amount = tr('ใส่ยอดรวมเป็นตัวเลข');
     setErrs(e);
     if (Object.values(e).some(Boolean) || !r.success) return;
     setBusy(true);
@@ -216,7 +220,7 @@ export function BillEntry() {
         const dup = hv.inputs.readings.find((x) => x.data.readAt === readAt);
         await hv.db.upsert(hv.home.id, 'reading', { readAt, value: r.data.meterReading, peak: null, offPeak: null, source: 'bill' }, dup?.id);
       }
-      toast('บันทึกบิลแล้ว', 'ok');
+      toast(tr('บันทึกบิลแล้ว'), 'ok');
       nav(-1);
     } finally {
       setBusy(false);
@@ -230,7 +234,7 @@ export function BillEntry() {
       const { scanBill } = await import('../lib/bill-scan.ts');
       const r = await scanBill(file);
       if (r.amount === null && r.kwh === null) {
-        setScan({ busy: false, result: null, error: r.codes ? 'อ่านบาร์โค้ดได้ แต่ไม่ใช่บาร์โค้ดของใบแจ้งค่าไฟ' : 'ไม่พบบาร์โค้ดในรูปนี้' });
+        setScan({ busy: false, result: null, error: r.codes ? tr('อ่านบาร์โค้ดได้ แต่ไม่ใช่บาร์โค้ดของใบแจ้งค่าไฟ') : tr('ไม่พบบาร์โค้ดในรูปนี้') });
         return;
       }
       const period = r.period ? periodForBillMonth(r.period.year, r.period.month, hv.home.data.meterReadDay) : null;
@@ -243,15 +247,15 @@ export function BillEntry() {
       setErrs({});
       setScan({ busy: false, result: r, error: null });
     } catch (e) {
-      setScan({ busy: false, result: null, error: e instanceof Error && e.message ? e.message : 'อ่านรูปนี้ไม่ได้ ลองถ่ายใหม่' });
+      setScan({ busy: false, result: null, error: e instanceof Error && e.message ? e.message : tr('อ่านรูปนี้ไม่ได้ ลองถ่ายใหม่') });
     }
   };
 
   const bills = [...hv.inputs.bills].sort((a, b) => (a.data.periodEnd < b.data.periodEnd ? 1 : -1));
   return (
     <Screen>
-      <TopBar back title={existing ? 'แก้ไขบิลค่าไฟ' : 'บันทึกบิลค่าไฟ'} />
-      <p className="lead">ใช้เทียบกับค่าประมาณ ให้ตัวเลขเดือนถัดไปแม่นขึ้น</p>
+      <TopBar back title={existing ? tr('แก้ไขบิลค่าไฟ') : tr('บันทึกบิลค่าไฟ')} />
+      <p className="lead">{tr('ใช้เทียบกับค่าประมาณ ให้ตัวเลขเดือนถัดไปแม่นขึ้น')}</p>
       {!hv.canEdit ? (
         <ReadOnlyNotice />
       ) : (
@@ -268,58 +272,55 @@ export function BillEntry() {
             }}
           />
           <button type="button" className="link-card" disabled={scan.busy} aria-busy={scan.busy} onClick={() => fileRef.current?.click()}>
-            <Icon name="camera" size={20} color="var(--accent)" />
-            <span className="grow stack tight" style={{ gap: 2, textAlign: 'left' }}>
-              <span>{scan.busy ? 'กำลังอ่านบาร์โค้ด…' : 'สแกนบาร์โค้ดใบแจ้งค่าไฟ'}</span>
-              <span className="tiny muted">ถ่ายหรือเลือกรูปให้เห็นบาร์โค้ด อ่านในเครื่อง ไม่ส่งรูปออกไป</span>
-            </span>
+            <Icon name="scan" size={22} color="var(--accent)" />
+            <span className="grow">{scan.busy ? tr('กำลังอ่านบาร์โค้ด…') : tr('สแกนบาร์โค้ดใบแจ้งค่าไฟ')}</span>
           </button>
           {scan.error && (
             <Banner kind="warn" onClose={() => setScan({ ...scan, error: null })}>
               <strong>{scan.error}</strong>
               <br />
-              <span className="small">ถ่ายให้เห็นบาร์โค้ดด้านล่างของใบแจ้งทั้งแท่ง ชัด ไม่เอียงมาก แล้วลองอีกครั้ง หรือกรอกเองด้านล่าง</span>
+              <span className="small">{tr('ถ่ายให้เห็นบาร์โค้ดด้านล่างของใบแจ้งทั้งแท่ง ชัด ไม่เอียงมาก แล้วลองอีกครั้ง หรือกรอกเองด้านล่าง')}</span>
             </Banner>
           )}
           {scan.result && <ScanSummary r={scan.result} meterReadDay={hv.home.data.meterReadDay} onClose={() => setScan({ ...scan, result: null })} />}
           <fieldset className="card" style={{ margin: 0 }}>
-            <legend className="sr-only">รอบบิล</legend>
-            <span className="section-title">รอบบิล</span>
+            <legend className="sr-only">{tr('รอบบิล')}</legend>
+            <span className="section-title">{tr('รอบบิล')}</span>
             <div className="date-range">
-              <div className="grow"><TextInput label="ตั้งแต่" type="date" value={f.start} onChange={set('start')} error={errs.start} /></div>
-              <div className="grow"><TextInput label="ถึง" type="date" value={f.end} onChange={set('end')} error={errs.end} /></div>
+              <div className="grow"><TextInput label={tr('ตั้งแต่')} type="date" value={f.start} onChange={set('start')} error={errs.start} /></div>
+              <div className="grow"><TextInput label={tr('ถึง')} type="date" value={f.end} onChange={set('end')} error={errs.end} /></div>
             </div>
           </fieldset>
-          <TextInput label="หน่วยที่ใช้ (kWh)" inputMode="decimal" placeholder="ดูจากช่อง จำนวนหน่วย" value={f.kwh} onChange={set('kwh')} error={errs.kwh} suffix="kWh" />
-          <TextInput label="ยอดรวมที่ต้องชำระ (บาท)" inputMode="decimal" placeholder="รวมภาษีแล้ว" value={f.amount} onChange={set('amount')} error={errs.amount} prefix="฿" />
+          <TextInput label={tr('หน่วยที่ใช้ (kWh)')} inputMode="decimal" placeholder={tr('ดูจากช่อง จำนวนหน่วย')} value={f.kwh} onChange={set('kwh')} error={errs.kwh} suffix="kWh" />
+          <TextInput label={tr('ยอดรวมที่ต้องชำระ (บาท)')} inputMode="decimal" placeholder={tr('รวมภาษีแล้ว')} value={f.amount} onChange={set('amount')} error={errs.amount} prefix={tr('฿')} />
           <button type="button" className="link-card" aria-expanded={more} onClick={() => setMore(!more)}>
-            <span className="grow small">รายละเอียดเพิ่มเติม (ไม่บังคับ: เลขมิเตอร์ ค่า Ft ภาษี)</span>
+            <span className="grow small">{tr('รายละเอียดเพิ่มเติม (ไม่บังคับ)')}</span>
             <Icon name="chevronDown" size={20} color="#C4D6D2" />
           </button>
           {more && (
             <div className="stack">
-              <TextInput label="เลขอ่านครั้งหลัง (เลขมิเตอร์)" inputMode="numeric" value={f.meter} onChange={set('meter')} error={errs.meter} hint="บันทึกเป็นเลขมิเตอร์ ณ วันสิ้นรอบด้วย ใช้เป็นจุดเริ่มรอบถัดไป" />
+              <TextInput label={tr('เลขอ่านครั้งหลัง (เลขมิเตอร์)')} inputMode="numeric" value={f.meter} onChange={set('meter')} error={errs.meter} hint={tr('บันทึกเป็นเลขมิเตอร์ ณ วันสิ้นรอบด้วย ใช้เป็นจุดเริ่มรอบถัดไป')} />
               {isTou && (
                 <div className="row" style={{ alignItems: 'flex-start' }}>
-                  <div className="grow"><TextInput label="หน่วย On-Peak" inputMode="decimal" value={f.peak} onChange={set('peak')} error={errs.peak} /></div>
-                  <div className="grow"><TextInput label="หน่วย Off-Peak" inputMode="decimal" value={f.off} onChange={set('off')} error={errs.off} /></div>
+                  <div className="grow"><TextInput label={tr('หน่วย On-Peak')} inputMode="decimal" value={f.peak} onChange={set('peak')} error={errs.peak} /></div>
+                  <div className="grow"><TextInput label={tr('หน่วย Off-Peak')} inputMode="decimal" value={f.off} onChange={set('off')} error={errs.off} /></div>
                 </div>
               )}
               <div className="row" style={{ alignItems: 'flex-start' }}>
-                <div className="grow"><TextInput label="ค่า Ft (สตางค์/หน่วย)" inputMode="decimal" value={f.ft} onChange={set('ft')} error={errs.ft} /></div>
-                <div className="grow"><TextInput label="ภาษีมูลค่าเพิ่ม (บาท)" inputMode="decimal" value={f.vat} onChange={set('vat')} error={errs.vat} /></div>
+                <div className="grow"><TextInput label={tr('ค่า Ft (สตางค์/หน่วย)')} inputMode="decimal" value={f.ft} onChange={set('ft')} error={errs.ft} /></div>
+                <div className="grow"><TextInput label={tr('ภาษีมูลค่าเพิ่ม (บาท)')} inputMode="decimal" value={f.vat} onChange={set('vat')} error={errs.vat} /></div>
               </div>
             </div>
           )}
-          <Button onClick={() => void save()} busy={busy}>{existing ? 'บันทึกการแก้ไข' : 'บันทึกบิล'}</Button>
+          <Button onClick={() => void save()} busy={busy}>{existing ? tr('บันทึกการแก้ไข') : tr('บันทึกบิล')}</Button>
           {existing && (
-            <Button kind="danger-outline" icon="delete" onClick={() => setConfirmDel(existing.id)}>ลบบิลนี้</Button>
+            <Button kind="danger-outline" icon="delete" onClick={() => setConfirmDel(existing.id)}>{tr('ลบบิลนี้')}</Button>
           )}
         </>
       )}
       {bills.length > 0 && (
         <section className="stack" aria-labelledby="bill-list" style={{ marginTop: 8 }}>
-          <h2 id="bill-list" className="section-title">บิลที่บันทึกไว้</h2>
+          <h2 id="bill-list" className="section-title">{tr('บิลที่บันทึกไว้')}</h2>
           <div className="card list">
             {bills.map((b) => (
               <ListRow
@@ -336,14 +337,14 @@ export function BillEntry() {
       )}
       {confirmDel && (
         <ConfirmDialog
-          title="ลบบิลนี้?"
-          body="บิลนี้จะถูกลบจากประวัติและไม่ใช้ปรับค่าประมาณอีก เลขมิเตอร์ที่บันทึกจากบิลยังอยู่"
-          confirmLabel="ลบบิล"
+          title={tr('ลบบิลนี้?')}
+          body={tr('บิลนี้จะถูกลบจากประวัติและไม่ใช้ปรับค่าประมาณอีก เลขมิเตอร์ที่บันทึกจากบิลยังอยู่')}
+          confirmLabel={tr('ลบบิล')}
           onCancel={() => setConfirmDel(null)}
           onConfirm={async () => {
             await hv.db.remove(hv.home.id, confirmDel);
             setConfirmDel(null);
-            toast('ลบบิลแล้ว', 'ok');
+            toast(tr('ลบบิลแล้ว'), 'ok');
             nav('/bill/new', { replace: true });
           }}
         />
@@ -381,33 +382,33 @@ export function TariffSetup() {
   );
   return (
     <Screen>
-      <TopBar back title="อัตราค่าไฟ" />
-      <p className="lead">เลือกให้ตรงกับใบแจ้งค่าไฟของ “{hv.home.data.name}” เพื่อให้ค่าประมาณใกล้กับบิลจริง</p>
-      {ro && <Banner icon="lock">เฉพาะเจ้าของบ้านเปลี่ยนอัตราค่าไฟได้</Banner>}
-      <div role="radiogroup" aria-label="ผู้ให้บริการไฟฟ้า" className="stack" style={{ gap: 8 }}>
-        <span className="small sub">ผู้ให้บริการไฟฟ้า</span>
-        {radio(d.provider === 'MEA', () => setD({ ...d, provider: 'MEA' }), PROVIDER_FULL_TH.MEA, 'กรุงเทพฯ นนทบุรี สมุทรปราการ')}
-        {radio(d.provider === 'PEA', () => setD({ ...d, provider: 'PEA' }), PROVIDER_FULL_TH.PEA, 'จังหวัดอื่นทั้งหมด')}
+      <TopBar back title={tr('อัตราค่าไฟ')} />
+      <p className="lead">{tr('เลือกให้ตรงกับใบแจ้งค่าไฟของ “')}{hv.home.data.name}{tr('” เพื่อให้ค่าประมาณใกล้กับบิลจริง')}</p>
+      {ro && <Banner icon="lock">{tr('เฉพาะเจ้าของบ้านเปลี่ยนอัตราค่าไฟได้')}</Banner>}
+      <div role="radiogroup" aria-label={tr('ผู้ให้บริการไฟฟ้า')} className="stack" style={{ gap: 8 }}>
+        <span className="small sub">{tr('ผู้ให้บริการไฟฟ้า')}</span>
+        {radio(d.provider === 'MEA', () => setD({ ...d, provider: 'MEA' }), tr(PROVIDER_FULL_TH.MEA), tr('กรุงเทพฯ นนทบุรี สมุทรปราการ'))}
+        {radio(d.provider === 'PEA', () => setD({ ...d, provider: 'PEA' }), tr(PROVIDER_FULL_TH.PEA), tr('จังหวัดอื่นทั้งหมด'))}
       </div>
-      <div role="radiogroup" aria-label="ประเภทผู้ใช้ไฟ" className="stack" style={{ gap: 8 }}>
-        <span className="small sub">ประเภทผู้ใช้ไฟ</span>
-        {radio(d.tariffPlan === 'normal', () => setD({ ...d, tariffPlan: 'normal' }), 'บ้านอยู่อาศัย อัตราปกติ', 'อัตราก้าวหน้า ยิ่งใช้มาก หน่วยละแพงขึ้น')}
-        {radio(d.tariffPlan === 'tou', () => setD({ ...d, tariffPlan: 'tou' }), 'บ้านอยู่อาศัย อัตรา TOU', 'ราคาต่างกันตามช่วงเวลา ใช้กับมิเตอร์ TOU')}
-        <Link to="/tou" style={{ fontSize: 14, padding: '6px 0' }}>ดูช่วงเวลาและอัตรา TOU</Link>
+      <div role="radiogroup" aria-label={tr('ประเภทผู้ใช้ไฟ')} className="stack" style={{ gap: 8 }}>
+        <span className="small sub">{tr('ประเภทผู้ใช้ไฟ')}</span>
+        {radio(d.tariffPlan === 'normal', () => setD({ ...d, tariffPlan: 'normal' }), tr('บ้านอยู่อาศัย อัตราปกติ'), tr('อัตราก้าวหน้า ยิ่งใช้มาก หน่วยละแพงขึ้น'))}
+        {radio(d.tariffPlan === 'tou', () => setD({ ...d, tariffPlan: 'tou' }), tr('บ้านอยู่อาศัย อัตรา TOU'), tr('ราคาต่างกันตามช่วงเวลา ใช้กับมิเตอร์ TOU'))}
+        <Link to="/tou" style={{ fontSize: 14, padding: '6px 0' }}>{tr('ดูช่วงเวลาและอัตรา TOU')}</Link>
       </div>
       {d.tariffPlan === 'normal' && (
-        <div role="radiogroup" aria-label="ขนาดมิเตอร์" className="stack" style={{ gap: 8 }}>
-          <span className="small sub">ขนาดมิเตอร์ (ดูบนใบแจ้งค่าไฟ)</span>
-          {radio(d.meterClass === 'standard', () => setD({ ...d, meterClass: 'standard' }), 'เกิน 5 แอมป์ (ส่วนใหญ่)', `${d.provider === 'MEA' ? 'กฟน. ประเภท 1.2' : 'กฟภ. ประเภท 1.1.2'} ใช้เกิน 150 หน่วยต่อเดือน`)}
-          {radio(d.meterClass === 'small', () => setD({ ...d, meterClass: 'small' }), 'ไม่เกิน 5 แอมป์', `${d.provider === 'MEA' ? 'กฟน. ประเภท 1.1' : 'กฟภ. ประเภท 1.1.1'} ใช้ไม่เกิน 150 หน่วยต่อเดือน`)}
+        <div role="radiogroup" aria-label={tr('ขนาดมิเตอร์')} className="stack" style={{ gap: 8 }}>
+          <span className="small sub">{tr('ขนาดมิเตอร์ (ดูบนใบแจ้งค่าไฟ)')}</span>
+          {radio(d.meterClass === 'standard', () => setD({ ...d, meterClass: 'standard' }), tr('เกิน 5 แอมป์ (ส่วนใหญ่)'), tr('{0} ใช้เกิน 150 หน่วยต่อเดือน', d.provider === 'MEA' ? tr('กฟน. ประเภท 1.2') : tr('กฟภ. ประเภท 1.1.2')))}
+          {radio(d.meterClass === 'small', () => setD({ ...d, meterClass: 'small' }), tr('ไม่เกิน 5 แอมป์'), tr('{0} ใช้ไม่เกิน 150 หน่วยต่อเดือน', d.provider === 'MEA' ? tr('กฟน. ประเภท 1.1') : tr('กฟภ. ประเภท 1.1.1')))}
         </div>
       )}
       {!app.ref.bundle ? <NoTariffData /> : resolved ? (
-        <section className="card compact" aria-label="ข้อมูลอัตรา">
-          <div className="between small"><span className="muted">ตารางอัตรา {resolved.schedule.code} มีผลตั้งแต่</span><span>{date(resolved.schedule.effectiveFrom, true)}</span></div>
-          <div className="between small"><span className="muted">ค่า Ft งวด {date(resolved.ft.from, true)}–{date(resolved.ft.until, true)}</span><span>{num(resolved.ft.satangPerKwh, 2)} สตางค์/หน่วย</span></div>
-          <div className="between small"><span className="muted">ภาษีมูลค่าเพิ่ม</span><span>{num(resolved.vat.rate * 100)}%</span></div>
-          <p className="hint">อัปเดตให้อัตโนมัติเมื่อมีประกาศอัตราใหม่และเชื่อมต่ออินเทอร์เน็ต · แหล่งข้อมูล: <a href={resolved.schedule.source.url} target="_blank" rel="noreferrer">{resolved.schedule.source.publisher}</a></p>
+        <section className="card compact" aria-label={tr('ข้อมูลอัตรา')}>
+          <div className="between small"><span className="muted">{tr('ตารางอัตรา')} {resolved.schedule.code}  {tr('มีผลตั้งแต่')}</span><span>{date(resolved.schedule.effectiveFrom, true)}</span></div>
+          <div className="between small"><span className="muted">{tr('ค่า Ft งวด')} {date(resolved.ft.from, true)}–{date(resolved.ft.until, true)}</span><span>{num(resolved.ft.satangPerKwh, 2)}  {tr('สตางค์/หน่วย')}</span></div>
+          <div className="between small"><span className="muted">{tr('ภาษีมูลค่าเพิ่ม')}</span><span>{num(resolved.vat.rate * 100)}%</span></div>
+          <p className="hint">{tr('อัปเดตให้อัตโนมัติเมื่อมีประกาศอัตราใหม่และเชื่อมต่ออินเทอร์เน็ต · แหล่งข้อมูล:')} <a href={resolved.schedule.source.url} target="_blank" rel="noreferrer">{tr(resolved.schedule.source.publisher)}</a></p>
         </section>
       ) : null}
       <TariffNotice tariff={resolved} showAlways />
@@ -418,14 +419,15 @@ export function TariffSetup() {
             setBusy(true);
             try {
               await hv.db.updateHome(hv.home.id, d);
-              toast('บันทึกอัตราค่าไฟแล้ว', 'ok');
+              toast(tr('บันทึกอัตราค่าไฟแล้ว'), 'ok');
               nav(-1);
             } finally {
               setBusy(false);
             }
           }}
         >
-          บันทึก
+          
+          {tr('บันทึก')}
         </Button>
       )}
     </Screen>
@@ -453,15 +455,15 @@ export function TouDetails() {
   const w = bundle?.touWindow;
   return (
     <Screen>
-      <TopBar back title="อัตรา TOU" />
-      <p className="lead">ราคาต่อหน่วยขึ้นกับช่วงเวลาที่ใช้ ใช้ได้เฉพาะบ้านที่ติดมิเตอร์ TOU ของการไฟฟ้า</p>
+      <TopBar back title={tr('อัตรา TOU')} />
+      <p className="lead">{tr('ราคาต่อหน่วยขึ้นกับช่วงเวลาที่ใช้ ใช้ได้เฉพาะบ้านที่ติดมิเตอร์ TOU ของการไฟฟ้า')}</p>
       {!bundle && <NoTariffData />}
       <section className="card" aria-labelledby="week">
-        <h2 id="week" className="section-title">ช่วงเวลาในหนึ่งสัปดาห์</h2>
+        <h2 id="week" className="section-title">{tr('ช่วงเวลาในหนึ่งสัปดาห์')}</h2>
         {[
-          { label: 'จ.–ศ.', peak: true },
-          { label: 'ส.–อา.', peak: false },
-          { label: 'วันหยุด', peak: false },
+          { label: tr('จ.–ศ.'), peak: true },
+          { label: tr('ส.–อา.'), peak: false },
+          { label: tr('วันหยุด'), peak: false },
         ].map((r) => (
           <div key={r.label} className="row" style={{ gap: 10 }}>
             <span className="tiny muted" style={{ width: 48 }}>{r.label}</span>
@@ -480,37 +482,38 @@ export function TouDetails() {
         ))}
         <div className="row tiny muted" style={{ paddingLeft: 58, justifyContent: 'space-between' }} aria-hidden><span>00:00</span><span>09:00</span><span>22:00</span></div>
         <div className="legend"><span><i style={{ background: 'var(--accent)' }} />On-Peak</span><span><i style={{ background: 'rgba(214,228,225,0.45)' }} />Off-Peak</span></div>
-        <div className="between small"><span>On-Peak จันทร์ถึงศุกร์ {w ? `${String(w.peakStartHour).padStart(2, '0')}:00–${w.peakEndHour}:00` : '09:00–22:00'}</span><strong className="num">{e?.type === 'tou' ? `฿${e.peakRate.toFixed(4)}` : '–'}</strong></div>
-        <div className="between small"><span>Off-Peak ช่วงเวลาอื่น เสาร์ อาทิตย์ และวันหยุดราชการทั้งวัน</span><strong className="num">{e?.type === 'tou' ? `฿${e.offPeakRate.toFixed(4)}` : '–'}</strong></div>
-        <p className="hint">ต่อหน่วย ก่อน Ft และภาษี · ค่าบริการ {tou ? baht2(tou.schedule.serviceCharge) : '–'}/เดือน · แอปไม่นับวันหยุดราชการในค่าประมาณ (นับเป็นวันธรรมดา)</p>
+        <div className="between small"><span>{tr('On-Peak จันทร์ถึงศุกร์')} {w ? `${String(w.peakStartHour).padStart(2, '0')}:00–${w.peakEndHour}:00` : '09:00–22:00'}</span><strong className="num">{e?.type === 'tou' ? tr('฿{0}', e.peakRate.toFixed(4)) : '–'}</strong></div>
+        <div className="between small"><span>{tr('Off-Peak ช่วงเวลาอื่น เสาร์ อาทิตย์ และวันหยุดราชการทั้งวัน')}</span><strong className="num">{e?.type === 'tou' ? tr('฿{0}', e.offPeakRate.toFixed(4)) : '–'}</strong></div>
+        <p className="hint">{tr('ต่อหน่วย ก่อน Ft และภาษี · ค่าบริการ')} {tou ? baht2(tou.schedule.serviceCharge) : '–'}{tr('/เดือน · แอปไม่นับวันหยุดราชการในค่าประมาณ (นับเป็นวันธรรมดา)')}</p>
       </section>
       <section className="card" aria-labelledby="app-does">
-        <h2 id="app-does" className="section-title">เมื่อใช้อัตรา TOU แอปจะ</h2>
+        <h2 id="app-does" className="section-title">{tr('เมื่อใช้อัตรา TOU แอปจะ')}</h2>
         <ul className="stack tight small sub" style={{ margin: 0, paddingLeft: 20, lineHeight: 1.6 }}>
-          <li>ถามเลขมิเตอร์ 2 ช่อง On-Peak และ Off-Peak</li>
-          <li>ถามช่วงเวลาที่ใช้เครื่องใช้ไฟฟ้า กลางวันหรือกลางคืน</li>
-          <li>แยกค่าไฟในบิลเป็น On-Peak และ Off-Peak แทนขั้นอัตราก้าวหน้า</li>
-          <li>แนะนำให้ย้ายการใช้เครื่องที่กินไฟมากไปช่วง Off-Peak</li>
+          <li>{tr('ถามเลขมิเตอร์ 2 ช่อง On-Peak และ Off-Peak')}</li>
+          <li>{tr('ถามช่วงเวลาที่ใช้เครื่องใช้ไฟฟ้า กลางวันหรือกลางคืน')}</li>
+          <li>{tr('แยกค่าไฟในบิลเป็น On-Peak และ Off-Peak แทนขั้นอัตราก้าวหน้า')}</li>
+          <li>{tr('แนะนำให้ย้ายการใช้เครื่องที่กินไฟมากไปช่วง Off-Peak')}</li>
         </ul>
       </section>
       <section className="card compact" aria-labelledby="compare">
-        <h2 id="compare" className="section-title">{isTou ? 'ถ้าบ้านนี้ใช้อัตราปกติ' : 'ถ้าบ้านนี้ใช้อัตรา TOU'}</h2>
+        <h2 id="compare" className="section-title">{isTou ? tr('ถ้าบ้านนี้ใช้อัตราปกติ') : tr('ถ้าบ้านนี้ใช้อัตรา TOU')}</h2>
         <p className="small sub">
           {diff === null
-            ? 'ยังเทียบไม่ได้ ต้องมีข้อมูลการใช้ไฟและอัตราค่าไฟก่อน'
-            : `จากการใช้ไฟที่คาดการณ์รอบนี้ (${kwh(p.projectedKwh)} kWh) ค่าไฟจะ${diff > 0 ? 'แพงกว่า' : 'ถูกกว่า'} ${baht(Math.abs(diff))}`}
+            ? tr('ยังเทียบไม่ได้ ต้องมีข้อมูลการใช้ไฟและอัตราค่าไฟก่อน')
+            : tr('จากการใช้ไฟที่คาดการณ์รอบนี้ ({0} kWh) ค่าไฟจะ{1} {2}', kwh(p.projectedKwh), diff > 0 ? tr('แพงกว่า') : tr('ถูกกว่า'), baht(Math.abs(diff)))}
         </p>
-        <p className="hint">การเปลี่ยนประเภทมิเตอร์ต้องติดต่อการไฟฟ้า</p>
+        <p className="hint">{tr('การเปลี่ยนประเภทมิเตอร์ต้องติดต่อการไฟฟ้า')}</p>
       </section>
       {hv.isOwner && !isTou && (
         <Button
           onClick={async () => {
             await hv.db.updateHome(hv.home.id, { ...hv.home.data, tariffPlan: 'tou' });
-            toast('ใช้อัตรา TOU กับบ้านนี้แล้ว', 'ok');
+            toast(tr('ใช้อัตรา TOU กับบ้านนี้แล้ว'), 'ok');
             nav(-1);
           }}
         >
-          ใช้อัตรา TOU กับบ้านนี้
+          
+          {tr('ใช้อัตรา TOU กับบ้านนี้')}
         </Button>
       )}
     </Screen>

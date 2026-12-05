@@ -5,6 +5,7 @@ import { date } from '../format.ts';
 import { useApp } from '../state.tsx';
 import { openExternal } from '../lib/device.ts';
 import { Banner, Screen, TopBar } from '../ui/kit.tsx';
+import { LANG, tr } from '../i18n.ts';
 
 export function Legal() {
   const { doc } = useParams();
@@ -13,11 +14,12 @@ export function Legal() {
   if (!d) return <Navigate to="/" replace />;
   return (
     <Screen label={d.title}>
-      <TopBar back title={doc === 'terms' ? 'ข้อกำหนดการใช้งาน' : 'นโยบายความเป็นส่วนตัว'} />
-      <article className="legal">
+      <TopBar back title={doc === 'terms' ? tr('ข้อกำหนดการใช้งาน') : tr('นโยบายความเป็นส่วนตัว')} />
+      <article className="legal" lang="th">
         <h1 style={{ fontSize: 22, margin: 0 }}>{d.title}</h1>
-        <p className="tiny muted">ฉบับ {d.version} · มีผลตั้งแต่ {date(d.effectiveDate)}</p>
-        <Banner kind="warn">{DRAFT_NOTICE}</Banner>
+        <p className="tiny muted">{tr('ฉบับ')} {d.version}  {tr('· มีผลตั้งแต่')} {date(d.effectiveDate)}</p>
+        <Banner kind="warn">{tr(DRAFT_NOTICE)}</Banner>
+        {LANG === 'en' && <p className="small muted" lang="en">This document is in Thai only for now. The Thai text is the one that applies.</p>}
         {d.intro && <p>{d.intro}</p>}
         {d.sections.map((s) => (
           <section key={s.heading}>
@@ -26,7 +28,7 @@ export function Legal() {
           </section>
         ))}
       </article>
-      <button type="button" className="text-btn" onClick={() => void openExternal(`${app.api.opts.baseUrl}/legal/${doc}`)}>เปิดฉบับบนเว็บ</button>
+      <button type="button" className="text-btn" onClick={() => void openExternal(`${app.api.opts.baseUrl}/legal/${doc}`)}>{tr('เปิดฉบับบนเว็บ')}</button>
     </Screen>
   );
 }

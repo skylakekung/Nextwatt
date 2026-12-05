@@ -5,6 +5,7 @@
 import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import type { LocalDb } from '../data/local-db.ts';
+import { tr } from '../i18n.ts';
 
 export async function ensureNotificationPermission(): Promise<boolean> {
   if (!Capacitor.isNativePlatform()) return true;
@@ -44,7 +45,7 @@ export function planReminders(db: LocalDb, now = Date.now()): ReminderPlan[] {
     const day = Math.floor((at + 7 * 3600_000) / 86400_000);
     at = day * 86400_000 + 2 * 3600_000;
     if (at <= now) at = (Math.floor((now + 7 * 3600_000) / 86400_000) + 1) * 86400_000 + 2 * 3600_000;
-    out.push({ id: idFor(h.id), homeId: h.id, at: new Date(at), title: 'ถึงเวลาจดเลขมิเตอร์', body: `${h.data.name}: จดเลขมิเตอร์ให้การคาดการณ์ค่าไฟแม่นขึ้น` });
+    out.push({ id: idFor(h.id), homeId: h.id, at: new Date(at), title: tr('ถึงเวลาจดเลขมิเตอร์'), body: tr('{0}: จดเลขมิเตอร์ให้การคาดการณ์ค่าไฟแม่นขึ้น', h.data.name) });
   }
   return out;
 }

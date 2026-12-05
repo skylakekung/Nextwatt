@@ -11,6 +11,7 @@
 import type { TariffBundle } from '@nextwatt/shared';
 import { getJson, setJson, type KVStore } from '../lib/kv.ts';
 import type { Api } from '../lib/api.ts';
+import { tr } from '../i18n.ts';
 
 export interface CachedTariffs {
   bundle: TariffBundle;
@@ -84,7 +85,7 @@ export class ReferenceData {
           this.set({ cached: next, refreshing: false, lastError: null });
           return 'unchanged' as const;
         }
-        if (!res.body?.bundle || res.body.bundle.schemaVersion !== 1) throw new Error('รูปแบบข้อมูลอัตราค่าไฟไม่รองรับ อัปเดตแอปเป็นเวอร์ชันล่าสุด');
+        if (!res.body?.bundle || res.body.bundle.schemaVersion !== 1) throw new Error(tr('รูปแบบข้อมูลอัตราค่าไฟไม่รองรับ อัปเดตแอปเป็นเวอร์ชันล่าสุด'));
         const next: CachedTariffs = { bundle: res.body.bundle, etag: res.headers.get('etag'), retrievedAt: now, servedAt: res.body.servedAt ?? null };
         await setJson(this.kv, KEY, next);
         this.set({ cached: next, refreshing: false, lastError: null });
