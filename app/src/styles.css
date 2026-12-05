@@ -26,6 +26,9 @@
   -webkit-tap-highlight-color: transparent;
 }
 * { box-sizing: border-box; }
+/* Fieldsets default to min-width: min-content and refuse to shrink, pushing
+   forms wider than the screen; let them size like a normal block. */
+fieldset { min-width: 0; min-inline-size: 0; }
 html, body { margin: 0; min-height: 100%; background: #03292a; }
 body { overscroll-behavior: none; }
 #root { min-height: 100dvh; }
