@@ -93,3 +93,7 @@ See [docs/BUILD.md](docs/BUILD.md) for the dev `.env`, production deployment, an
 * [Tariffs](docs/TARIFFS.md)
 * [Build & deploy](docs/BUILD.md)
 * [Known limitations](docs/LIMITATIONS.md)
+
+
+## A little note
+This project was assisted by AI.
