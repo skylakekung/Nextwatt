@@ -14,6 +14,7 @@ over SMTP with nodemailer (`server/src/mail`). There is no SMS anywhere.
 | `SMTP_REQUIRE_TLS` | `true` | with `SMTP_SECURE=false`, refuse to send unless STARTTLS succeeds. **Must be true in production** (the server refuses to start otherwise). |
 | `SMTP_USER` / `SMTP_PASS` | `no-reply@example.com` / *(secret)* | SMTP AUTH; leave empty only for a local sink |
 | `SMTP_TLS_REJECT_UNAUTHORIZED` | `true` | verify the server certificate |
+| `SMTP_TLS_SERVERNAME` | `mx.example.com` | optional: when `SMTP_HOST` is an address (e.g. `127.0.0.1`), the name the certificate is verified against and sent as SNI |
 | `MAIL_FROM` | `"NEXTWATT <no-reply@example.com>"` | |
 | `SUPPORT_EMAIL` | `support@example.com` | receives contact/problem reports |
 | `PUBLIC_BASE_URL` | `https://api.example.com` | used to build reset/invite links |
@@ -29,6 +30,21 @@ Nothing is hard-coded and no credentials are in the repository.
    sending domain, otherwise codes may land in spam.
 4. Check the connection: the API verifies SMTP at start-up and logs
    `SMTP ready (host:port)`; a failure is logged but does not stop the API.
+
+## Stalwart on the same machine
+Run the API next to Stalwart and connect over loopback, keeping full
+certificate verification:
+
+```
+SMTP_HOST=127.0.0.1
+SMTP_TLS_SERVERNAME=mx.example.com   # the name on Stalwart's certificate
+SMTP_PORT=465
+SMTP_SECURE=true
+```
+
+Traffic never leaves the machine, no public DNS record is needed for sending,
+and Stalwart's ports can stay closed to the internet. The certificate must still
+be valid for that name (e.g. issued by Stalwart's ACME via a DNS challenge).
 
 ## Failure behaviour
 * If the SMTP server refuses or is unreachable, the request fails with

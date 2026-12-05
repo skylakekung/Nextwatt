@@ -32,6 +32,9 @@ const schema = z.object({
   SMTP_USER: z.string().optional(),
   SMTP_PASS: z.string().optional(),
   SMTP_TLS_REJECT_UNAUTHORIZED: bool.default(true),
+  /** Name to verify the SMTP server's TLS certificate against (and send as SNI)
+   *  when SMTP_HOST is an address, e.g. 127.0.0.1 for a Stalwart on the same machine. */
+  SMTP_TLS_SERVERNAME: z.string().min(1).optional(),
   MAIL_FROM: z.string().min(3),
   SUPPORT_EMAIL: z.email(),
 

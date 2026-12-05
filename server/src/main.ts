@@ -22,7 +22,7 @@ await migrate(db, (m) => console.log(m));
 const crypto = new FieldCrypto(config.dataKeys, config.DATA_ACTIVE_KEY_ID, config.blindIndexKey);
 const mailer = createSmtpMailer(config);
 mailer.verify().then(
-  () => console.log(`SMTP ready (${config.SMTP_HOST}:${config.SMTP_PORT})`),
+  () => console.log(`SMTP ready (${config.SMTP_HOST}:${config.SMTP_PORT}${config.SMTP_TLS_SERVERNAME ? `, TLS name ${config.SMTP_TLS_SERVERNAME}` : ""})`),
   (e) => console.error(`SMTP check failed: ${(e as Error).message} — emails will fail until this is fixed`),
 );
 
