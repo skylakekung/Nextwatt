@@ -4,7 +4,9 @@ import { Browser } from '@capacitor/browser';
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 
-export const APP_VERSION = '0.1.0';
+declare const __APP_VERSION__: string;
+/** From app/package.json, injected at build time by Vite. */
+export const APP_VERSION = __APP_VERSION__;
 
 export function platformName(): string {
   return Capacitor.getPlatform();

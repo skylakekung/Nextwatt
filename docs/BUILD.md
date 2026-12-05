@@ -118,6 +118,17 @@ Mac and attaches the `.ipa` to the run under *Artifacts* (kept 30 days).
 variable `VITE_API_URL`, defaulting to `https://nextwatt.iamddy.fyi`.
 macOS runner minutes count 10× against a private repo's free allowance.
 
+## Versioning
+The version shown in the app (Settings, Help, support reports, data export)
+comes from `app/package.json`. Change it with:
+```bash
+npm run version:set -- 0.1.2
+```
+This updates the root and app `package.json`, `package-lock.json`, Android
+`versionName` / iOS `MARKETING_VERSION`, and bumps the native build numbers
+(`versionCode`, `CURRENT_PROJECT_VERSION`) that stores require to increase.
+Patch for small fixes and adjustments, minor (0.2.0) for larger feature sets.
+
 ## App configuration
 `app/capacitor.config.ts`: app id `app.nextwatt`, web assets from `dist`,
 `androidScheme: https`, native keyboard resizing. The API allows the
