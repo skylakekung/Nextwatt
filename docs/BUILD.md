@@ -118,6 +118,21 @@ Mac and attaches the `.ipa` to the run under *Artifacts* (kept 30 days).
 variable `VITE_API_URL`, defaulting to `https://nextwatt.iamddy.fyi`.
 macOS runner minutes count 10× against a private repo's free allowance.
 
+## App icon
+
+The source is `app/resources/icon.png` (square, at least 1024 px). After
+changing it, regenerate every icon and commit the results:
+
+```bash
+python3 -m pip install pillow   # once
+python3 scripts/make-icons.py
+```
+
+This writes the iOS app icon, the Android launcher icons (square, round and
+adaptive foreground on a `#1E1C1A` background), the web icons in `app/public`
+and, on macOS, `app/resources/icon.icns`. The next `npm run build` and
+native build pick them up; no `cap sync` step is needed for icons.
+
 ## Versioning
 The version shown in the app (Settings, Help, support reports, data export)
 comes from `app/package.json`. Change it with:
