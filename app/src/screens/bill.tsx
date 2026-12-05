@@ -1,5 +1,5 @@
 /** Bill breakdown, bill entry/history, tariff setup and TOU details. */
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import {
   PROVIDER_FULL_TH,
@@ -16,6 +16,7 @@ import { useApp, useCurrentHome, useToast } from '../state.tsx';
 import { NoTariffData, ReadOnlyNotice, TariffNotice, planLabel } from '../ui/common.tsx';
 import { Banner, Button, ConfirmDialog, Empty, ListRow, Screen, TextInput, TopBar } from '../ui/kit.tsx';
 import { Icon } from '../ui/icons.tsx';
+import { periodForBillMonth, type BillScan } from '../lib/bill-barcode.ts';
 
 export function BillBreakdown() {
   const hv = useCurrentHome();
@@ -137,6 +138,27 @@ function TierBar({ tiers, kwhUsed }: { tiers: (number | null)[]; kwhUsed: number
 
 // ---- Bill entry ------------------------------------------------------------------
 
+/** What the barcode scan filled in, and what the user still has to check or type. */
+function ScanSummary({ r, meterReadDay, onClose }: { r: BillScan; meterReadDay: number; onClose: () => void }) {
+  const got = [
+    r.amount !== null && `ยอดเงิน ${baht2(r.amount)}`,
+    r.kwh !== null && `${num(r.kwh)} หน่วย`,
+    r.period && `รอบบิลเดือน${monthLong(`${r.period.year}-${String(r.period.month).padStart(2, '0')}-01`)} ${r.period.year + 543}`,
+  ].filter(Boolean);
+  return (
+    <Banner kind="ok" onClose={onClose}>
+      <strong>อ่านจากบาร์โค้ดแล้ว: {got.join(' · ')}</strong>
+      <br />
+      <span className="small">
+        ตรวจตัวเลขให้ตรงกับใบแจ้งก่อนบันทึก
+        {r.period ? ` · วันที่รอบบิลคิดจากวันจดมิเตอร์ของบ้าน (วันที่ ${meterReadDay}) แก้ได้ถ้าไม่ตรง` : ''}
+        {r.utility === 'other' ? ' · ใบแจ้งแบบนี้อ่านได้เฉพาะยอดเงิน กรอกหน่วยและรอบบิลเอง' : ''}
+        {' · เลขมิเตอร์ ค่า Ft และภาษี ไม่มีในบาร์โค้ด กรอกเองได้ในรายละเอียดเพิ่มเติม'}
+      </span>
+    </Banner>
+  );
+}
+
 export function BillEntry() {
   const hv = useCurrentHome();
   const nav = useNavigate();
@@ -161,6 +183,8 @@ export function BillEntry() {
   const [errs, setErrs] = useState<Record<string, string | undefined>>({});
   const [busy, setBusy] = useState(false);
   const [confirmDel, setConfirmDel] = useState<string | null>(null);
+  const [scan, setScan] = useState<{ busy: boolean; result: (BillScan & { codes: number }) | null; error: string | null }>({ busy: false, result: null, error: null });
+  const fileRef = useRef<HTMLInputElement>(null);
   if (!hv) return null;
   const isTou = hv.home.data.tariffPlan === 'tou';
   const set = (k: keyof typeof f) => (v: string) => setF({ ...f, [k]: v });
@@ -199,6 +223,30 @@ export function BillEntry() {
     }
   };
 
+  /** Reads the bill's barcodes on the device and fills what they contain. */
+  const onScanFile = async (file: File) => {
+    setScan({ busy: true, result: null, error: null });
+    try {
+      const { scanBill } = await import('../lib/bill-scan.ts');
+      const r = await scanBill(file);
+      if (r.amount === null && r.kwh === null) {
+        setScan({ busy: false, result: null, error: r.codes ? 'อ่านบาร์โค้ดได้ แต่ไม่ใช่บาร์โค้ดของใบแจ้งค่าไฟ' : 'ไม่พบบาร์โค้ดในรูปนี้' });
+        return;
+      }
+      const period = r.period ? periodForBillMonth(r.period.year, r.period.month, hv.home.data.meterReadDay) : null;
+      setF((cur) => ({
+        ...cur,
+        ...(r.amount !== null ? { amount: String(r.amount) } : {}),
+        ...(r.kwh !== null ? { kwh: String(r.kwh) } : {}),
+        ...(period ? { start: period.start, end: period.end } : {}),
+      }));
+      setErrs({});
+      setScan({ busy: false, result: r, error: null });
+    } catch (e) {
+      setScan({ busy: false, result: null, error: e instanceof Error && e.message ? e.message : 'อ่านรูปนี้ไม่ได้ ลองถ่ายใหม่' });
+    }
+  };
+
   const bills = [...hv.inputs.bills].sort((a, b) => (a.data.periodEnd < b.data.periodEnd ? 1 : -1));
   return (
     <Screen>
@@ -208,11 +256,32 @@ export function BillEntry() {
         <ReadOnlyNotice />
       ) : (
         <>
-          <button type="button" className="link-card" disabled aria-disabled="true" style={{ opacity: 0.6, cursor: 'not-allowed' }} aria-describedby="scan-soon">
+          <input
+            ref={fileRef}
+            type="file"
+            accept="image/*"
+            hidden
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              e.target.value = '';
+              if (file) void onScanFile(file);
+            }}
+          />
+          <button type="button" className="link-card" disabled={scan.busy} aria-busy={scan.busy} onClick={() => fileRef.current?.click()}>
             <Icon name="camera" size={20} color="var(--accent)" />
-            <span className="grow">สแกนใบแจ้งค่าไฟ</span>
-            <span id="scan-soon" className="status-pill warn">เร็ว ๆ นี้</span>
+            <span className="grow stack tight" style={{ gap: 2, textAlign: 'left' }}>
+              <span>{scan.busy ? 'กำลังอ่านบาร์โค้ด…' : 'สแกนบาร์โค้ดใบแจ้งค่าไฟ'}</span>
+              <span className="tiny muted">ถ่ายหรือเลือกรูปให้เห็นบาร์โค้ด อ่านในเครื่อง ไม่ส่งรูปออกไป</span>
+            </span>
           </button>
+          {scan.error && (
+            <Banner kind="warn" onClose={() => setScan({ ...scan, error: null })}>
+              <strong>{scan.error}</strong>
+              <br />
+              <span className="small">ถ่ายให้เห็นบาร์โค้ดด้านล่างของใบแจ้งทั้งแท่ง ชัด ไม่เอียงมาก แล้วลองอีกครั้ง หรือกรอกเองด้านล่าง</span>
+            </Banner>
+          )}
+          {scan.result && <ScanSummary r={scan.result} meterReadDay={hv.home.data.meterReadDay} onClose={() => setScan({ ...scan, result: null })} />}
           <fieldset className="card" style={{ margin: 0 }}>
             <legend className="sr-only">รอบบิล</legend>
             <span className="section-title">รอบบิล</span>

@@ -25,9 +25,16 @@ Everything below is deliberate or known, and is documented rather than hidden.
   operator (`tariffs:import`, see TARIFFS.md). Until then apps flag bills
   after the last known period as possibly out of date.
 
+## Bill scanning
+* Scanning reads the bill's **barcodes**, not its printed text (no OCR). See
+  BILL-BARCODES.md.
+* PEA bills give the amount, kWh and billing month. Other utilities give only
+  the amount. MEA bills have not been sampled yet, so for them expect only the
+  amount (from the national payment barcode) until a sample is analysed.
+* Billing dates come from the bill month plus the home's meter-read day,
+  not from the bill itself. Meter readings, Ft and VAT are not in any barcode.
+
 ## Features not implemented
-* **Bill scanning (OCR)** is shown as "เร็ว ๆ นี้" (coming soon) and disabled;
-  bills are entered by hand.
 * **English UI**: the language sheet shows English as "coming soon"; the app
   is Thai only.
 * **Push notifications**: alerts (near target, forecast over target, tips)

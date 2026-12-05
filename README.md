@@ -91,6 +91,7 @@ See [docs/BUILD.md](docs/BUILD.md) for the dev `.env`, production deployment, an
 * [Encryption](docs/ENCRYPTION.md)
 * [SMTP / Stalwart](docs/SMTP.md)
 * [Tariffs](docs/TARIFFS.md)
+* [Bill barcodes (scanning)](docs/BILL-BARCODES.md)
 * [Build & deploy](docs/BUILD.md)
 * [Known limitations](docs/LIMITATIONS.md)
 
