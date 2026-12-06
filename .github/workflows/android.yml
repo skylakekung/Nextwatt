@@ -47,7 +47,11 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      # Accepts the SDK licences. Its default package list includes the
+      # obsolete "tools" package, which current SDK managers no longer have.
       - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - uses: gradle/actions/setup-gradle@v4
 
