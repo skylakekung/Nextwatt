@@ -112,11 +112,32 @@ The API address comes from `app/.env.production`.
 Building iOS needs macOS (Apple's compiler and iOS SDK only run there). From
 Linux or any other machine, use the **"iOS unsigned IPA"** GitHub Actions
 workflow (`.github/workflows/ios-unsigned.yml`): Actions › iOS unsigned IPA ›
-Run workflow (or push a `v*` tag). It runs the same script on a GitHub-hosted
+Run workflow (or the "Build both platforms" workflow below). It runs the same script on a GitHub-hosted
 Mac and attaches the `.ipa` to the run under *Artifacts* (kept 30 days).
 `app/.env.production` is not in git, so the workflow uses the repository
 variable `VITE_API_URL`, defaulting to `https://nextwatt.iamddy.fyi`.
 macOS runner minutes count 10× against a private repo's free allowance.
+
+## CI builds (GitHub Actions)
+
+All three workflows put their files under the run's *Artifacts* (kept 30
+days) and take the API address from the repository variable `VITE_API_URL`
+(default `https://nextwatt.iamddy.fyi`).
+
+| Workflow | Runs on | Output |
+|---|---|---|
+| **Android build** (`android.yml`) | Linux | Debug: installable `…-debug.apk`. Release: `…-release-unsigned.apk` and `.aab` |
+| **iOS unsigned IPA** (`ios-unsigned.yml`) | macOS | `…-unsigned.ipa` (Release or Debug) |
+| **Build both platforms** (`build-all.yml`) | both, in parallel | both of the above, each as its own artifact |
+
+Start any of them from Actions › *workflow* › Run workflow and pick the
+configuration. Pushing a `v*` tag (e.g. `v0.2.1`) runs **Build both
+platforms** with Release for both.
+
+Release APK/AAB files are unsigned: Android won't install them and Google
+Play won't accept them until they are signed with your upload key
+(`apksigner` / `jarsigner`, or a `signingConfigs` block fed from secrets).
+For testing on a phone, use the Debug APK.
 
 ## App icon
 

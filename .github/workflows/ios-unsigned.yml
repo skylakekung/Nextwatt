@@ -1,7 +1,8 @@
 # Builds an UNSIGNED iOS .ipa on a GitHub-hosted Mac, so it can be produced
 # from any machine (Linux included). Download it from the run's "Artifacts".
 #
-# Start it: Actions › "iOS unsigned IPA" › Run workflow, or push a tag like v1.2.0.
+# Start it: Actions › "iOS unsigned IPA" › Run workflow. "Build both platforms"
+# also runs it (manually or for a v* tag).
 # API address: repository variable VITE_API_URL (Settings › Secrets and
 # variables › Actions › Variables), falling back to the production API.
 name: iOS unsigned IPA
@@ -14,8 +15,12 @@ on:
         type: choice
         options: [Release, Debug]
         default: Release
-  push:
-    tags: ['v*']
+  workflow_call:
+    inputs:
+      configuration:
+        description: Release or Debug
+        type: string
+        default: Release
 
 permissions:
   contents: read

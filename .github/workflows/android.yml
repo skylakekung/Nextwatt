@@ -1,0 +1,95 @@
+# Builds the Android app on a GitHub-hosted Linux runner. Download the result
+# from the run's "Artifacts".
+#
+# Start it: Actions › "Android build" › Run workflow. "Build both platforms"
+# also runs it (manually or for a v* tag).
+#   Debug   → app-debug.apk, installable for testing (debug-signed).
+#   Release → unsigned APK and AAB; sign them before installing or uploading
+#             to Google Play (see docs/BUILD.md).
+# API address: repository variable VITE_API_URL (Settings › Secrets and
+# variables › Actions › Variables), falling back to the production API.
+name: Android build
+
+on:
+  workflow_dispatch:
+    inputs:
+      configuration:
+        description: Build configuration
+        type: choice
+        options: [Debug, Release]
+        default: Debug
+  workflow_call:
+    inputs:
+      configuration:
+        description: Debug or Release
+        type: string
+        default: Debug
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}-${{ inputs.configuration || 'Debug' }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      VITE_API_URL: ${{ vars.VITE_API_URL || 'https://nextwatt.iamddy.fyi' }}
+      CONFIGURATION: ${{ inputs.configuration || 'Debug' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build web app and copy it into the Android project
+        working-directory: app
+        run: npx vite build && npx cap sync android
+
+      - name: Build
+        working-directory: app/android
+        run: |
+          if [ "$CONFIGURATION" = Release ]; then
+            ./gradlew --no-daemon assembleRelease bundleRelease
+          else
+            ./gradlew --no-daemon assembleDebug
+          fi
+
+      - name: Name the outputs
+        run: |
+          name="NEXTWATT-${GITHUB_REF_NAME//\//-}-${GITHUB_RUN_NUMBER}"
+          out=app/build
+          mkdir -p "$out"
+          outputs=app/android/app/build/outputs
+          if [ "$CONFIGURATION" = Release ]; then
+            cp "$outputs"/apk/release/*.apk "$out/$name-release-unsigned.apk"
+            cp "$outputs"/bundle/release/*.aab "$out/$name-release-unsigned.aab"
+          else
+            cp "$outputs"/apk/debug/app-debug.apk "$out/$name-debug.apk"
+          fi
+          ls -l "$out"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NEXTWATT-android-${{ env.CONFIGURATION == 'Release' && 'release-unsigned' || 'debug' }}-${{ github.run_number }}
+          path: |
+            app/build/*.apk
+            app/build/*.aab
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,36 @@
+# Builds iOS and Android at the same time: an unsigned iOS .ipa and the
+# Android app. Each platform's files appear as their own artifact on the run.
+#
+# Start it: Actions › "Build both platforms" › Run workflow, or push a tag
+# like v0.2.1 (tags build Release for both).
+name: Build both platforms
+
+on:
+  workflow_dispatch:
+    inputs:
+      ios_configuration:
+        description: iOS configuration
+        type: choice
+        options: [Release, Debug]
+        default: Release
+      android_configuration:
+        description: Android configuration (Debug = installable test APK)
+        type: choice
+        options: [Debug, Release]
+        default: Debug
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    uses: ./.github/workflows/ios-unsigned.yml
+    with:
+      configuration: ${{ inputs.ios_configuration || 'Release' }}
+
+  android:
+    uses: ./.github/workflows/android.yml
+    with:
+      configuration: ${{ inputs.android_configuration || 'Release' }}
